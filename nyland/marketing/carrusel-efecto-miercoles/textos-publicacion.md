@@ -16,7 +16,7 @@ En tu empresa puede ser el miércoles, el lunes o el viernes. Lo importante es s
 
 👉 Comenta MIÉRCOLES y te enviamos gratis la guía «5 preguntas para hacerle mañana a tu equipo».
 
-Nyland Consulting · Sigue siendo tú
+Nyland Consulting · Forja tu identidad empresarial
 
 #gestionempresarial #pymes #clinicadental #clinicaestetica #liderazgo #procesos #inteligenciaartificial #equipos
 
