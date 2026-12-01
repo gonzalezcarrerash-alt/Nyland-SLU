@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b1d15}
+.f{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 15%,#2a5a46,#0b1d15 70%);color:#F2F5F0;font-family:Inter}
+.esc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 100px;opacity:0;transition:opacity .45s}
+.esc.on{opacity:1}
+.esc h1{font:500 112px/1.04 'Cormorant Garamond',serif;margin:0}.esc h1 em{color:#D6B26C}
+.esc p{font-size:48px;line-height:1.35;margin:30px 0 0;color:rgba(242,245,240,.85)}
+.k{font:600 30px Inter;letter-spacing:.24em;text-transform:uppercase;color:#96E1BE;margin-bottom:30px}
+.esc.on h1,.esc.on p,.esc.on .k,.esc.on .obj{animation:sube .7s cubic-bezier(.2,.8,.2,1) both}.esc.on p{animation-delay:.25s}.esc.on .obj{animation-delay:.2s}
+@keyframes sube{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+.barras{display:flex;gap:30px;align-items:flex-end;height:520px;margin-top:70px}.barras div{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;height:100%;justify-content:flex-end}
+.barras i{width:100%;border-radius:22px 22px 8px 8px;background:linear-gradient(180deg,#96E1BE,rgba(150,225,190,.2));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.on .barras i{height:var(--h)}.barras i.b{background:linear-gradient(180deg,#e98b7b,rgba(233,139,123,.25))}.barras span{font:600 36px Inter;color:rgba(242,245,240,.7)}
+.movil{width:620px;margin:60px auto 0;border-radius:60px;border:4px solid rgba(214,178,108,.7);box-shadow:0 50px 100px rgba(0,0,0,.6);display:block}
+.chip{display:inline-block;align-self:flex-start;margin-top:40px;background:#96E1BE;color:#0b1d15;font:700 40px Inter;padding:20px 36px;border-radius:999px}
+.logo{width:220px;margin-bottom:40px}.cta{display:inline-block;margin-top:50px;background:linear-gradient(135deg,#ecd08f,#D6B26C);color:#0b1d15;font:700 44px Inter;padding:30px 50px;border-radius:999px;align-self:flex-start}
+.marca{position:absolute;left:100px;top:110px;display:flex;align-items:center;gap:18px;font:600 40px 'Cormorant Garamond',serif;opacity:.85}.marca img{width:70px}
+.prog{position:absolute;left:100px;right:100px;top:70px;height:6px;background:rgba(255,255,255,.12);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:#D6B26C}
+.puntos{font:500 160px 'Cormorant Garamond',serif;color:#D6B26C;letter-spacing:.2em}
+</style></head><body><div class="f"><div class="prog"><i id="pg"></i></div><div class="marca"><img src="logo.png">Nyland</div><div id="esc"></div></div>
+<script>
+const R={
+1:[[2600,'<span class="k">Pregunta incómoda</span><h1>¿Qué día se le hace <em>cuesta arriba</em> a tu clínica?</h1>'],
+   [3600,'<h1>Casi siempre <em>hay uno.</em></h1><div class="barras obj"><div><i style="--h:78%"></i><span>L</span></div><div><i style="--h:86%"></i><span>M</span></div><div><i class="b" style="--h:36%"></i><span>X</span></div><div><i style="--h:92%"></i><span>J</span></div><div><i style="--h:70%"></i><span>V</span></div></div>'],
+   [2600,'<h1>Y casi nunca es <em>falta de pacientes.</em></h1>'],
+   [3000,'<h1>Es un proceso que se atasca <em>siempre en el mismo sitio.</em></h1>'],
+   [3000,'<h1>Lo llamamos <em>el efecto miércoles.</em></h1><p>Y lo encontramos escuchando a tu equipo.</p>'],
+   [3600,'<img class="logo obj" src="logo.png"><h1>Comenta <em>MIÉRCOLES</em></h1><p>y te enviamos la guía «5 preguntas para hacerle mañana a tu equipo».</p>']],
+2:[[2600,'<span class="k">Lo que nadie mide</span><h1>Un presupuesto sin seguimiento <em>no es un «no».</em></h1>'],
+   [2400,'<h1>Es un <em>«se me pasó».</em></h1>'],
+   [2800,'<h1>El paciente se lo piensa… <em>y nadie vuelve a llamar.</em></h1>'],
+   [4200,'<h1 style="font-size:84px">Así se ve <em>cuando nadie se olvida:</em></h1><img class="movil obj" src="movil.png">'],
+   [2600,'<h1>Que ningún presupuesto <em>se enfríe.</em></h1><span class="chip obj">Recordatorio enviado ✓</span>'],
+   [3600,'<img class="logo obj" src="logo.png"><h1>Mira la demo <em>gratis.</em></h1><span class="cta obj">Enlace en la biografía</span>']],
+3:[[3000,'<span class="k">Algo que nadie hace</span><h1>Hay una pregunta que nadie le ha hecho <em>a tu equipo.</em></h1>'],
+   [1800,'<div class="puntos obj">· · ·</div>'],
+   [3400,'<h1>«¿Qué parte de tu trabajo <em>te quita las ganas</em> cada semana?»</h1>'],
+   [3000,'<h1>Sus respuestas <em>cambian empresas.</em></h1><p>Porque quien vive el problema es quien mejor lo conoce.</p>'],
+   [3000,'<h1>Escucha.<br>Transforma.<br><em>Crece.</em></h1>'],
+   [3800,'<img class="logo obj" src="logo.png"><h1>Forja tu identidad <em>empresarial.</em></h1><p>Escríbenos «PREGUNTA» por mensaje.</p>']]};
+const n=new URLSearchParams(location.search).get('r')||'1',S=R[n],tot=S.reduce((a,s)=>a+s[0],0);
+const box=document.getElementById('esc');box.innerHTML=S.map(s=>`<div class="esc">${s[1]}</div>`).join('');
+const els=[...box.children];let t0=null;
+function paso(t){if(!t0)t0=t;const e=t-t0;let acc=0,i=0;for(;i<S.length;i++){acc+=S[i][0];if(e<acc)break}
+els.forEach((el,j)=>el.classList.toggle('on',j===Math.min(i,S.length-1)));document.getElementById('pg').style.width=Math.min(100,e/tot*100)+'%';if(e<tot+400)requestAnimationFrame(paso);else document.title='fin';}
+window.empezar=()=>requestAnimationFrame(paso);window.TOTAL=tot;
+</script></body></html>
