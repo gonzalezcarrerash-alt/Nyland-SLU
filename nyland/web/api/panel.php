@@ -2,10 +2,15 @@
 // Panel privado de visitas. Acceso: /api/panel.php?clave=...
 $ok = hash_equals('22cbce1cfb67ae78036af530abd4e8efbf9bb44ff3abb3ab0f9110d8d4a421f7', hash('sha256', (string)($_GET['clave'] ?? '')));
 if (!$ok) { http_response_code(403); exit('Acceso restringido'); }
+function carpeta_visitas() {
+  $fuera = dirname(__DIR__, 2) . '/nyland-visitas';
+  if (is_dir($fuera) || @mkdir($fuera, 0750, true)) { if (is_writable($fuera)) return $fuera; }
+  return __DIR__ . '/datos';
+}
 header('X-Robots-Tag: noindex');
 date_default_timezone_set('Europe/Madrid');
 $filas = [];
-foreach (glob(__DIR__ . '/datos/visitas-*.log') as $f) foreach (file($f, FILE_IGNORE_NEW_LINES) as $l) { $x = json_decode($l, true); if ($x) $filas[] = $x; }
+foreach (array_merge(glob(carpeta_visitas() . '/visitas-*.log') ?: [], carpeta_visitas() === __DIR__ . '/datos' ? [] : (glob(__DIR__ . '/datos/visitas-*.log') ?: [])) as $f) foreach (file($f, FILE_IGNORE_NEW_LINES) as $l) { $x = json_decode($l, true); if ($x) $filas[] = $x; }
 $dias = max(1, min(90, (int)($_GET['dias'] ?? 30)));
 $desde = date('Y-m-d', strtotime("-" . ($dias - 1) . " days"));
 $hoy = date('Y-m-d');
