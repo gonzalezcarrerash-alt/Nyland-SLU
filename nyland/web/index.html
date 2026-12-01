@@ -603,6 +603,11 @@ mark{background:none;padding:0;color:var(--oro-c);font-family:var(--serif);font-
 .cascada .pie-c{margin:20px 0 0;font-size:12.5px;color:var(--suave)}
 .cierre-f{margin-top:30px;font:italic 500 clamp(24px,2.6vw,34px)/1.25 var(--serif);color:var(--oro-c);max-width:34ch}
 @media(max-width:900px){.mandos{grid-template-columns:1fr}.cnodos{grid-template-columns:1fr 1fr;gap:26px 14px}.cnodos::before{display:none}}
+
+.wa-flotante{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:8px;background:#25D366;color:#063B1E;font:600 15px var(--sans);text-decoration:none;padding:12px 18px 12px 14px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s}
+.wa-flotante:hover{transform:translateY(-2px)}
+@media(max-width:600px){.wa-flotante span{display:none}.wa-flotante{padding:13px}}
+body:has(.open) .wa-flotante{display:none}
 </style>
 <script type="application/ld+json">
 [
@@ -1271,14 +1276,14 @@ mark{background:none;padding:0;color:var(--oro-c);font-family:var(--serif);font-
         <input type="hidden" name="tipo" value="diagnostico">
         <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Nombre<input name="nombre" autocomplete="name" required></label>
-        <label>Empresa<input name="empresa" autocomplete="organization" required></label>
-        <label>Sector<select name="sector" required><option value="">Elige una opción</option><option>Clínica dental</option><option>Clínica estética</option><option>Anestesia y sedación</option><option>Rehabilitación de fachadas</option><option>Otro</option></select></label>
-        <label>Teléfono o email<input name="contacto" required></label>
+        <label>Teléfono, WhatsApp o email<input name="contacto" autocomplete="tel" required></label>
+        <label>Tipo de negocio<select name="sector" required><option value="">Elige una opción</option><option>Clínica dental</option><option>Clínica estética</option><option>Anestesia y sedación</option><option>Otra empresa</option></select></label>
+        <label>Nombre de la clínica o empresa <span class="opt">(opcional)</span><input name="empresa" autocomplete="organization"></label>
         <label>¿Qué es lo que más tiempo le quita hoy a tu equipo? <span class="opt">(opcional)</span><textarea name="tiempo"></textarea></label>
         <label class="check"><input type="checkbox" name="rgpd" required> He leído y acepto la política de privacidad.</label>
         <p class="error" id="error" aria-live="assertive"></p>
         <button class="btn" type="submit">Solicitar un diagnóstico</button>
-        <p class="demo">Te respondemos en menos de 24 horas laborables desde contacto@nylandconsulting.es.</p>
+        <p class="demo">Solo 3 datos. Te escribimos en menos de 24 h laborables para concertar los 15 minutos, sin compromiso ni spam. ¿Prefieres hablar ya? <a href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%2015%20minutos" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp</a>.</p>
       </form>
     </div>
     <div class="ok" id="paso-ok">
@@ -1290,6 +1295,7 @@ mark{background:none;padding:0;color:var(--oro-c);font-family:var(--serif);font-
   </div>
 </div>
 
+<a class="wa-flotante" href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%2015%20minutos" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm-3.6 5.8c.2-.4.4-.4.7-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.5.7c-.2.2-.2.4 0 .7.5.8 1.1 1.5 1.9 2.1.6.4 1.1.7 1.6.9.2.1.4 0 .6-.1l.8-1c.2-.2.4-.3.7-.2l2 .9c.3.1.4.3.4.5 0 .3 0 1.1-.5 1.7-.4.5-1.4 1.1-2.2 1.1-.9 0-2-.3-3.5-1.2-2-1.1-3.3-3-3.7-3.8-.6-.9-.9-1.9-.8-2.8.1-.8.4-1.4.5-1.8z"/></svg><span>¿Hablamos?</span></a>
 <script>
 document.documentElement.classList.add('js');
 (function(){

@@ -56,10 +56,10 @@ if ($tipo === 'diagnostico') {
     $sector   = limpiar($_POST['sector'] ?? '', 60);
     $contacto = limpiar($_POST['contacto'] ?? '', 160);
     $tiempo   = texto_largo($_POST['tiempo'] ?? '', 2000);
-    if ($nombre === '' || $empresa === '' || $sector === '' || $contacto === '') responder(422, ['ok' => false, 'error' => 'Completa los campos obligatorios, por favor.']);
+    if ($nombre === '' || $sector === '' || $contacto === '') responder(422, ['ok' => false, 'error' => 'Completa los campos obligatorios, por favor.']);
     $cab = $cabeceras_base;
     if (filter_var($contacto, FILTER_VALIDATE_EMAIL)) $cab[] = 'Reply-To: ' . $contacto;
-    $asunto = '=?UTF-8?B?' . base64_encode('Nueva solicitud de diagnóstico · ' . $empresa) . '?=';
+    $asunto = '=?UTF-8?B?' . base64_encode('Nueva solicitud de diagnóstico · ' . ($empresa !== '' ? $empresa : $nombre)) . '?=';
     $cuerpo = "Nueva solicitud de diagnóstico desde nylandconsulting.es\n\n"
         . "Nombre: $nombre\nEmpresa: $empresa\nSector: $sector\nTeléfono o email: $contacto\n\n"
         . "Lo que más tiempo le quita al equipo:\n" . ($tiempo !== '' ? $tiempo : '(no lo ha indicado)') . "\n\n"

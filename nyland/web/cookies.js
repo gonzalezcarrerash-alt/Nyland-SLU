@@ -44,7 +44,7 @@
     contar('vista');
     var v = leer();
     if (v === 'si') cargarPixel(); else if (v !== 'no') aviso();
-    document.addEventListener('click', function (e) { var a = e.target.closest('[data-cookies]'); if (a) { e.preventDefault(); aviso(); } });
+    document.addEventListener('click', function (e) { var a = e.target.closest('[data-cookies]'); if (a) { e.preventDefault(); aviso(); } if (e.target.closest('[data-wa]')) window.nylandEvento('whatsapp'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
