@@ -19,3 +19,18 @@ Sigue íntegramente el prompt maestro de @prompts/ingeniero-ia-nyland.md.
   reúne la marca, la estrategia, el embudo y qué skill usar en cada paso.
 - El contexto de marca está en `.agents/product-marketing.md` y la estrategia en
   `nyland/estrategia/ficha-estrategia-nyland.html`.
+
+## Conocimiento e ideología de trabajo (aplicar siempre)
+- Todo el material de formación que envía Héctor (lecciones, skills, flujos, prompts)
+  es conocimiento de Nyland: se aplica con nuestra marca y sin citar cursos ni a terceros.
+- Ante cualquier petición: busca el tema en `nyland/cerebro/` (`README.md`,
+  `metodos-nyland.md`, `automatizacion-nyland.md`), carga la skill que corresponde y
+  construye a partir de ese método.
+- Principios: la IA monta y una persona publica (todo lo nuevo en borrador; no tocar lo
+  que ya existe sin permiso) · borrador, nunca envío automático de textos escritos por IA
+  · no inventar cifras, opiniones ni historiales · probar el caso límite · la descripción
+  de cada flujo o herramienta es su instrucción · llaves siempre en credenciales · flujo
+  si los pasos son fijos, agente si cada caso es distinto · revisar lo que monta la IA ·
+  LSSI (sin correos comerciales no solicitados) y RGPD (datos de salud).
+- Contenido y anuncios: Fase 0 de contexto antes de escribir, 10 ganchos primero y
+  estructuras TOFU/MOFU/BOFU (`ads-ganadores`, `nyland-generador-piezas`).

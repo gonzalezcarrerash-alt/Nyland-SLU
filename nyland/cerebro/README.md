@@ -9,12 +9,14 @@
 ## 0. Regla de trabajo
 
 Todo el conocimiento recibido (skills, lecciones, plantillas y herramientas de formación) forma parte de Nyland y se aplica a nuestra consultoría con nuestra marca. **Ante cualquier petición:**
-1. Busca el tema en este cerebro (`README.md`, `metodos-nyland.md`) y en el catálogo de skills (apartado 5).
+1. Busca el tema en este cerebro (`README.md`, `metodos-nyland.md`, `automatizacion-nyland.md`) y en el catálogo de skills (apartado 5).
 2. Carga la skill que corresponde y aplica su método.
 3. Construye el entregable para Nyland o para el cliente, y guárdalo en su carpeta.
 4. Si falta un dato real, pregunta; nunca lo inventes.
 
 Métodos propios: **EGMC** (vídeo UGC), **Del gancho a la pieza** (imagen, carrusel, guion) y **Método de agentes Nyland** (n8n) → `metodos-nyland.md`.
+
+Automatización e IA aplicada → `automatizacion-nyland.md`: ideología de trabajo (la IA monta, la persona publica), presencia digital (web, Google, Meta Ads con conector oficial, ChatGPT Business), correos inteligentes, APIs sin nodo, Claude + n8n, agentes con aprobación, prospección con PageSpeed, landings por ángulos + CRM y la fórmula completa de contenido y anuncios.
 
 ## 1. Lo que hay que leer antes de cualquier tarea
 
@@ -25,6 +27,7 @@ Métodos propios: **EGMC** (vídeo UGC), **Del gancho a la pieza** (imagen, carr
 | `nyland/comercial/precios.md` | Tabla de precios vigente. |
 | `prompts/ingeniero-ia-nyland.md` | Cómo trabajamos con cada cliente (diagnóstico → construcción → crecimiento). |
 | `nyland/cerebro/metodos-nyland.md` | Métodos propios de creación: EGMC, Del gancho a la pieza y agentes n8n. |
+| `nyland/cerebro/automatizacion-nyland.md` | Ideología de trabajo con IA y rama de automatización: web→Google/Meta/ChatGPT, correos inteligentes, APIs, agentes, landings y CRM, fórmula de anuncios. |
 | `nyland/herramientas/generador-piezas/` | Generador de prompts propio (sin conexión). |
 
 ## 2. La idea central (Big Idea)
