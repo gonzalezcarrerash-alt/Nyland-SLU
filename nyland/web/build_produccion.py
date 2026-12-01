@@ -14,6 +14,7 @@ shutil.copytree('api', out + '/api')
 shutil.copy('cookies.js', out + '/assets/cookies.js')
 shutil.copytree('propuestas', out + '/propuestas')
 shutil.copytree('../herramientas/generador-piezas', out + '/herramientas/generador')
+shutil.copytree('../herramientas/radar', out + '/herramientas/radar', ignore=shutil.ignore_patterns('datos.json'))
 shutil.copytree('demo', out + '/demo', ignore=shutil.ignore_patterns('*.py', 'plantilla.html'))
 for f in ['logo-nyland-consulting-web.png', 'mascota-nyland-web.jpg', 'og-nyland.jpg']:
     shutil.copy('assets/' + f, out + '/assets/' + f)
