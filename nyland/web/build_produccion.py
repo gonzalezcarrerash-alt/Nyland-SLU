@@ -133,4 +133,17 @@ RewriteRule (^|/)\.(?!well-known/) - [F]
   AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
 </IfModule>
 ''')
+# versión en propuestas y herramientas (evita estilos antiguos en caché)
+for raiz in (out + '/propuestas', out + '/herramientas'):
+    for d, _, fs in os.walk(raiz):
+        for f in fs:
+            if f.endswith('.html'):
+                ruta = os.path.join(d, f); h = open(ruta, encoding='utf-8').read()
+                def _v(m, d=d):
+                    ref = m.group(1).split('="', 1)[1]
+                    fp = os.path.normpath(os.path.join(d, ref))
+                    hv = hashlib.md5(open(fp, 'rb').read()).hexdigest()[:8] if os.path.isfile(fp) else ver
+                    return m.group(1) + '?v=' + hv + '"'
+                h = re.sub(r'((?:href|src)="(?!https?:)[^"?]+\.(?:css|js))"', _v, h)
+                open(ruta, 'w', encoding='utf-8').write(h)
 print('dist listo:', sum(len(fs) for _, _, fs in os.walk(out)), 'archivos')
