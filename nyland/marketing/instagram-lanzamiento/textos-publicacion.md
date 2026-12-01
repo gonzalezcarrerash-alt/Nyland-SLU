@@ -1,63 +1,65 @@
 # Serie de lanzamiento en Instagram · textos y orden
 
-**Orden de publicación** (Instagram pone arriba lo último publicado, así que se publica de la 1 a la 6):
-1. `1-lanzamiento` → 2. `2-antes-despues` → 3. `3-escuchamos` → 4. `4-metodo` → 5. `5-pacto` → 6. `6-diagnostico` → y el **carrusel** `carrusel-1…6` (se sube como una sola publicación con las 6 imágenes).
-**Fijar arriba del perfil:** el carrusel «Qué es Nyland», `6-diagnostico` y `1-lanzamiento`.
-**Ritmo:** si podéis, 2-3 hoy y el resto mañana. Si no, todas hoy: lo importante es que el perfil esté completo cuando llegue la gente de los anuncios.
-**Historias destacadas:** usad `destacada-*.png` como portadas de cuatro destacadas: Servicios (sube la 2 y la carrusel-4), Método (la 4), Demos (captura de nylandconsulting.es/demo/dental/) y Diagnóstico (la 6, con el enlace a la web).
+**Tono:** intriga (preguntas abiertas, frases que invitan a seguir) e inteligencia emocional (cómo se siente el equipo, no solo los procesos). Sin cifras ni experiencias inventadas.
+
+**Orden de publicación** (Instagram pone arriba lo último): 1 → 2 → 3 → 4 → 5 → 6 → carrusel (las 6 imágenes en una sola publicación).
+**Fijar arriba del perfil:** el carrusel, la 6 y la 1.
+**Destacadas:** portadas `destacada-*.png` → Servicios (2 y carrusel-4), Método (4), Demos (captura de la demo dental), Diagnóstico (6 con el enlace).
 
 ---
 
-## 1 · Lanzamiento
-Nyland empieza hoy. Y no venimos a ser una herramienta más.
+## 1 · Algo está empezando
+Hay empresas que funcionan. Y empresas que se sienten.
 
-Venimos a escuchar a los equipos, a entender cómo trabaja de verdad cada negocio y a aplicar la inteligencia artificial con su forma de hacer. Queremos que haya un antes y un después en cómo se gestiona una clínica o una pyme.
+En unas, cada persona sabe por qué hace lo que hace. En otras, el equipo sobrevive al día como puede y nadie le pregunta cómo está.
 
-Estos son nuestros primeros pasos. Gracias por estar aquí desde el principio. 🌱
+Nosotros venimos a preguntar. Nyland da hoy sus primeros pasos.
+Y queremos que lo que viene deje huella. 🌱
 
 Forja tu identidad empresarial.
-#nylandconsulting #inteligenciaartificial #clinicadental #clinicaestetica #pymes #procesos #emprendimiento
+#nylandconsulting #inteligenciaemocional #liderazgo #clinicadental #clinicaestetica #pymes
 
-## 2 · Antes y después
-Antes: presupuestos que nadie vuelve a llamar, mensajes repartidos en mil sitios y ese día de la semana en que todo cuesta más.
-Después: cada presupuesto con su seguimiento, todos los mensajes en una bandeja y procesos que fluyen todos los días.
+## 2 · ¿Y si el problema nunca fue tu equipo?
+«Hoy tampoco me ha dado tiempo.»
+Si lo has oído en tu clínica (o lo has dicho tú), esto va contigo.
 
-Eso es lo que buscamos en cada clínica con la que trabajamos. ¿En qué columna está hoy la tuya?
-#gestionclinica #clinicadental #clinicaestetica #automatizacion #inteligenciaartificial
+Casi nunca es falta de ganas ni de talento. Es un día a día que se atasca siempre en los mismos sitios, y que nadie se ha parado a mirar.
 
-## 3 · Escuchamos a tu equipo
-La mayoría cree que la IA se compra como una herramienta: «me instalan un chatbot y listo».
-Nosotros creemos lo contrario: la eficiencia de una empresa empieza en cada persona.
+¿Cuál de las cuatro frases de la izquierda te ha dolido más? Te leemos en comentarios.
+#gestionclinica #equipos #bienestarlaboral #clinicadental #clinicaestetica
 
-Por eso nuestro trabajo empieza escuchando a recepción, a auxiliares y a dirección. Solo después, la tecnología.
-#liderazgo #equipos #pymes #inteligenciaartificial #nylandconsulting
+## 3 · Nuestra primera pregunta
+Antes de hablar de herramientas, de IA o de automatizar nada, preguntamos algo mucho más sencillo:
+¿cómo se vive el miércoles en tu empresa?
 
-## 4 · Nuestro método
-El Cambio Nyland, en tres pasos:
-01 · Escucha: hablamos con cada persona del equipo.
-02 · Transforma: herramientas justas, con IA y con vuestra forma de hacer.
-03 · Crece: te acompañamos para que el cambio dure.
+La respuesta casi nunca está en un programa. Está en las personas. Y ahí empezamos.
+#inteligenciaemocional #liderazgo #pymes #nylandconsulting
 
-Sin perder lo que te hace único.
-#metodo #procesos #clinicas #automatizacion #nylandconsulting
+## 4 · Lo que ocurre cuando alguien por fin escucha
+Hay cosas que tu equipo nunca dirá en una reunión. Pero las piensa cada día.
+
+01 · Escucha: les damos espacio para contarlo.
+02 · Transforma: quitamos lo que pesa.
+03 · Crece: nos quedamos hasta que el cambio sea costumbre.
+#metodo #equipos #procesos #nylandconsulting
 
 ## 5 · Nuestro pacto
-La IA propone. Una persona decide.
-No sustituimos a tu equipo: le quitamos lo que no le deja trabajar.
-Y el informe del diagnóstico es tuyo, aunque no sigas con nosotros.
-#transparencia #inteligenciaartificial #pymes #clinicas
+La tecnología no debería quitarle humanidad a tu empresa. Debería devolvérsela.
+Por eso, aquí la IA propone y una persona decide. Siempre.
+#inteligenciaartificial #humanidad #pymes #clinicas
 
-## 6 · Diagnóstico
-15 minutos para saber dónde se le escapa el tiempo a tu clínica.
-Te escuchamos y te decimos con sinceridad si podemos ayudarte. Gratis y sin compromiso.
+## 6 · La pregunta
+Hay una pregunta que nadie le ha hecho a tu equipo. Nosotros sí.
+Te contamos cuál es, y lo que suele destapar, en 15 minutos. Gratis y sin compromiso.
 
-👉 Enlace en la biografía o escríbenos «DIAGNÓSTICO» por mensaje.
-#clinicadental #clinicaestetica #diagnostico #gestionclinica
+👉 Enlace en la biografía, o escríbenos «PREGUNTA» por mensaje.
+#clinicadental #clinicaestetica #liderazgo #diagnostico
 
-## Carrusel · Qué es Nyland
-Qué es Nyland y por qué existimos, en 6 imágenes. Desliza 👉
+## Carrusel · Lo que nadie te cuenta de tu propia empresa
+Desliza hasta el final. La última pregunta es para ti. 👉
 
-Si diriges una clínica o una pyme y sientes que tu equipo trabaja mucho pero el día no cunde, esto es para ti. Guárdalo para leerlo con calma.
+Tu equipo sabe exactamente qué falla. Solo hace falta alguien que pregunte y que escuche de verdad.
+Guárdalo para leerlo con calma, o compártelo con quien dirige contigo.
 
-👉 Pide tu diagnóstico de 15 minutos: enlace en la biografía.
-#nylandconsulting #inteligenciaartificial #clinicadental #clinicaestetica #pymes #procesos #automatizacion
+👉 15 minutos, gratis: enlace en la biografía.
+#nylandconsulting #inteligenciaemocional #clinicadental #clinicaestetica #pymes #equipos
