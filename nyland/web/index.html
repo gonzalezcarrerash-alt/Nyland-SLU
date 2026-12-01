@@ -1453,11 +1453,12 @@ document.documentElement.classList.add('js');
     $('fueraF').textContent = 'Clientes, proveedores y hasta futuros trabajadores notan una forma de trabajar ' + lista(adj) + '. Eso no se copia con una herramienta: es vuestra marca en el sector.';
     $('tonoF').textContent = R[ras[0]][1];
   };
-  $('sig1').addEventListener('click', () => paso(2));
+  $('sig1').addEventListener('click', () => { paso(2); window.nylandEvento && window.nylandEvento('identidad_paso1', { atascos: sel.size }); });
   $('atr2').addEventListener('click', () => paso(1));
-  $('sig2').addEventListener('click', () => { pinta(); paso(3); raiz.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('sig2').addEventListener('click', () => { pinta(); paso(3); window.nylandEvento && window.nylandEvento('identidad_completada', { atascos: sel.size, rasgos: ras.length }); raiz.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('atr3').addEventListener('click', () => paso(1));
   $('forjaCta').addEventListener('click', () => {
+    window.nylandEvento && window.nylandEvento('identidad_cta');
     const resumen = 'Procesos atascados: ' + A.filter(x => sel.has(x[0])).map(x => x[1].toLowerCase()).join('; ') + '. Cómo queremos que nos reconozcan: ' + ras.join(', ').toLowerCase() + '.';
     const b = document.querySelector('[data-abrir]'); if (b) b.click();
     setTimeout(() => { const t = document.querySelector('#form textarea[name="tiempo"]'); if (t) t.value = resumen; }, 60);
