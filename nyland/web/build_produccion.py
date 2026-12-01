@@ -13,6 +13,7 @@ shutil.copy('guia-5-preguntas.pdf', out + '/guia-5-preguntas.pdf')
 shutil.copytree('api', out + '/api')
 shutil.copy('cookies.js', out + '/assets/cookies.js')
 shutil.copytree('propuestas', out + '/propuestas')
+shutil.copytree('../herramientas/generador-piezas', out + '/herramientas/generador')
 shutil.copytree('demo', out + '/demo', ignore=shutil.ignore_patterns('*.py', 'plantilla.html'))
 for f in ['logo-nyland-consulting-web.png', 'mascota-nyland-web.jpg', 'og-nyland.jpg']:
     shutil.copy('assets/' + f, out + '/assets/' + f)
@@ -95,7 +96,7 @@ open(f'{out}/aviso-legal.html', 'w').write(pagina('Aviso legal', PEND + f'''
 <h2>Propiedad intelectual</h2><p>Los textos, la marca, el logotipo y el diseño de esta web pertenecen a Nyland Consulting S.L. No se permite su reproducción sin autorización.</p>
 <h2>Responsabilidad</h2><p>La información de esta web es orientativa. Los ejemplos que se muestran son ilustrativos y no representan resultados garantizados.</p>'''))
 open(f'{out}/404.html', 'w').write(pagina('Página no encontrada', '<p>Lo que buscas no está aquí. Pero tu empresa sí sabe lo que le pasa.</p><p><a href="/">Volver al inicio</a></p>'))
-open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /propuestas/\nDisallow: /api/\nSitemap: {DOM}/sitemap.xml\n')
+open(f'{out}/robots.txt', 'w').write(f'User-agent: *\nAllow: /\nDisallow: /propuestas/\nDisallow: /api/\nDisallow: /herramientas/\nSitemap: {DOM}/sitemap.xml\n')
 open(f'{out}/sitemap.xml', 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{DOM}/</loc></url></urlset>\n')
 
 # 7. Seguridad del servidor (Apache / LiteSpeed en Hostinger)

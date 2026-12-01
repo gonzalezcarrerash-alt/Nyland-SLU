@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Generador de piezas · Nyland</title>
+<link rel="stylesheet" href="gen.css">
+</head>
+<body>
+<header class="cab">
+  <div><span class="k">Herramienta interna · Nyland Consulting</span><h1>Del gancho a la pieza</h1><p>5 decisiones y tienes el prompt de tu imagen, carrusel o vídeo. Funciona sin conexión.</p></div>
+</header>
+<main class="env">
+  <ol class="pasos" id="pasos">
+    <li class="paso">
+      <h2><span>1</span>Especialidad y nicho</h2>
+      <div class="fila">
+        <label>Para quién es la pieza<select id="marca"><option value="nyland">Nyland (nuestra captación)</option><option value="cliente">Un cliente (su marca)</option></select></label>
+        <label>Qué se vende<input id="servicio" value="Consultoría de procesos e IA"></label>
+        <label>A qué negocios<input id="nicho" value="clínicas dentales y estéticas de Cataluña"></label>
+      </div>
+      <label class="cliente-solo">Nombre y colores del cliente<input id="marcaCliente" placeholder="SonCare BCN · azul #14305A, turquesa #1EA89D"></label>
+    </li>
+    <li class="paso">
+      <h2><span>2</span>Etapa del embudo</h2>
+      <div class="chips" data-grupo="etapa">
+        <button data-v="tofu" class="on">Atraer · no sabe que tiene el problema</button>
+        <button data-v="mofu">Convencer · busca cómo arreglarlo</button>
+        <button data-v="bofu">Cerrar · decide con quién</button>
+      </div>
+      <p class="nota" id="notaEtapa"></p>
+    </li>
+    <li class="paso">
+      <h2><span>3</span>Fórmula de copy</h2>
+      <div class="chips" data-grupo="formula">
+        <button data-v="pas" class="on">PAS</button><button data-v="aida">AIDA</button><button data-v="adp">Antes · Después · Puente</button><button data-v="4p">Las 4P</button><button data-v="hlc">Historia · Lección · CTA</button><button data-v="mv">Mito · Verdad</button>
+      </div>
+      <p class="nota" id="notaFormula"></p>
+    </li>
+    <li class="paso">
+      <h2><span>4</span>Gancho, CTA y regalo</h2>
+      <label>Gancho<div class="con-boton"><input id="gancho"><button class="sec" id="otroGancho" type="button">🎲 Otro</button></div></label>
+      <div class="fila">
+        <label>Llamada a la acción<input id="cta"></label>
+        <label>Regalo (opcional)<input id="regalo"></label>
+        <label>Palabra para comentar<input id="palabra"></label>
+      </div>
+      <details><summary>Datos opcionales (solo si son reales)</summary>
+        <div class="fila">
+          <label>Subtítulo<input id="subtitulo"></label>
+          <label>Cifra protagonista (real y demostrable)<input id="cifra"></label>
+          <label>Puntos (separados por ;)<input id="puntos" placeholder="Seguimiento automático; citas confirmadas; bandeja única"></label>
+          <label>Caso de cliente (con permiso)<input id="caso"></label>
+          <label>Frase textual del cliente<input id="frase"></label>
+          <label>Objeción y respuesta<input id="objecion" placeholder="«Es caro» → se mide por lo que ahorra"></label>
+        </div>
+      </details>
+    </li>
+    <li class="paso">
+      <h2><span>5</span>Formato</h2>
+      <div class="chips" data-grupo="formato">
+        <button data-v="imagen" class="on">Imagen 1080×1350 + texto</button><button data-v="carrusel">Carrusel</button><button data-v="video">Guion de vídeo</button><button data-v="ugc">Vídeo UGC (EGMC)</button>
+      </div>
+      <div class="fila" id="extraUgc" hidden>
+        <label>Escena: quién es y dónde está<input id="escena" value="Dueña de clínica dental de unos 45 años, en su recepción al final del día, luz cálida"></label>
+        <label>Tono<input id="tono" value="cercano, sincero, sin prisa"></label>
+      </div>
+    </li>
+  </ol>
+  <section class="salida">
+    <div class="sal-cab"><h2>Tu prompt</h2><button id="copiar" type="button">Copiar</button></div>
+    <pre id="prompt"></pre>
+    <div id="segundo" hidden><div class="sal-cab"><h2>Texto del post</h2><button id="copiar2" type="button">Copiar</button></div><pre id="prompt2"></pre></div>
+    <p class="nota">Revisa siempre la pieza antes de publicarla. Nada de cifras, casos ni testimonios inventados.</p>
+  </section>
+</main>
+<script src="gen.js" defer></script>
+</body>
+</html>
