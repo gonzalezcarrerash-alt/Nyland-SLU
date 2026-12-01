@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SonCare BCN · Panel interno (propuesta)</title>
+<link rel="stylesheet" href="../comun.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top">
+  <div class="marca"><span class="logo">S</span><div><b>SonCare BCN</b><small>Panel interno</small></div></div>
+  <span class="demo-tag">Propuesta · datos de ejemplo</span>
+  <div class="acciones">
+    <button class="btn-sec" id="abrirGlosario">📖 Palabras clave</button>
+    <button class="btn" id="empezarTour">▶ Visita guiada</button>
+  </div>
+</header>
+
+<div class="app">
+  <nav class="menu" id="menu" aria-label="Secciones del panel"></nav>
+  <main class="contenido">
+    <div class="cab-seccion">
+      <div><span class="k" id="secK"></span><h1 id="secTitulo"></h1></div>
+    </div>
+    <div class="cuerpo">
+      <section class="vista" id="vista" aria-live="polite"></section>
+      <aside class="ayuda" id="ayuda"></aside>
+    </div>
+  </main>
+</div>
+
+<div class="capa" id="tour" hidden>
+  <div class="tour-caja" role="dialog" aria-label="Visita guiada">
+    <span class="k" id="tourPaso"></span>
+    <h2 id="tourTitulo"></h2>
+    <p id="tourTexto"></p>
+    <div class="tour-acc"><button class="btn-sec" id="tourAtras">← Atrás</button><button class="btn-sec" id="tourCerrar">Salir</button><button class="btn" id="tourSig">Siguiente →</button></div>
+  </div>
+</div>
+
+<div class="capa" id="glosario" hidden>
+  <div class="tour-caja ancha" role="dialog" aria-label="Palabras clave">
+    <h2>Palabras clave, sin tecnicismos</h2>
+    <dl id="glosarioLista"></dl>
+    <div class="tour-acc"><button class="btn" id="glosarioCerrar">Entendido</button></div>
+  </div>
+</div>
+
+<footer class="pie">Propuesta de <b>Nyland Consulting</b> para SonCare BCN · Los datos son inventados para mostrar el funcionamiento · El software final se adapta tras escuchar a vuestro equipo.</footer>
+<script src="panel.js" defer></script>
+</body>
+</html>
