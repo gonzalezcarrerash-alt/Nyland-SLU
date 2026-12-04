@@ -21,6 +21,7 @@
       <div><h3>${i + 1}. ${esc(x.n)}</h3><div class="meta">${esc(x.z)} · ${esc(x.s)} · ~${x.km} km de Calafell</div>
         <span class="chip ${x.c === 'Llamada' ? 'll' : ''}">${x.c === 'Visita' ? '🚶 Visita' : '📞 Llamada'}</span>${x.pr ? `<span class="chip">Prioridad ${esc(x.pr)}</span>` : ''}
         <ul class="motivos">${x.m.map(m => `<li>${esc(m)}</li>`).join('')}</ul>
+        ${x.tel ? `<div class="meta">📞 ${x.tel.split(' · ').map(t => `<a href="tel:+34${t.replace(/\s/g, '')}">${esc(t)}</a>`).join(' · ')}${x.mail ? ` · ✉️ ${esc(x.mail)}` : ''}${x.nota ? `<br><small>${esc(x.nota)}</small>` : ''}</div>` : ''}
         <div class="gancho"><b>Frase de apertura</b>${esc(x.g)}</div></div>
       <div class="acc"><a class="btn" href="${x.maps}" target="_blank" rel="noopener">📍 Teléfono y dirección</a>
         <button class="btn sec" data-g>📝 Guion</button>
