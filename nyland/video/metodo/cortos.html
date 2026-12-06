@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nyland · Cortos</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<style>
+.short{position:absolute;inset:0;display:none}
+.short.on{display:block}
+.clock{font:500 calc(var(--u)*24)/1 var(--mono);color:var(--oro);letter-spacing:.02em}
+.big{font:400 calc(var(--u)*13)/1.02 var(--serif);text-align:center}
+.big em{font-style:italic;color:var(--oro)}
+.strike{position:relative;display:inline-block}
+.strike i{position:absolute;left:-2%;right:-2%;top:52%;height:calc(var(--u)*.8);background:var(--oro);transform-origin:left center}
+.label{font:500 calc(var(--u)*3.4)/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;padding:calc(var(--u)*1.6) calc(var(--u)*3);border-radius:999px;border:1px solid currentColor}
+.label.m{color:rgba(242,245,240,.6)}.label.v{color:var(--menta)}
+body.v .phone{width:calc(var(--u)*38);height:calc(var(--u)*66)}
+body.v .h1{font-size:calc(var(--u)*12.5)}
+body.v .h2{font-size:calc(var(--u)*9.2)}
+body.v .p{font-size:calc(var(--u)*5.4)}
+body.v .kicker{font-size:calc(var(--u)*3.3);text-align:center;line-height:1.5;max-width:calc(var(--u)*86);letter-spacing:.2em}
+#endcard .pillars{font-size:calc(var(--u)*3.4);letter-spacing:.16em;white-space:nowrap}
+.strike{white-space:nowrap}
+#mito .h2{font-size:calc(var(--u)*8.6);line-height:1.3}
+</style>
+</head>
+<body class="v">
+<div id="stage">
+<div id="brand">Nyland · Consulting</div>
+
+<!-- 1 · El efecto miércoles -->
+<div class="short" id="miercoles" data-d="13">
+  <section class="scene" data-s="0" data-e="6.2">
+    <div class="kicker" data-a="-0.6">Una pregunta incómoda</div><div class="gap2"></div>
+    <div class="h1" data-a="-0.6">¿Por qué tu empresa rinde menos <em>los miércoles?</em></div>
+    <div class="week"><div class="day" data-a="1.2">L</div><div class="day" data-a="1.35">M</div><div class="day x" data-a="1.5" data-pop="1">X</div><div class="day" data-a="1.65">J</div><div class="day" data-a="1.8">V</div></div>
+  </section>
+  <section class="scene" data-s="6" data-e="10.2">
+    <div class="h2" data-a="6.2">No ha pasado nada.</div>
+    <div class="h2" data-a="6.9">Nadie ha faltado.</div><div class="gap1"></div>
+    <div class="h2" data-a="7.7"><em>Y aun así, todo cuesta más.</em></div><div class="gap3"></div>
+    <div class="kicker" data-a="8.6">Lo llamamos el efecto miércoles</div>
+  </section>
+</div>
+
+<!-- 2 · Recepción 13:47 -->
+<div class="short" id="recepcion" data-d="12.5">
+  <section class="scene" data-s="0" data-e="5.7">
+    <div class="h1" data-a="-0.6">Tu marca no es <em>tu logo.</em></div><div class="gap3"></div>
+    <div class="p" data-a="1.6">Es cómo contesta tu recepción…</div><div class="gap2"></div>
+    <div class="clock" data-a="2.6" data-pop="1">13:47</div><div class="gap1"></div>
+    <div class="kicker" data-a="3.2">un miércoles a la hora punta</div>
+  </section>
+  <section class="scene" data-s="5.5" data-e="9.7">
+    <div class="h2" data-a="5.7">Por eso empezamos escuchando</div>
+    <div class="h2" data-a="6.4"><em>a quien coge el teléfono.</em></div>
+  </section>
+</div>
+
+<!-- 3 · De dirección a limpieza -->
+<div class="short" id="todos" data-d="13">
+  <section class="scene" data-s="0" data-e="4.2">
+    <div class="h1" data-a="-0.6">¿A quién escucha una consultora?</div><div class="gap2"></div>
+    <div class="p" data-a="1.6">Normalmente, a dirección.</div>
+  </section>
+  <section class="scene" data-s="4" data-e="10.2">
+    <div class="h1" data-a="4.2"><em>Nosotros, a todos.</em></div>
+    <div class="roles">
+      <span class="chip" data-a="5.0">Dirección</span><span class="chip" data-a="5.2">Recepción</span><span class="chip" data-a="5.4">Administración</span><span class="chip" data-a="5.6">Encargados</span><span class="chip" data-a="5.8">Equipo técnico</span><span class="chip" data-a="6.0">Comercial</span><span class="chip" data-a="6.2">Limpieza</span>
+    </div><div class="gap3"></div>
+    <div class="kicker" data-a="7.4">Porque cada puesto ve algo que los demás no ven</div>
+  </section>
+</div>
+
+<!-- 4 · La IA propone, una persona decide -->
+<div class="short" id="regla" data-d="13">
+  <section class="scene" data-s="0" data-e="3.7">
+    <div class="h1" data-a="-0.6">¿La IA decide por tu equipo?</div><div class="gap3"></div>
+    <div class="big" data-a="1.5" data-pop="1"><em>No.</em></div>
+  </section>
+  <section class="scene" data-s="3.5" data-e="10.2">
+    <div class="h2" data-a="3.7">La IA <em>propone</em>.<br>Una persona <em>decide</em>.</div>
+    <div class="duo">
+      <div class="card" data-a="4.8"><div class="l">Propuesta de la IA</div><div class="b">«Este presupuesto lleva días sin respuesta. ¿Envío un recordatorio?»</div></div>
+      <div class="arrow" data-a="5.8">→</div>
+      <div class="card p2" data-a="6.2"><div class="l">Decide tu equipo</div><div class="b">Revisa, ajusta y aprueba.</div><div class="btns"><span class="btn">Editar</span><span class="btn ok" data-pop="1" data-a="7.4">Aprobar</span></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- 5 · Un presupuesto sin seguimiento -->
+<div class="short" id="presupuesto" data-d="14">
+  <section class="scene" data-s="0" data-e="5.7">
+    <div class="h2" data-a="-0.6">Un presupuesto sin seguimiento casi nunca es un no.</div><div class="gap3"></div>
+    <div class="h1" data-a="2.2"><em>Es un «se me pasó».</em></div>
+  </section>
+  <section class="scene" data-s="5.5" data-e="11.2">
+    <div class="kicker" data-a="5.7">Lo vemos al dibujar el día a día</div>
+    <div class="map">
+      <div class="node" data-a="6.0">Presupuesto</div><div class="link" data-grow="6.4"></div>
+      <div class="node knot" data-a="6.7" data-pop="1">Seguimiento<span class="flag"><span data-a="7.6" style="display:inline-block">Aquí se atasca</span></span></div><div class="link" data-grow="7.1"></div>
+      <div class="node" data-a="7.4">Cita / obra</div>
+    </div><div class="gap3"></div>
+    <div class="p" data-a="8.4">La IA recuerda. Tu equipo decide a quién llamar.</div>
+  </section>
+</div>
+
+<!-- 6 · Mito / Verdad -->
+<div class="short" id="mito" data-d="13">
+  <section class="scene" data-s="0" data-e="5.2">
+    <div class="label m" data-a="-0.6">Mito</div><div class="gap3"></div>
+    <div class="h2" data-a="0.3"><span class="strike">La IA se compra<i data-grow="2.6"></i></span><br><span class="strike">como una<i data-grow="2.85"></i></span><br><span class="strike">herramienta.<i data-grow="3.1"></i></span></div>
+  </section>
+  <section class="scene" data-s="5" data-e="10.2">
+    <div class="label v" data-a="5.2">Verdad</div><div class="gap3"></div>
+    <div class="h1" data-a="5.5">Empieza escuchando <em>a tu equipo.</em></div><div class="gap2"></div>
+    <div class="p" data-a="7.0">Lo que ya funciona, se queda.</div>
+  </section>
+</div>
+
+<!-- 7 · IA solo donde ahorra tiempo -->
+<div class="short" id="donde" data-d="14">
+  <section class="scene" data-s="0" data-e="4.2">
+    <div class="h1" data-a="-0.6">¿IA para todo?</div><div class="gap2"></div>
+    <div class="h2" data-a="1.4"><em>Solo donde ahorra tiempo.</em></div>
+  </section>
+  <section class="scene" data-s="4" data-e="11.2">
+    <div class="tasks">
+      <div class="task" data-a="4.3"><span>Responder lo de siempre</span><span class="tag ia">IA</span></div>
+      <div class="task" data-a="4.9"><span>Recordar y confirmar citas</span><span class="tag ia">IA</span></div>
+      <div class="task" data-a="5.5"><span>Seguir cada presupuesto</span><span class="tag ia">IA</span></div>
+      <div class="task" data-a="6.3"><span>El trato con el cliente</span><span class="tag pe">Persona</span></div>
+      <div class="task" data-a="6.9"><span>Las decisiones</span><span class="tag pe">Persona</span></div>
+    </div><div class="gap3"></div>
+    <div class="kicker" data-a="8.0">Lo repetitivo, a la IA. Lo humano, a tu equipo.</div>
+  </section>
+</div>
+
+<!-- 8 · Instalar no basta -->
+<div class="short" id="crece" data-d="13">
+  <section class="scene" data-s="0" data-e="3.7">
+    <div class="h1" data-a="-0.6">Instalar no basta.</div>
+  </section>
+  <section class="scene" data-s="3.5" data-e="10.2">
+    <div class="step" data-a="3.7"><span class="n">03</span><span class="t">Crece</span></div><div class="gap2"></div>
+    <div class="li" data-a="4.5"><b>·</b><span>Formamos a cada persona.</span></div>
+    <div class="li" data-a="5.2"><b>·</b><span>Nos quedamos a mantenerlo.</span></div>
+    <div class="li" data-a="5.9"><b>·</b><span>Tu empresa, en tu móvil.</span></div><div class="gap2"></div>
+    <div class="phone" data-a="6.4" data-pop="1">
+      <div class="ph">Panel · Hoy</div><div class="pt">Tu empresa,<br>en tu móvil</div>
+      <div class="row"><span class="dot"></span><span class="bar" style="width:60%"></span></div>
+      <div class="row"><span class="dot g"></span><span class="bar" style="width:45%"></span></div>
+      <div class="chart"><i data-bar="7.2" style="height:55%"></i><i data-bar="7.35" style="height:70%"></i><i class="x" data-bar="7.5" style="height:62%"></i><i data-bar="7.65" style="height:78%"></i><i data-bar="7.8" style="height:66%"></i></div>
+    </div>
+  </section>
+</div>
+
+<!-- Cierre común (se coloca en los últimos 3 s de cada corto) -->
+<section class="scene" id="endcard" data-s="0" data-e="999">
+  <img class="logo" src="logo-nyland-consulting.png" data-e0="0.2" data-pop="1" alt="" style="width:calc(var(--u)*40);height:calc(var(--u)*40)">
+  <div class="gap2"></div>
+  <div class="pillars" data-e0="0.6">Escucha · Transforma · Crece</div>
+  <div class="gap3"></div>
+  <div class="cta" data-e0="1.0">Aplica el método.</div>
+  <div class="gap2"></div>
+  <div class="kicker" data-e0="1.4">Nyland Consulting</div>
+</section>
+
+<div id="prog"></div>
+</div>
+<script>
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const q=new URLSearchParams(location.search);
+const sh=document.getElementById(q.get('id')||'miercoles'); sh.classList.add('on');
+const D=+sh.dataset.d, END=D-3;
+const ec=document.getElementById('endcard'); ec.dataset.s=END-0.2;
+ec.querySelectorAll('[data-e0]').forEach(el=>el.dataset.a=END+(+el.dataset.e0));
+window.DUR=D;
+const root=[sh,ec];
+const all=sel=>root.flatMap(r=>[...r.querySelectorAll(sel)]);
+window.render=function(t){
+  [...sh.querySelectorAll('.scene'),ec].forEach(s=>{
+    const a=+s.dataset.s,e=+s.dataset.e;
+    const fin = a<=0.01 ? 1 : ease((t-a)/0.4);
+    const o=Math.min(fin, 1-ease((t-(e-0.5))/0.5));
+    s.style.opacity=clamp(o); s.style.visibility=o<=0.001?'hidden':'visible';
+    s.style.transform=`scale(${1+0.03*clamp((t-a)/(Math.min(e,D)-a))})`;
+  });
+  all('[data-a]').forEach(el=>{
+    const p=(t-(+el.dataset.a))/0.55;
+    if(el.dataset.pop){const k=back(p);el.style.opacity=clamp(p*1.6);el.style.transform=`scale(${0.8+0.2*k})`;}
+    else{const k=ease(p);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*28}px)`;}
+  });
+  all('[data-grow]').forEach(el=>{const k=ease((t-(+el.dataset.grow))/0.45);
+    if(el.classList.contains('link')){el.style.transform=`scaleY(${k})`;el.style.transformOrigin='center top';}
+    else{el.style.transform=`scaleX(${k})`;el.style.transformOrigin='left center';}});
+  all('[data-bar]').forEach(el=>{const k=ease((t-(+el.dataset.bar))/0.5);el.style.transform=`scaleY(${k})`;el.style.transformOrigin='bottom';});
+  document.getElementById('prog').style.width=(clamp(t/D)*100)+'%';
+  document.getElementById('brand').style.opacity=1-clamp((t-(END-0.3))/0.4);
+};
+window.render(+(q.get('t')||0));
+</script>
+</body>
+</html>
