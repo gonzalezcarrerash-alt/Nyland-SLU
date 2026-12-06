@@ -146,6 +146,24 @@ section{position:relative}
 .leyenda div{font-size:13px;color:var(--claro-s);border-top:2px solid var(--c);padding-top:10px}
 .leyenda b{display:block;color:var(--claro);font-weight:500;margin-bottom:4px}
 
+/* ——— Hilo 3D (assets/js/nyland-3d.js): un lienzo fijo detrás del contenido ——— */
+#hilo3d{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s}
+.tres #hilo3d{opacity:1}
+.claro,.hueso{position:relative;z-index:2}
+[data-hilo]{position:relative}
+[data-hilo]>.wrap{position:relative;z-index:2}
+.mando3d{display:none}
+.tres .portada .mapa{visibility:hidden}
+.tres .mando3d{display:flex;position:absolute;z-index:3;right:max(var(--m),calc((100vw - var(--max))/2 + var(--m)));bottom:56px;align-items:center;gap:18px}
+.mando3d .estado i{background:#E3795B}
+.portada.ordenada .mando3d .estado i{background:var(--menta)}
+@media (max-width:900px){
+  .tres .portada .mapa{display:none}
+  .tres .portada{min-height:100svh}
+  .tres .mando3d{left:20px;right:20px;bottom:28px;justify-content:space-between}
+  .tres .mando3d .estado{font-size:12.5px;max-width:15ch}
+  .tres .mando3d .boton{white-space:nowrap;padding:0 18px}
+}
 /* ——— Filtro humano: la IA en Geist Mono, la persona en Newsreader cursiva y trazo a mano ——— */
 .filtro{background:var(--noche);border-top:1px solid var(--claro-l)}
 .filtro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
@@ -446,6 +464,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 <body>
 <script>document.documentElement.classList.add('js')</script>
 
+<canvas id="hilo3d" aria-hidden="true"></canvas>
 <header class="top" id="top">
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Nyland Consulting, inicio"><img src="assets/logo-nyland-consulting-web.png" alt="" width="34" height="34"><span><b>Nyland</b><small>CONSULTING</small></span></a>
@@ -462,7 +481,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 <main id="inicio">
 
 <!-- PORTADA -->
-<section class="portada plano">
+<section class="portada plano" data-hilo="portada">
   <div class="wrap">
     <div>
       <h1 class="entra" style="animation-delay:.08s">Tu empresa ya sabe lo que le pasa. <em>Nadie le ha preguntado.</em></h1>
@@ -488,10 +507,14 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
       <div class="leyenda" id="leyenda" hidden></div>
     </div>
   </div>
+  <div class="mando3d">
+      <p class="estado"><i></i><span id="estado3d">Así lo vive hoy tu equipo.</span></p>
+      <button class="boton fantasma" id="aplicar3d" type="button">Aplica el método <span class="fl">→</span></button>
+    </div>
 </section>
 
 <!-- FILTRO HUMANO -->
-<section class="banda filtro" id="filtro">
+<section class="banda filtro" id="filtro" data-hilo="filtro">
   <div class="wrap">
     <div class="rv">
       <span class="etiqueta">El filtro Nyland</span>
@@ -542,7 +565,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 </section>
 
 <!-- SECTORES -->
-<section class="banda sectores" id="sectores">
+<section class="banda sectores" id="sectores" data-hilo="sectores">
   <div class="wrap">
     <div class="rv">
       <span class="etiqueta">Sectores</span>
@@ -601,7 +624,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 </section>
 
 <!-- MÉTODO -->
-<section class="banda metodo plano" id="metodo">
+<section class="banda metodo plano" id="metodo" data-hilo="metodo">
   <div class="wrap">
     <div class="rv">
       <span class="etiqueta">El método Nyland</span>
@@ -710,7 +733,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 </section>
 
 <!-- CONTACTO -->
-<section class="contacto plano" id="contacto">
+<section class="contacto plano" id="contacto" data-hilo="contacto">
   <div class="wrap grid">
     <div class="rv">
       <span class="etiqueta">Tu turno</span>
@@ -743,7 +766,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 </section>
 </main>
 
-<footer class="pie">
+<footer class="pie" data-hilo="pie">
   <div class="wrap">
     <div class="cierre">
       <div><p class="g">Aplica el <em>método.</em></p><div class="motivo"><i></i>Trabajador<span></span><i></i>Equipo<span></span><i></i>Empresa</div></div>
@@ -1014,5 +1037,6 @@ const vb = () => barra.classList.toggle('ver', scrollY > innerHeight*.9 && conta
 addEventListener('scroll', vb, {passive:true}); vb();
 }
 </script>
+<script src="assets/js/nyland-3d.js" defer></script>
 </body>
 </html>

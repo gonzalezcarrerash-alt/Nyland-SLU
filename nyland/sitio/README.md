@@ -27,3 +27,11 @@ redactado. Alternativa por email a contacto@nylandconsulting.es.
 servidor `privacidad.html`, `aviso-legal.html` y `assets/og-nyland.jpg`.
 
 Fuentes (Google Fonts): Newsreader, Geist, Geist Mono.
+
+**Hilo 3D (v6):** `assets/js/nyland-3d.js` dibuja con Three.js (licencia MIT) las tres líneas
+Trabajador · Equipo · Empresa en un lienzo fijo detrás del contenido. Cambian de forma en cada
+sección oscura: enredo → orden en la portada, aro de oro del filtro humano, raíles en sectores,
+estaciones del método y convergencia en el pie. Las secciones claras las tapan. Si el navegador
+no tiene WebGL, se queda el mapa SVG de antes. Fuente: `src/nyland-3d.src.js`; para regenerar:
+`npx esbuild src/nyland-3d.src.js --bundle --minify --format=iife --outfile=assets/js/nyland-3d.js`
+(con `three` instalado).
