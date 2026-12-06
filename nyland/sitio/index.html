@@ -106,8 +106,7 @@ section{position:relative}
 .portada .lead{font:300 clamp(17px,1.35vw,20px)/1.6 var(--sans);color:var(--claro-s);margin-top:26px;max-width:40ch}
 .portada .lead b{color:var(--claro);font-weight:500}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.garantia{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font-size:13.5px;color:var(--claro-s)}
-.garantia span::before{content:"✓";color:var(--menta);margin-right:7px}
+.garantia{margin-top:20px;font-size:14px;color:var(--claro-s)}
 .siguiente{margin-top:14px;font-size:14px;color:var(--claro-s);max-width:44ch}
 .siguiente b{color:var(--claro);font-weight:500}
 .js .portada .entra{opacity:0;transform:translateY(16px);animation:entra 1s cubic-bezier(.2,.7,.2,1) forwards}
@@ -123,7 +122,6 @@ section{position:relative}
 .mapa-cab .t b{color:var(--claro);font-weight:500}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{border:0;cursor:pointer;font:500 13px/1 var(--sans);padding:9px 13px;border-radius:999px;background:rgba(242,245,240,.06);color:var(--claro-s);box-shadow:inset 0 0 0 1px var(--claro-l);transition:all .2s;display:inline-flex;align-items:center;gap:7px}
-.chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .chip:hover{color:var(--claro)}
 .chip[aria-pressed="true"]{background:var(--marfil);color:var(--noche);box-shadow:none}
 .lienzo{position:relative;aspect-ratio:800/470}
@@ -138,6 +136,8 @@ section{position:relative}
 .lienzo .nudo circle.h{fill:none;stroke:#E3795B;stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:onda 2s ease-out infinite}
 @keyframes onda{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
 .lienzo .nudo text{font:500 13px var(--sans);fill:#F4B9A6;paint-order:stroke;stroke:var(--panel);stroke-width:6px}
+.mapa-cab[hidden],.leyenda[hidden]{display:none!important}
+.mapa .lienzo{margin-top:18px}
 .mapa-pie{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:0 18px 18px 20px;flex-wrap:wrap}
 .estado{font-size:14px;color:var(--claro-s);display:flex;align-items:center;gap:10px;max-width:46ch}
 .estado i{flex:none;width:9px;height:9px;border-radius:50%;background:#E3795B;transition:background .4s}
@@ -146,6 +146,39 @@ section{position:relative}
 .leyenda div{font-size:13px;color:var(--claro-s);border-top:2px solid var(--c);padding-top:10px}
 .leyenda b{display:block;color:var(--claro);font-weight:500;margin-bottom:4px}
 
+/* ——— Filtro humano: la IA en Geist Mono, la persona en Newsreader cursiva y trazo a mano ——— */
+.filtro{background:var(--noche);border-top:1px solid var(--claro-l)}
+.filtro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
+.codigo{margin-top:34px;display:grid;gap:10px}
+.codigo .maq{font:400 14px var(--mono);color:var(--claro-s);letter-spacing:.01em}
+.codigo .hum{font:italic 400 22px/1 var(--serif);color:var(--oro-c)}
+.interruptor{margin-top:30px;display:flex;flex-direction:row;width:max-content;align-items:center;gap:12px;border:0;background:none;color:var(--claro);font:500 15px var(--sans);cursor:pointer;padding:0}
+.interruptor .riel{flex:none;display:block;width:46px;height:26px;border-radius:999px;background:var(--claro-l);position:relative;transition:background .3s}
+.interruptor .riel span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--marfil);transition:transform .3s}
+.interruptor[aria-pressed="true"] .riel{background:var(--oro)}
+.interruptor[aria-pressed="true"] .riel span{transform:translateX(20px);background:var(--noche)}
+.hoja{background:#FCFDFA;color:var(--tinta);border-radius:6px;padding:28px clamp(22px,3vw,40px) 26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(.6deg)}
+.hoja-cab{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--tinta-s);padding-bottom:16px;border-bottom:1px dashed var(--linea);letter-spacing:.02em}
+.hoja ol{list-style:none;margin:0;padding:0}
+.hoja li{padding:18px 0;border-bottom:1px dashed var(--linea)}
+.hoja .txt{position:relative;display:inline;font:400 14.5px/1.6 var(--mono);color:var(--tinta);transition:color .5s}
+.hoja .no .txt{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'><path d='M2 12 C 60 6, 120 15, 180 9 S 270 7, 298 11' fill='none' stroke='%239C3B2A' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>") no-repeat left 55%/0% 16px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.6,0,.2,1), color .5s}
+.hoja .si .txt{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'><path d='M3 8 C 80 12, 190 3, 297 7' fill='none' stroke='%232F5C49' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/></svg>") no-repeat left 100%/0% 10px;padding-bottom:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .9s cubic-bezier(.6,0,.2,1)}
+.hoja.filtrada .txt{background-size:100% 16px}
+.hoja.filtrada .si .txt{background-size:100% 10px}
+.hoja .nota{display:block;margin-top:8px;font:italic 400 clamp(19px,1.6vw,22px)/1.3 var(--serif);opacity:0;transform:translateY(-4px);transition:opacity .5s, transform .5s}
+.hoja .no .nota{color:#9C3B2A}.hoja .si .nota{color:var(--verde-3)}
+.hoja.filtrada .nota{opacity:1;transform:none}
+.hoja.filtrada .no .txt{color:var(--tinta-s)}
+.hoja li:nth-child(2) .txt,.hoja li:nth-child(2) .nota{transition-delay:.45s}
+.hoja li:nth-child(3) .txt,.hoja li:nth-child(3) .nota{transition-delay:.9s}
+.hoja li:nth-child(4) .txt,.hoja li:nth-child(4) .nota{transition-delay:1.35s}
+.hoja-pie{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+.visto{font:400 12.5px var(--sans);color:var(--tinta-s);display:inline-flex;align-items:center;gap:8px}
+.visto::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.hoja:not(.filtrada) .hoja-pie{opacity:.25}
+.hoja-pie{transition:opacity .5s 1.6s}
+@media (max-width:900px){.filtro .wrap{grid-template-columns:minmax(0,1fr)}.hoja{transform:none}}
 /* ——— Trabajador → Equipo → Empresa ——— */
 .selector{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);margin-top:44px}
 .selector button{border:0;cursor:pointer;padding:12px 18px;border-radius:999px;background:transparent;font:500 14.5px var(--sans);color:var(--tinta-s);transition:all .25s}
@@ -167,12 +200,9 @@ section{position:relative}
 /* ——— Sectores ——— */
 .sectores{background-color:var(--noche)}
 .pestanas{display:flex;gap:8px;flex-wrap:wrap;margin-top:48px;padding-bottom:28px;border-bottom:1px solid var(--claro-l)}
-.pestana{border:0;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:14px;background:rgba(242,245,240,.04);box-shadow:inset 0 0 0 1px var(--claro-l);color:var(--claro-s);font:500 15px var(--sans);transition:all .25s}
-.pestana .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(242,245,240,.06)}
-.pestana svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pestana{border:0;cursor:pointer;display:flex;align-items:center;padding:15px 22px;border-radius:14px;background:rgba(242,245,240,.04);box-shadow:inset 0 0 0 1px var(--claro-l);color:var(--claro-s);font:500 15px var(--sans);transition:all .25s}
 .pestana:hover{color:var(--claro)}
 .pestana[aria-selected="true"]{background:var(--marfil);color:var(--noche);box-shadow:none}
-.pestana[aria-selected="true"] .ic{background:var(--verde);color:var(--menta)}
 .sector{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);margin-top:48px;transition:opacity .25s}
 .sector.cambia{opacity:0}
 .sector h3{font-size:clamp(34px,3.4vw,52px)}
@@ -193,7 +223,8 @@ section{position:relative}
 .par .arreglo p{font-size:15.5px;color:var(--claro)}
 .decide{display:block;margin-top:10px;font-size:12.5px;color:var(--claro-s)}
 .decide::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--oro);margin-right:8px;vertical-align:1px}
-.decide b{color:var(--oro-c);font-weight:500}
+.decide .maq{font:400 12px var(--mono);color:var(--claro-s);margin-right:12px}
+.decide .hum{font:italic 400 17px var(--serif);color:var(--oro-c)}
 .aviso{font-size:13px;color:var(--claro-s);margin-top:18px}
 
 /* ——— Miércoles ——— */
@@ -293,7 +324,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .doc .enc{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13.5px;color:var(--tinta-s);border-bottom:1px solid var(--linea);padding-bottom:18px}
 .clausulas{list-style:none;margin:16px 0 0;padding:0}
 .clausulas li{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:20px 0;border-bottom:1px solid var(--linea);font:400 clamp(20px,1.9vw,26px)/1.3 var(--serif)}
-.clausulas li::before{content:"";width:24px;height:24px;margin-top:4px;border-radius:50%;background:var(--verde) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4 8-9' fill='none' stroke='%2396E1BE' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/14px no-repeat}
+.clausulas li::before{content:"";width:22px;height:1.5px;margin-top:.7em;background:var(--verde)}
 .firma{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:44px;flex-wrap:wrap}
 .firma .l{flex:1;min-width:230px;max-width:340px}
 .firma svg{width:100%;height:auto;display:block}
@@ -321,7 +352,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .contacto h2 em{font-style:italic;color:var(--marfil)}
 .contacto ul{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:10px}
 .contacto li{display:flex;gap:12px;align-items:center;font-size:15.5px;color:var(--claro-s)}
-.contacto li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(150,225,190,.12);color:var(--menta);font-size:13px}
+.contacto li::before{content:"";flex:none;width:18px;height:1.5px;background:var(--menta)}
 form.pedir{background:var(--marfil);color:var(--tinta);border-radius:24px;padding:clamp(24px,3vw,40px);display:grid;gap:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
 form.pedir .t{font:400 28px/1.1 var(--serif)}
 form.pedir .t small{display:block;font:400 14px var(--sans);color:var(--tinta-s);margin-top:6px}
@@ -423,19 +454,16 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 <section class="portada plano">
   <div class="wrap">
     <div>
-      <span class="etiqueta entra">Consultoría de procesos e inteligencia artificial</span>
-      <h1 class="entra" style="margin-top:22px;animation-delay:.08s">Tu empresa ya sabe lo que le pasa. <em>Nadie le ha preguntado.</em></h1>
-      <p class="lead entra" style="animation-delay:.18s">Escuchamos a <b>cada persona</b> de tu equipo y convertimos lo que nos cuenta en procesos que funcionan. Con IA donde aporta. Sin ella donde no.</p>
+      <h1 class="entra" style="animation-delay:.08s">Tu empresa ya sabe lo que le pasa. <em>Nadie le ha preguntado.</em></h1>
+      <p class="lead entra" style="animation-delay:.18s">Escuchamos a cada persona de tu equipo y convertimos lo que cuenta en procesos que funcionan.</p>
       <div class="acciones entra" style="animation-delay:.26s">
         <a class="boton" href="#contacto">Reservar 15 minutos <span class="fl">→</span></a>
-        <a class="boton fantasma" href="#metodo">Ver el método</a>
       </div>
-      <div class="garantia entra" style="animation-delay:.34s"><span>Sin coste</span><span>Sin compromiso</span><span>Hablas con el consultor</span></div>
-      <p class="siguiente entra" style="animation-delay:.4s">Si encaja, el siguiente paso es el <b>Mapa de fricciones</b>: el diagnóstico completo de tu empresa, puesto a puesto.</p>
+      <p class="garantia entra" style="animation-delay:.34s">Sin coste. Hablas directamente con el consultor.</p>
     </div>
 
     <div class="mapa entra" id="mapa" style="animation-delay:.2s">
-      <div class="mapa-cab">
+      <div class="mapa-cab" hidden>
         <span class="t">Mapa de procesos · <b id="mapa-sector">Odontología</b></span>
         <div class="chips" id="chips" role="group" aria-label="Elige un sector"></div>
       </div>
@@ -443,10 +471,36 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
         <svg id="lienzo" viewBox="0 0 800 470" role="img" aria-label="Mapa de los procesos de una empresa. Pulsa Aplica el método para ordenarlo."></svg>
       </div>
       <div class="mapa-pie">
-        <p class="estado" id="estado"><i></i><span>Así funciona hoy: cada proceso va por su lado y se cruza con los demás.</span></p>
-        <button class="boton" id="aplicar" type="button">Aplica el método <span class="fl">→</span></button>
+        <p class="estado" id="estado"><i></i><span>Así lo vive hoy tu equipo.</span></p>
+        <button class="boton fantasma" id="aplicar" type="button">Aplica el método <span class="fl">→</span></button>
       </div>
-      <div class="leyenda" id="leyenda"></div>
+      <div class="leyenda" id="leyenda" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTRO HUMANO -->
+<section class="banda filtro" id="filtro">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">El filtro Nyland</span>
+      <h2 class="titulo">La IA propone. <em>Una persona decide.</em></h2>
+      <p class="entradilla">Nada de lo que escribe una máquina llega a tu empresa sin pasar antes por nosotros y por tu equipo.</p>
+      <div class="codigo">
+        <p><span class="maq">Así escribe la IA</span></p>
+        <p><span class="hum">Así corrige una persona</span></p>
+      </div>
+      <button class="interruptor" type="button" id="interruptor" aria-pressed="true"><span class="riel"><span></span></span>Filtro humano</button>
+    </div>
+    <div class="hoja rv" id="hoja">
+      <div class="hoja-cab"><span>Propuesta · Recepción de una clínica dental</span><span>Borrador de la IA</span></div>
+      <ol>
+        <li class="no"><span class="txt">Responder de forma automática todos los mensajes de WhatsApp.</span><em class="nota">No. Las urgencias las atiende una persona.</em></li>
+        <li class="si"><span class="txt">Enviar un recordatorio de cita 24 horas antes.</span><em class="nota">Sí. Con el tono de la clínica.</em></li>
+        <li class="no"><span class="txt">Sustituir la agenda actual por una herramienta nueva.</span><em class="nota">Primero, ordenar la que ya usan.</em></li>
+        <li class="si"><span class="txt">Rellenar el presupuesto con los datos de la ficha del paciente.</span><em class="nota">Sí. Lo revisa la coordinadora antes de enviarlo.</em></li>
+      </ol>
+      <div class="hoja-pie"><span class="visto">Revisado por el consultor</span><span class="visto">Aprobado por la clínica</span></div>
     </div>
   </div>
 </section>
@@ -457,7 +511,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="rv">
       <span class="etiqueta">Por qué existimos</span>
       <h2 class="titulo">Lo que le pasa a una persona le acaba pasando a <em>toda la empresa</em>.</h2>
-      <p class="entradilla">Cuando a alguien le faltan herramientas, procesos claros o formación, su trabajo se resiente. Su equipo lo nota y, al final, el cliente también. Por eso empezamos por el puesto, no por la herramienta.</p>
+      <p class="entradilla">Por eso empezamos por el puesto, no por la herramienta.</p>
     </div>
     <div class="rv">
       <div class="selector" role="group" aria-label="Elige qué cambiamos" id="selector">
@@ -482,7 +536,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="rv">
       <span class="etiqueta">Sectores</span>
       <h2 class="titulo">Cada sector se atasca en un <em>sitio distinto</em>.</h2>
-      <p class="entradilla">Por eso no llegamos con una plantilla. Elige el tuyo: así suena una primera ronda de entrevistas, esto es lo que solemos cambiar y quién de tu equipo da el visto bueno.</p>
+      <p class="entradilla">Elige el tuyo y escucha lo que suele contar tu equipo.</p>
     </div>
     <div class="pestanas" id="pestanas" role="tablist" aria-label="Sectores"></div>
     <div class="sector" id="sector" role="tabpanel" aria-live="polite">
@@ -500,33 +554,13 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
   </div>
 </section>
 
-<!-- MIÉRCOLES -->
-<section class="banda hueso plano">
-  <div class="wrap">
-    <div class="rv">
-      <span class="etiqueta">Un patrón que se repite</span>
-      <h2 class="titulo">El efecto <em>miércoles</em>.</h2>
-      <p class="entradilla">Hay días en que todo coincide y nadie sabe explicar por qué la empresa rinde menos. No es mala suerte: es un proceso que nadie ha dibujado. Toca cada día.</p>
-    </div>
-    <div class="semana">
-      <div class="barras" id="barras" role="group" aria-label="Carga de trabajo por día"></div>
-      <div class="nota-dia rv" aria-live="polite">
-        <div class="n" id="d-n"><em>Miércoles</em></div>
-        <div class="medidor"><i id="d-m" style="width:94%"></i></div>
-        <p id="d-t"></p>
-        <small>Ilustración de una semana tipo. En el diagnóstico medimos la tuya.</small>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- TICKET -->
 <section class="banda claro calculo" id="calculadora">
   <div class="wrap">
     <div class="rv">
       <span class="etiqueta">Hagamos cuentas</span>
       <h2 class="titulo">¿Cuánto os cuesta lo que se hace <em>a mano</em>?</h2>
-      <p class="entradilla">Mueve los tres valores con los datos de tu empresa. Es una estimación rápida, no un presupuesto.</p>
+      <p class="entradilla">Mueve los tres valores con los datos de tu empresa.</p>
     </div>
     <div class="grid">
       <div class="mandos">
@@ -560,7 +594,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="rv">
       <span class="etiqueta">El método Nyland</span>
       <h2 class="titulo">Escucha, transforma, crece. <em>En ese orden.</em></h2>
-      <p class="entradilla">Primero entendemos cómo trabaja cada persona. Luego cambiamos puesto a puesto. Después nos quedamos a medir. Cada fase deja un entregable con nombre propio.</p>
+      <p class="entradilla">Cada fase deja un entregable con nombre propio.</p>
     </div>
     <div class="pista" role="tablist" aria-label="Fases del método">
       <span class="progreso" id="progreso"></span>
@@ -580,10 +614,10 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
         </div>
         <div class="checks" id="checks">
           <p class="cap"><b>Ficha de puesto · Recepción</b><span>Ejemplo</span></p>
-          <div class="c"><i>✓</i>Las citas de WhatsApp entran solas en la agenda</div>
-          <div class="c"><i>✓</i>Recordatorio de revisión automático a cada paciente</div>
-          <div class="c"><i>✓</i>Plantilla de presupuesto con los datos ya rellenos</div>
-          <div class="c"><i>✓</i>Formación en el puesto, hasta que lo domina</div>
+          <div class="c"><i></i>Las citas de WhatsApp entran solas en la agenda</div>
+          <div class="c"><i></i>Recordatorio de revisión automático a cada paciente</div>
+          <div class="c"><i></i>Plantilla de presupuesto con los datos ya rellenos</div>
+          <div class="c"><i></i>Formación en el puesto, hasta que lo domina</div>
         </div>
         <div>
           <div class="movil"><div class="pant">
@@ -641,9 +675,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
       <details><summary><h3>¿Cuánto se tarda?</h3></summary><p class="resp">Las primeras soluciones pueden estar funcionando en pocas semanas, según el caso. Las herramientas propias llegan después, cuando el Mapa de fricciones lo justifica.</p></details>
       <details><summary><h3>¿Vais a sustituir a mi equipo?</h3></summary><p class="resp">No. Nosotros nos encargamos del papeleo; tu equipo, de tus clientes. Le quitamos lo que le estorba para que haga mejor su trabajo.</p></details>
       <details><summary><h3>Ya uso programas y herramientas. ¿Tengo que cambiarlos?</h3></summary><p class="resp">No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
-      <details><summary><h3>¿Qué pasa cuando terminéis?</h3></summary><p class="resp">Nos quedamos. Cada mes hacemos la Revisión mensual con tu equipo: horas devueltas, lo que funciona y lo que hay que ajustar.</p></details>
-      <details><summary><h3>¿Por qué habláis con todo el equipo?</h3></summary><p class="resp">Porque quien vive el problema cada día es quien mejor lo conoce. Y porque un equipo al que se escucha adopta el cambio en lugar de sufrirlo.</p></details>
-    </div>
+      </div>
   </div>
 </section>
 
@@ -651,10 +683,10 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
 <section class="contacto plano" id="contacto">
   <div class="wrap grid">
     <div class="rv">
-      <span class="etiqueta">El primer paso</span>
-      <h2>Quince minutos. <em>Una conversación.</em></h2>
-      <p class="entradilla">Nos cuentas qué le quita más tiempo a tu equipo y te decimos, con franqueza, si podemos ayudarte. Si no hay nada que mejorar, también te lo decimos.</p>
-      <ul><li>Respuesta en menos de 24 horas laborables</li><li>Hablas directamente con el consultor</li><li>Sin compromiso y sin coste</li><li>Si encaja, te proponemos el Mapa de fricciones</li></ul>
+      <span class="etiqueta">Tu turno</span>
+      <h2>El método siempre ha estado aquí. <em>Ahora te toca a ti.</em></h2>
+      <p class="entradilla">Quince minutos. Nos cuentas qué le quita más tiempo a tu equipo y te decimos con franqueza si podemos ayudarte.</p>
+      <ul><li>Sin coste y sin compromiso</li><li>Respuesta en menos de 24 horas laborables</li><li>Si encaja, el siguiente paso es el Mapa de fricciones</li></ul>
     </div>
     <div class="rv">
       <form class="pedir" id="pedir" novalidate>
@@ -719,13 +751,6 @@ const onScroll = () => cab.classList.toggle('solida', scrollY > 30);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 /* ——— Sectores ——— */
-const ICO = {
-  construccion:'<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>',
-  estetica:'<svg viewBox="0 0 24 24"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9z"/><path d="M12 14v4"/></svg>',
-  odontologia:'<svg viewBox="0 0 24 24"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4 2 7 .4 2.8 1 6.5 2.5 6.5S9.5 16 12 16s3 5 4.5 5 2.1-3.7 2.5-6.5c.5-3 2-4 2-7C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/></svg>',
-  inmobiliaria:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>',
-  otro:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>'
-};
 const SECT = [
   {id:'construccion', lin:['Cliente','Obra','Oficina'], cta:'Hablemos de tu obra', dato:{n:'11,4 %', t:'de las constructoras españolas usa IA, frente al 25,7 % en servicios.', f:'Interempresas, marzo de 2026', u:'https://www.interempresas.net/Construccion/626859-Solo-el-11-por-ciento-de-las-constructoras-espanolas-utiliza-la-inteligencia-artificial.html'}, dec:['Jefe de obra','Administración','Encargado'], nombre:'Construcción', form:'Construcción y reformas',
    tit:'La obra va rápido. <em>Los papeles, no.</em>',
@@ -834,22 +859,21 @@ const aplicar = $('aplicar'), mapa = $('mapa'), estado = $('estado').querySelect
 aplicar.addEventListener('click', () => {
   const ord = objetivo === 0; desde = t; objetivo = ord ? 1 : 0; inicio = performance.now();
   mapa.classList.toggle('orden', ord);
-  aplicar.classList.toggle('fantasma', ord);
   aplicar.innerHTML = ord ? 'Ver cómo estaba <span class="fl">↺</span>' : 'Aplica el método <span class="fl">→</span>';
-  estado.textContent = ord ? 'Con el método Nyland: cada proceso en su línea, sin cruces ni atascos.' : 'Así funciona hoy: cada proceso va por su lado y se cruza con los demás.';
+  estado.textContent = ord ? 'Así queda cuando alguien pregunta.' : 'Así lo vive hoy tu equipo.';
 });
 pintar(); requestAnimationFrame(bucle);
 
 /* Chips y pestañas, sincronizados */
 const chips = $('chips'), pest = $('pestanas'), panel = $('sector');
-chips.innerHTML = SECT.map((s,i) => `<button class="chip" type="button" aria-pressed="${i===sectorActual}" data-i="${i}" aria-label="${esc(s.nombre)}">${ICO[s.id]}<span>${esc(s.nombre)}</span></button>`).join('');
-pest.innerHTML = SECT.map((s,i) => `<button class="pestana" role="tab" aria-selected="${i===sectorActual}" data-i="${i}"><span class="ic">${ICO[s.id]}</span>${esc(s.nombre)}</button>`).join('');
+chips.innerHTML = SECT.map((s,i) => `<button class="chip" type="button" aria-pressed="${i===sectorActual}" data-i="${i}" aria-label="${esc(s.nombre)}"><span>${esc(s.nombre)}</span></button>`).join('');
+pest.innerHTML = SECT.map((s,i) => `<button class="pestana" role="tab" aria-selected="${i===sectorActual}" data-i="${i}">${esc(s.nombre)}</button>`).join('');
 const pintarSector = () => {
   const S = SECT[sectorActual];
   $('s-tit').innerHTML = S.tit; $('s-desc').textContent = S.desc;
   $('s-cta').innerHTML = esc(S.cta) + ' <span class="fl">→</span>';
   $('s-dato').innerHTML = S.dato ? `<p class="dato"><b>${esc(S.dato.n)}</b>${esc(S.dato.t)} Fuente: <a href="${esc(S.dato.u)}" target="_blank" rel="noopener">${esc(S.dato.f)}</a>.</p>` : '';
-  $('s-pares').innerHTML = S.pares.map(([v,q,a],k) => `<div class="par"><div class="voz"><q>${esc(v)}</q><small>${esc(q)}</small></div><div class="flecha" aria-hidden="true">→</div><div class="arreglo"><small>Con el método</small><p>${esc(a)}</p><span class="decide">Lo propone el sistema · decide <b>${esc(S.dec[k].toLowerCase())}</b></span></div></div>`).join('');
+  $('s-pares').innerHTML = S.pares.map(([v,q,a],k) => `<div class="par"><div class="voz"><q>${esc(v)}</q><small>${esc(q)}</small></div><div class="flecha" aria-hidden="true">→</div><div class="arreglo"><small>Con el método</small><p>${esc(a)}</p><span class="decide"><span class="maq">Lo propone la IA</span><span class="hum">Decide ${esc(S.dec[k].toLowerCase())}</span></span></div></div>`).join('');
 };
 const elegir = i => {
   sectorActual = i;
@@ -863,6 +887,10 @@ pest.addEventListener('click', e => { const b = e.target.closest('.pestana'); if
 $('s-cta').addEventListener('click', () => { $('f-sector').value = SECT[sectorActual].form; });
 etiquetar(); pintarSector();
 
+/* ——— Filtro humano ——— */
+const hoja = $('hoja'), inter = $('interruptor');
+new IntersectionObserver((es,o) => es.forEach(e => { if (e.isIntersecting) { setTimeout(() => hoja.classList.add('filtrada'), 500); o.disconnect(); } }), {threshold:.45}).observe(hoja);
+inter.addEventListener('click', () => { const on = inter.getAttribute('aria-pressed') !== 'true'; inter.setAttribute('aria-pressed', on); hoja.classList.toggle('filtrada', on); });
 /* ——— Trabajador → Equipo → Empresa ——— */
 const PIL = [
   {t:'Damos a cada puesto lo que necesita para dejar de pelearse con lo que no es su trabajo.', n:['Deja de copiar datos a mano y de buscar papeles.','Nadie espera a que otro le pase la información.','El cliente recibe respuesta antes, y bien.']},
@@ -885,18 +913,6 @@ const verPilar = i => {
 selB.forEach(b => b.addEventListener('click', () => verPilar(+b.dataset.i)));
 nodos.forEach((n,k) => n.querySelector('p').textContent = PIL[0].n[k]);
 $('pilar-txt').textContent = PIL[0].t;
-
-/* ——— Miércoles ——— */
-const DIAS = [['Lunes',46,'Se recupera lo pendiente del fin de semana. Mucho correo, poca planificación.'],
-  ['Martes',60,'Ritmo normal, pero se acumulan presupuestos sin enviar y llamadas por devolver.'],
-  ['Miércoles',94,'Proveedores, clientes y llamadas a la vez. Nadie lo ha planificado nunca, y se nota.'],
-  ['Jueves',55,'Se apagan los fuegos del miércoles. Lo importante vuelve a esperar.'],
-  ['Viernes',38,'Se cierra la semana con lo que se puede. Lo que queda, pasa al lunes.']];
-const barras = $('barras');
-barras.innerHTML = DIAS.map(([d,h],i) => `<button class="dia" type="button" aria-pressed="${i===2}" data-i="${i}" aria-label="${d}"><span class="b" style="--h:${h}%"></span><span class="d">${d.slice(0,3)}</span></button>`).join('');
-const verDia = i => { barras.querySelectorAll('.dia').forEach(b => b.setAttribute('aria-pressed', +b.dataset.i===i)); $('d-n').innerHTML = '<em>' + DIAS[i][0] + '</em>'; $('d-t').textContent = DIAS[i][2]; $('d-m').style.width = DIAS[i][1] + '%'; };
-barras.addEventListener('click', e => { const b = e.target.closest('.dia'); if (b) verDia(+b.dataset.i); });
-verDia(2);
 
 /* ——— Ticket ——— */
 const fmt = n => n.toLocaleString('es-ES',{maximumFractionDigits:0});
