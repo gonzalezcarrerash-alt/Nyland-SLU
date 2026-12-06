@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nyland · El método</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{
+  --verde:#1C3A2E;--bosque:#0F231B;--noche:#0B1914;--oro:#D6B26C;--oro-c:#EAD6A6;
+  --menta:#96E1BE;--marfil:#F2F5F0;--tinta-s:#4D6159;
+  --serif:'Newsreader',Georgia,serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--noche)}
+body{font-family:var(--sans);color:var(--marfil);--u:calc(min(100vw,100vh)/100)}
+#stage{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,#183428 0%,var(--bosque) 55%,var(--noche) 100%);overflow:hidden}
+/* textura de líneas finas */
+#stage::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,rgba(214,178,108,.045) 0 1px,transparent 1px calc(var(--u)*8)),
+  repeating-linear-gradient(0deg,rgba(214,178,108,.03) 0 1px,transparent 1px calc(var(--u)*8));}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;padding:calc(var(--u)*8)}
+[data-a]{opacity:0;will-change:transform,opacity}
+.kicker{font:500 calc(var(--u)*2.1)/1 var(--mono);letter-spacing:.28em;text-transform:uppercase;color:var(--oro)}
+.h1{font:400 calc(var(--u)*8.4)/1.04 var(--serif);text-align:center;letter-spacing:-.01em}
+.h1 em,.h2 em{font-style:italic;color:var(--oro)}
+.h2{font:400 calc(var(--u)*6.8)/1.1 var(--serif);text-align:center}
+.p{font:400 calc(var(--u)*3.7)/1.35 var(--sans);text-align:center;color:rgba(242,245,240,.86);max-width:calc(var(--u)*120)}
+.gap1{height:calc(var(--u)*2)}.gap2{height:calc(var(--u)*4)}.gap3{height:calc(var(--u)*6)}
+/* semana */
+.week{display:flex;gap:calc(var(--u)*2.2);margin-top:calc(var(--u)*6)}
+.day{width:calc(var(--u)*11);height:calc(var(--u)*11);border:1px solid rgba(242,245,240,.25);border-radius:calc(var(--u)*1.6);display:flex;align-items:center;justify-content:center;font:400 calc(var(--u)*5)/1 var(--serif);color:rgba(242,245,240,.7)}
+.day.x{border-color:var(--oro);color:var(--noche);background:var(--oro)}
+/* número de paso */
+.step{display:flex;align-items:baseline;gap:calc(var(--u)*2.4)}
+.step .n{font:italic 400 calc(var(--u)*7)/1 var(--serif);color:var(--oro)}
+.step .t{font:400 calc(var(--u)*10)/1 var(--serif)}
+/* roles */
+.roles{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(var(--u)*1.6);max-width:calc(var(--u)*150);margin-top:calc(var(--u)*5)}
+.chip{padding:calc(var(--u)*1.5) calc(var(--u)*2.8);border:1px solid rgba(150,225,190,.45);border-radius:999px;font:500 calc(var(--u)*2.8)/1 var(--sans);color:var(--menta);background:rgba(150,225,190,.06)}
+/* mapa de proceso */
+.map{display:flex;align-items:center;gap:0;margin-top:calc(var(--u)*6)}
+.node{position:relative;padding:calc(var(--u)*2) calc(var(--u)*2.6);border:1px solid rgba(242,245,240,.35);border-radius:calc(var(--u)*1.2);font:500 calc(var(--u)*2.6)/1 var(--sans);white-space:nowrap;background:rgba(15,35,27,.7)}
+.node.knot{border-color:var(--oro);color:var(--oro);box-shadow:0 0 0 calc(var(--u)*.6) rgba(214,178,108,.12)}
+.link{width:calc(var(--u)*5);height:2px;background:rgba(242,245,240,.35);transform-origin:left center}
+.flag{position:absolute;left:50%;top:calc(100% + var(--u)*2.4);transform:translateX(-50%);font:500 calc(var(--u)*2.2)/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--oro);white-space:nowrap}
+/* tareas IA / persona */
+.tasks{display:flex;flex-direction:column;gap:calc(var(--u)*1.5);margin-top:calc(var(--u)*5);width:calc(var(--u)*110)}
+.task{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u)*1.9) calc(var(--u)*2.6);border-bottom:1px solid rgba(242,245,240,.14);font:400 calc(var(--u)*3)/1 var(--sans)}
+.tag{font:500 calc(var(--u)*2)/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:calc(var(--u)*1) calc(var(--u)*1.6);border-radius:999px}
+.tag.ia{color:var(--noche);background:var(--menta)}
+.tag.pe{color:var(--noche);background:var(--oro)}
+/* propone / decide */
+.duo{display:flex;align-items:center;gap:calc(var(--u)*4);margin-top:calc(var(--u)*5)}
+.card{width:calc(var(--u)*46);padding:calc(var(--u)*3);border-radius:calc(var(--u)*1.8);border:1px solid rgba(150,225,190,.4);background:rgba(150,225,190,.06);text-align:left}
+.card.p2{border-color:rgba(214,178,108,.6);background:rgba(214,178,108,.08)}
+.card .l{font:500 calc(var(--u)*1.9)/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--menta);margin-bottom:calc(var(--u)*1.8)}
+.card.p2 .l{color:var(--oro)}
+.card .b{font:400 calc(var(--u)*2.8)/1.3 var(--sans)}
+.btns{display:flex;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.4)}
+.btn{font:600 calc(var(--u)*2.2)/1 var(--sans);padding:calc(var(--u)*1.4) calc(var(--u)*2.4);border-radius:calc(var(--u)*1);border:1px solid rgba(242,245,240,.35)}
+.btn.ok{background:var(--oro);color:var(--noche);border-color:var(--oro)}
+.arrow{font:400 calc(var(--u)*6)/1 var(--serif);color:var(--oro)}
+/* sectores */
+.sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*2.4);margin-top:calc(var(--u)*5);width:calc(var(--u)*165)}
+.sec{padding:calc(var(--u)*3) calc(var(--u)*2.6);border-top:2px solid var(--oro);background:rgba(242,245,240,.04);min-height:calc(var(--u)*30)}
+.sec .s{font:italic 400 calc(var(--u)*4.4)/1 var(--serif);color:var(--oro);margin-bottom:calc(var(--u)*2.2)}
+.sec .d{font:400 calc(var(--u)*2.6)/1.35 var(--sans);color:rgba(242,245,240,.88)}
+.note{font:400 calc(var(--u)*1.9)/1.3 var(--mono);color:rgba(242,245,240,.55);margin-top:calc(var(--u)*3);letter-spacing:.06em}
+/* crece: móvil */
+.grow{display:flex;align-items:center;gap:calc(var(--u)*8);margin-top:calc(var(--u)*3)}
+.grow .txt{max-width:calc(var(--u)*80);text-align:left}
+.grow .txt .p{text-align:left}
+.li{display:flex;gap:calc(var(--u)*2);align-items:baseline;font:400 calc(var(--u)*3.2)/1.3 var(--sans);margin-bottom:calc(var(--u)*2.4)}
+.li b{font:italic 400 calc(var(--u)*3.4)/1 var(--serif);color:var(--oro);font-weight:400}
+.phone{width:calc(var(--u)*30);height:calc(var(--u)*58);border-radius:calc(var(--u)*4.4);border:calc(var(--u)*.8) solid #0a1511;background:var(--marfil);box-shadow:0 calc(var(--u)*3) calc(var(--u)*8) rgba(0,0,0,.45),0 0 0 1px rgba(214,178,108,.5);padding:calc(var(--u)*3) calc(var(--u)*2.4);color:var(--verde);display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+.phone .ph{font:500 calc(var(--u)*1.5)/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--tinta-s)}
+.phone .pt{font:400 calc(var(--u)*3.2)/1.05 var(--serif)}
+.phone .row{height:calc(var(--u)*6);border-radius:calc(var(--u)*1.2);background:#E7ECE4;display:flex;align-items:center;padding:0 calc(var(--u)*1.6);gap:calc(var(--u)*1.2)}
+.phone .dot{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);border-radius:50%;background:var(--menta);flex:none}
+.phone .dot.g{background:var(--oro)}
+.phone .bar{height:calc(var(--u)*1.1);border-radius:9px;background:var(--verde);opacity:.75}
+.phone .chart{flex:1;display:flex;align-items:flex-end;gap:calc(var(--u)*1.1);padding-top:calc(var(--u)*1)}
+.phone .chart i{flex:1;background:var(--verde);border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0;opacity:.85}
+.phone .chart i.x{background:var(--oro)}
+/* cierre */
+.logo{width:calc(var(--u)*34);height:calc(var(--u)*34)}
+.pillars{font:500 calc(var(--u)*2.6)/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:var(--menta)}
+.cta{font:italic 400 calc(var(--u)*10)/1 var(--serif);color:var(--oro)}
+.rule{width:calc(var(--u)*16);height:1px;background:var(--oro);transform-origin:center}
+/* barra de progreso y marca */
+#prog{position:absolute;left:0;bottom:0;height:calc(var(--u)*.5);background:var(--oro);width:0}
+#brand{position:absolute;top:calc(var(--u)*4);left:calc(var(--u)*5);font:500 calc(var(--u)*1.8)/1 var(--mono);letter-spacing:.3em;text-transform:uppercase;color:rgba(242,245,240,.55);opacity:0}
+
+/* ===== Vertical 9:16 ===== */
+body.v .h1{font-size:calc(var(--u)*11)}
+body.v .h2{font-size:calc(var(--u)*8.4)}
+body.v .p{font-size:calc(var(--u)*4.8);max-width:calc(var(--u)*88)}
+body.v .kicker{font-size:calc(var(--u)*3.2)}
+body.v .day{width:calc(var(--u)*14);height:calc(var(--u)*14);font-size:calc(var(--u)*6.4)}
+body.v .step .t{font-size:calc(var(--u)*14)}
+body.v .step .n{font-size:calc(var(--u)*9)}
+body.v .roles{max-width:calc(var(--u)*90)}
+body.v .chip{font-size:calc(var(--u)*4.2);padding:calc(var(--u)*2.2) calc(var(--u)*3.6)}
+body.v .map{flex-direction:column}
+body.v .link{width:2px;height:calc(var(--u)*4.4)}
+body.v .node{font-size:calc(var(--u)*4.2);padding:calc(var(--u)*2.6) calc(var(--u)*4)}
+body.v .flag{left:calc(100% + var(--u)*2.4);top:50%;transform:translateY(-50%);font-size:calc(var(--u)*2.6);letter-spacing:.06em}
+body.v .tasks{width:calc(var(--u)*90)}
+body.v .task{font-size:calc(var(--u)*4.1);padding:calc(var(--u)*2.8) calc(var(--u)*1)}
+body.v .tag{font-size:calc(var(--u)*2.8)}
+body.v .duo{flex-direction:column;gap:calc(var(--u)*2)}
+body.v .card{width:calc(var(--u)*84);padding:calc(var(--u)*4.4)}
+body.v .card .b{font-size:calc(var(--u)*4.4)}
+body.v .card .l{font-size:calc(var(--u)*2.8)}
+body.v .btn{font-size:calc(var(--u)*3.4)}
+body.v .arrow{transform:rotate(90deg)}
+body.v .sectors{grid-template-columns:1fr 1fr;width:calc(var(--u)*92)}
+body.v .sec{min-height:calc(var(--u)*34)}
+body.v .sec .s{font-size:calc(var(--u)*6)}
+body.v .sec .d{font-size:calc(var(--u)*3.8)}
+body.v .note{font-size:calc(var(--u)*2.9);text-align:center}
+body.v .grow{flex-direction:column;gap:calc(var(--u)*5)}
+body.v .li{font-size:calc(var(--u)*4.4)}
+body.v .li b{font-size:calc(var(--u)*4.8)}
+body.v .phone{width:calc(var(--u)*44);height:calc(var(--u)*80)}
+body.v .logo{width:calc(var(--u)*56);height:calc(var(--u)*56)}
+body.v .pillars{font-size:calc(var(--u)*3.6)}
+body.v .cta{font-size:calc(var(--u)*15)}
+body.v #brand{font-size:calc(var(--u)*2.8)}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="brand">Nyland · Consulting</div>
+
+<!-- 1 · Gancho -->
+<section class="scene" data-s="0" data-e="7.2">
+  <div class="kicker" data-a="0.3">Una pregunta incómoda</div>
+  <div class="gap2"></div>
+  <div class="h1" data-a="0.7">¿Por qué tu empresa<br>rinde menos <em>los miércoles?</em></div>
+  <div class="week">
+    <div class="day" data-a="2.2">L</div><div class="day" data-a="2.35">M</div>
+    <div class="day x" data-a="2.5" data-pop="1">X</div>
+    <div class="day" data-a="2.65">J</div><div class="day" data-a="2.8">V</div>
+  </div>
+</section>
+
+<!-- 2 · Agitación -->
+<section class="scene" data-s="7" data-e="14.2">
+  <div class="h2" data-a="7.4">No ha pasado nada.</div>
+  <div class="h2" data-a="8.4">Nadie ha faltado.</div>
+  <div class="gap1"></div>
+  <div class="h2" data-a="9.6"><em>Y aun así, ese día todo cuesta más.</em></div>
+  <div class="gap3"></div>
+  <div class="kicker" data-a="11.4">Lo llamamos el efecto miércoles</div>
+</section>
+
+<!-- 3 · Giro -->
+<section class="scene" data-s="14" data-e="20.2">
+  <div class="p" data-a="14.3">Casi nunca se arregla con una herramienta nueva.</div>
+  <div class="gap2"></div>
+  <div class="h2" data-a="15.6">Se arregla entendiendo<br><em>cómo trabaja tu equipo.</em></div>
+</section>
+
+<!-- 4 · Presentación -->
+<section class="scene" data-s="20" data-e="25.6">
+  <img class="logo" src="logo-nyland-consulting.png" data-a="20.3" data-pop="1" alt="">
+  <div class="gap2"></div>
+  <div class="h2" data-a="21.4">Así entra Nyland en una empresa</div>
+  <div class="gap1"></div>
+  <div class="pillars" data-a="22.6">Escucha · Transforma · Crece</div>
+</section>
+
+<!-- 5 · Escucha -->
+<section class="scene" data-s="25.4" data-e="32.6">
+  <div class="step" data-a="25.7"><span class="n">01</span><span class="t">Escucha</span></div>
+  <div class="gap1"></div>
+  <div class="p" data-a="26.6">Hablamos con cada persona del equipo. De dirección a limpieza.</div>
+  <div class="roles">
+    <span class="chip" data-a="27.6">Dirección</span><span class="chip" data-a="27.85">Recepción</span>
+    <span class="chip" data-a="28.1">Administración</span><span class="chip" data-a="28.35">Encargados</span>
+    <span class="chip" data-a="28.6">Equipo técnico</span><span class="chip" data-a="28.85">Comercial</span>
+    <span class="chip" data-a="29.1">Limpieza</span>
+  </div>
+</section>
+<section class="scene" data-s="32.4" data-e="40.2">
+  <div class="kicker" data-a="32.3">01 · Escucha</div>
+  <div class="gap1"></div>
+  <div class="p" data-a="32.5">Y dibujamos cómo funciona <b>de verdad</b> el día a día.</div>
+  <div class="map">
+    <div class="node" data-a="33.6">Entrada del cliente</div><div class="link" data-grow="34.0"></div>
+    <div class="node" data-a="34.3">Presupuesto</div><div class="link" data-grow="34.7"></div>
+    <div class="node knot" data-a="35.0" data-pop="1">Seguimiento<span class="flag"><span data-a="36.2" style="display:inline-block">Aquí se atasca</span></span></div><div class="link" data-grow="35.4"></div>
+    <div class="node" data-a="35.7">Cita / obra</div><div class="link" data-grow="36.0"></div>
+    <div class="node" data-a="36.3">Cobro</div>
+  </div>
+</section>
+
+<!-- 6 · Transforma -->
+<section class="scene" data-s="40" data-e="48.2">
+  <div class="step" data-a="40.3"><span class="n">02</span><span class="t">Transforma</span></div>
+  <div class="gap1"></div>
+  <div class="p" data-a="41.2">Aplicamos IA solo donde ahorra tiempo. Lo que ya funciona, se queda.</div>
+  <div class="tasks">
+    <div class="task" data-a="42.4"><span>Responder las preguntas de siempre</span><span class="tag ia">IA</span></div>
+    <div class="task" data-a="43.0"><span>Recordar y confirmar citas</span><span class="tag ia">IA</span></div>
+    <div class="task" data-a="43.6"><span>Seguir cada presupuesto</span><span class="tag ia">IA</span></div>
+    <div class="task" data-a="44.2"><span>El trato con el cliente</span><span class="tag pe">Persona</span></div>
+    <div class="task" data-a="44.8"><span>Las decisiones</span><span class="tag pe">Persona</span></div>
+  </div>
+</section>
+<section class="scene" data-s="48" data-e="55.2">
+  <div class="kicker" data-a="48.3">Nuestra regla</div>
+  <div class="gap1"></div>
+  <div class="h2" data-a="48.6">La IA <em>propone</em>. Una persona <em>decide</em>.</div>
+  <div class="duo">
+    <div class="card" data-a="50.0"><div class="l">Propuesta de la IA</div><div class="b">«Este presupuesto lleva 7 días sin respuesta. ¿Envío un recordatorio?»</div></div>
+    <div class="arrow" data-a="51.0">→</div>
+    <div class="card p2" data-a="51.4"><div class="l">Decide tu equipo</div><div class="b">Revisa, ajusta y aprueba.</div><div class="btns"><span class="btn">Editar</span><span class="btn ok" data-pop="1" data-a="52.4">Aprobar</span></div></div>
+  </div>
+</section>
+
+<!-- 7 · Sectores -->
+<section class="scene" data-s="55" data-e="64.2">
+  <div class="kicker" data-a="55.3">Por ejemplo</div>
+  <div class="gap1"></div>
+  <div class="h2" data-a="55.6">El mismo método, <em>en cada sector</em></div>
+  <div class="sectors">
+    <div class="sec" data-a="56.8"><div class="s">Construcción</div><div class="d">Seguimiento de cada presupuesto de obra, para que ninguno se quede en el cajón.</div></div>
+    <div class="sec" data-a="57.4"><div class="s">Estética</div><div class="d">Recordatorios y confirmación de citas, sin que recepción viva al teléfono.</div></div>
+    <div class="sec" data-a="58.0"><div class="s">Odontología</div><div class="d">Seguimiento de los planes de tratamiento que el paciente se lleva a casa.</div></div>
+    <div class="sec" data-a="58.6"><div class="s">Inmobiliaria</div><div class="d">Llamadas, correos y WhatsApp de clientes, en un solo sitio y sin perder ninguno.</div></div>
+  </div>
+  <div class="note" data-a="60.0">Ejemplos orientativos: lo que se aplica sale siempre del diagnóstico de cada empresa.</div>
+</section>
+
+<!-- 8 · Crece -->
+<section class="scene" data-s="64" data-e="73.2">
+  <div class="grow">
+    <div class="txt">
+      <div class="step" data-a="64.3"><span class="n">03</span><span class="t">Crece</span></div>
+      <div class="gap2"></div>
+      <div class="li" data-a="65.4"><b>·</b><span>Formamos a cada persona para que domine lo nuevo desde el primer día.</span></div>
+      <div class="li" data-a="66.6"><b>·</b><span>Nos quedamos: acompañamiento y mantenimiento.</span></div>
+      <div class="li" data-a="67.8"><b>·</b><span>Y tú ves tu empresa desde el móvil, estés donde estés.</span></div>
+    </div>
+    <div class="phone" data-a="65.0" data-pop="1">
+      <div class="ph">Panel · Hoy</div>
+      <div class="pt">Tu empresa,<br>en tu móvil</div>
+      <div class="row"><span class="dot"></span><span class="bar" style="width:60%"></span></div>
+      <div class="row"><span class="dot g"></span><span class="bar" style="width:45%"></span></div>
+      <div class="row"><span class="dot"></span><span class="bar" style="width:70%"></span></div>
+      <div class="chart"><i data-bar="68" style="height:55%"></i><i data-bar="68.15" style="height:70%"></i><i class="x" data-bar="68.3" style="height:62%"></i><i data-bar="68.45" style="height:78%"></i><i data-bar="68.6" style="height:66%"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Cierre -->
+<section class="scene" data-s="73" data-e="999">
+  <img class="logo" src="logo-nyland-consulting.png" data-a="73.3" data-pop="1" alt="" style="width:calc(var(--u)*26);height:calc(var(--u)*26)">
+  <div class="gap2"></div>
+  <div class="pillars" data-a="74.2">Escucha · Transforma · Crece</div>
+  <div class="gap2"></div>
+  <div class="rule" data-grow="74.8"></div>
+  <div class="gap2"></div>
+  <div class="cta" data-a="75.4">Aplica el método.</div>
+  <div class="gap2"></div>
+  <div class="p" data-a="76.6">Nyland Consulting · Consultoría de procesos e IA</div>
+</section>
+
+<div id="prog"></div>
+</div>
+
+<script>
+const DUR = 80;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-clamp(x),3);
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+if(new URLSearchParams(location.search).get('v')) document.body.classList.add('v');
+window.DUR=DUR;
+window.render=function(t){
+  document.querySelectorAll('.scene').forEach(s=>{
+    const a=+s.dataset.s,e=+s.dataset.e;
+    const o=Math.min(ease((t-a)/0.5), 1-ease((t-(e-0.6))/0.6));
+    s.style.opacity=clamp(o);
+    s.style.visibility=o<=0.001?'hidden':'visible';
+    const k=clamp((t-a)/(e-a));
+    s.style.transform=`scale(${1+0.025*k})`;
+  });
+  document.querySelectorAll('[data-a]').forEach(el=>{
+    const p=(t-(+el.dataset.a))/0.7;
+    if(el.dataset.pop){const q=back(p);el.style.opacity=clamp(p*1.6);el.style.transform=`scale(${0.85+0.15*q})`;}
+    else {const q=ease(p);el.style.opacity=q;el.style.transform=`translateY(${(1-q)*24}px)`;}
+  });
+  document.querySelectorAll('[data-grow]').forEach(el=>{
+    const q=ease((t-(+el.dataset.grow))/0.5);
+    el.style.transform=document.body.classList.contains('v')&&el.classList.contains('link')?`scaleY(${q})`:`scaleX(${q})`;
+    if(el.classList.contains('link'))el.style.transformOrigin=document.body.classList.contains('v')?'center top':'left center';
+  });
+  document.querySelectorAll('[data-bar]').forEach(el=>{
+    const q=ease((t-(+el.dataset.bar))/0.6);el.style.transform=`scaleY(${q})`;el.style.transformOrigin='bottom';
+  });
+  document.getElementById('prog').style.width=(clamp(t/DUR)*100)+'%';
+  document.getElementById('brand').style.opacity=clamp((t-20)/1)*(1-clamp((t-72.5)/0.6))*1;
+};
+window.render(+(new URLSearchParams(location.search).get('t')||0));
+</script>
+</body>
+</html>
