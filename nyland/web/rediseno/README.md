@@ -22,12 +22,31 @@ estática (`index.html` + `assets/`), sin dependencias más allá de Google Font
 - Sin cifras, testimonios ni clientes inventados; el panel móvil lleva la
   etiqueta "Datos de ejemplo".
 
-## Antes de publicar
+## Conectado a lo que ya funciona en la web actual
 
-1. **Formulario:** en el `<script>`, rellena `ENDPOINT` con el destino real
-   que usa hoy la web. Si se deja vacío, el envío abre WhatsApp con el
-   mensaje ya escrito al +34 637 207 116.
-2. Comprueba que `/guia-5-preguntas.pdf`, `/privacidad.html` y
-   `/aviso-legal.html` existen en el hosting (la página enlaza a ellos).
-3. Sube el contenido de esta carpeta a la raíz del sitio (guarda antes una
-   copia de la web actual desde hPanel → Copias de seguridad).
+Revisado contra el código de producción (rama `claude/project-thread-phu453`, `nyland/web/`):
+
+- **Formulario de diagnóstico** → `POST /api/enviar.php` con `tipo=diagnostico`
+  (email a contacto@nylandconsulting.es). Mismos campos y trampa antispam.
+- **Guía 5 preguntas** → formulario de email con `tipo=guia` (lista de Brevo con
+  doble confirmación), igual que ahora.
+- **Cookies y medición** → carga `assets/cookies.js` (aviso, Analytics y píxel de
+  Meta solo si se aceptan; `nylandLead` al enviar). Enlace «Cookies» en el pie.
+- **Seguridad** → sin scripts en línea ni Google Fonts: funciona con la política
+  de seguridad (CSP) del `.htaccess` actual. Fuentes alojadas en `assets/fonts/`.
+- Se mantienen la verificación de dominio de Facebook y la imagen `og-nyland.jpg`.
+
+Probado con un servidor local que aplica la misma CSP: sin errores, el aviso de
+cookies aparece y los dos formularios envían los campos que espera `enviar.php`.
+
+## Cómo publicar (cuando se apruebe)
+
+Solo cambia la portada; todo lo demás (`api/`, `privacidad.html`,
+`aviso-legal.html`, `guia-5-preguntas.pdf`, `demo/`, `.htaccess`) se queda como está.
+
+1. Copia de seguridad de `public_html` desde hPanel → Copias de seguridad.
+2. Sube a `public_html`: `index.html`, `assets/rediseno.js`, `assets/fuentes.css`
+   y la carpeta `assets/fonts/` (las fuentes nuevas conviven con las actuales).
+3. No sustituyas `assets/cookies.js`, `og-nyland.jpg`, el logo ni la mascota: son
+   los mismos que ya hay en el servidor.
+4. Abre la web, envía una solicitud de prueba y comprueba que llega a contacto@.

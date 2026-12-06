@@ -2,20 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="facebook-domain-verification" content="3efpudoat2csdr3g65sj1o0frqe0jz">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyland Consulting · Forja tu identidad empresarial</title>
 <meta name="description" content="Consultoría de procesos e inteligencia artificial para clínicas y pymes. Primero escuchamos a tu equipo; después, la tecnología. Escucha · Transforma · Crece.">
 <meta name="theme-color" content="#1C3A2E">
 <link rel="canonical" href="https://nylandconsulting.es/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Nyland Consulting">
 <meta property="og:title" content="Nyland Consulting · Forja tu identidad empresarial">
 <meta property="og:description" content="Consultoría de procesos e IA que empieza escuchando a tu equipo.">
 <meta property="og:url" content="https://nylandconsulting.es/">
-<meta property="og:image" content="https://nylandconsulting.es/assets/logo-nyland-consulting-web.png">
-<link rel="icon" href="assets/logo-nyland-consulting-web.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://nylandconsulting.es/assets/og-nyland.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/logo-nyland-consulting-web.png">
+<link rel="stylesheet" href="assets/fuentes.css">
 <style>
 :root{
   --verde:#1C3A2E; --verde-o:#142b22; --verde-c:#24493a;
@@ -44,6 +46,7 @@ section{position:relative;padding:clamp(80px,12vw,150px) 0}
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font:600 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--verde-c);margin-bottom:28px}
 .eyebrow::before{content:"";width:32px;height:1px;background:var(--oro)}
 .dark .eyebrow{color:var(--menta)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:-999px;top:8px;background:var(--oro);color:var(--verde);padding:8px 14px;z-index:999}
 .skip:focus{left:8px}
 
@@ -265,6 +268,17 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
 .ok{text-align:center;padding:20px 0}
 .ok img{width:96px;height:96px;border-radius:50%;margin:0 auto 20px;box-shadow:0 0 0 1px var(--oro)}
 
+.trampa{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.gu-form{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;flex:1 1 380px;max-width:520px}
+.gu-form input[type=text],.gu-form input[type=email]{flex:1 1 160px;font:400 16px var(--sans);padding:14px 16px;border-radius:999px;border:1px solid rgba(242,245,240,.3);background:rgba(242,245,240,.06);color:var(--marfil)}
+.gu-form input::placeholder{color:rgba(242,245,240,.55)}
+.gu-form input:focus{outline:none;border-color:var(--oro)}
+.gu-form .rgpd{flex-basis:100%;margin:4px 0 0;color:rgba(242,245,240,.7)}
+.gu-form .rgpd a{color:var(--oro-c)}
+.gu-form .estado{flex-basis:100%;margin:0;font:400 14px/1.5 var(--sans);min-height:1.2em;color:var(--oro-c)}
+.gu-form .estado.bien{color:var(--menta)}
+.guia .txt{flex:1 1 300px}
+.guia .txt small{display:block;margin-top:10px;font:400 14px/1.5 var(--sans);color:rgba(242,245,240,.65)}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease, transform 1s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
@@ -393,9 +407,17 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
       <li class="rv">Información que se pierde entre el WhatsApp, la agenda y nadie.</li>
       <li class="rv">Errores que se esconden y se repiten cada semana.</li>
     </ul>
-    <div class="guia rv">
-      <p>Guía gratuita: <em>5 preguntas</em> para hacerle mañana a tu equipo.</p>
-      <a class="btn" href="/guia-5-preguntas.pdf" download>Descargar la guía <span class="flecha" aria-hidden="true">↓</span></a>
+    <div class="guia rv" id="guia">
+      <div class="txt"><p>Guía gratuita: <em>5 preguntas</em> para hacerle mañana a tu equipo.</p><small>Te la enviamos por email. Confirma tu dirección y la recibirás al momento.</small></div>
+      <form class="gu-form" id="guiaForm" novalidate>
+        <input type="hidden" name="tipo" value="guia">
+        <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="sr-only" for="g-nombre">Tu nombre</label><input type="text" id="g-nombre" name="nombre" placeholder="Tu nombre" autocomplete="given-name">
+        <label class="sr-only" for="g-email">Tu email</label><input type="email" id="g-email" name="email" placeholder="Tu email" autocomplete="email" required>
+        <button class="btn" type="submit">Quiero la guía</button>
+        <label class="rgpd"><input type="checkbox" id="guiaRgpd"> <span>Acepto la <a href="/privacidad.html">política de privacidad</a> y recibir la guía y emails de Nyland Consulting.</span></label>
+        <p class="estado" id="guiaOk" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -559,7 +581,7 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
         <h4>Contacto</h4>
         <ul>
           <li><a href="mailto:contacto@nylandconsulting.es">contacto@nylandconsulting.es</a></li>
-          <li><a href="https://wa.me/34637207116" rel="noopener">WhatsApp · +34 637 207 116</a></li>
+          <li><a href="https://wa.me/34637207116" rel="noopener" data-wa>WhatsApp · +34 637 207 116</a></li>
           <li>Calafell (Tarragona)</li>
         </ul>
       </div>
@@ -569,13 +591,13 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
           <li><a href="#metodo">El Cambio Nyland</a></li>
           <li><a href="#filosofia">Filosofía</a></li>
           <li><a href="#pacto">Pacto de transparencia</a></li>
-          <li><a href="/guia-5-preguntas.pdf">Guía: 5 preguntas</a></li>
+          <li><a href="#guia">Guía: 5 preguntas</a></li>
         </ul>
       </div>
     </div>
     <div class="legal">
       <span>© <span id="anio">2026</span> Nyland Consulting S.L. · Forja tu identidad empresarial.</span>
-      <span><a href="/privacidad.html">Política de privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a></span>
+      <span><a href="/privacidad.html">Política de privacidad</a> · <a href="/aviso-legal.html">Aviso legal</a> · <a href="#" data-cookies>Cookies</a></span>
     </div>
   </div>
 </footer>
@@ -584,16 +606,18 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
   <div class="modal">
     <button class="cerrar" type="button" aria-label="Cerrar">×</button>
     <form id="form" novalidate>
+      <input type="hidden" name="tipo" value="diagnostico">
+      <input type="text" name="web" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="eyebrow" style="margin-bottom:16px">15 minutos · Sin compromiso</p>
       <h2 id="mtitulo">Solicitar un diagnóstico</h2>
       <p class="muted" style="font-size:15px">Te contestamos en menos de 24 horas laborables para fijar tus 15 minutos.</p>
       <div class="campo"><label for="f-nombre">Nombre *</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
       <div class="campo"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
-      <div class="campo"><label for="f-sector">Tipo de negocio</label>
+      <div class="campo"><label for="f-sector">Tipo de negocio *</label>
         <select id="f-sector" name="sector"><option>Clínica dental</option><option>Clínica estética</option><option>Anestesia y sedación</option><option>Otra empresa</option></select></div>
       <div class="campo"><label for="f-contacto">Teléfono, WhatsApp o email *</label><input id="f-contacto" name="contacto" required></div>
-      <div class="campo"><label for="f-tarea">¿Qué es lo que más tiempo le quita hoy a tu equipo?</label><textarea id="f-tarea" name="tarea"></textarea></div>
-      <label class="rgpd"><input type="checkbox" id="f-rgpd" required> <span>He leído y acepto la <a href="/privacidad.html" target="_blank">política de privacidad</a>. Usaremos tus datos solo para responder a esta solicitud.</span></label>
+      <div class="campo"><label for="f-tarea">¿Qué es lo que más tiempo le quita hoy a tu equipo?</label><textarea id="f-tarea" name="tiempo"></textarea></div>
+      <label class="rgpd"><input type="checkbox" id="f-rgpd" name="rgpd" value="1" required> <span>He leído y acepto la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a>. Usaremos tus datos solo para responder a esta solicitud.</span></label>
       <button class="btn" type="submit" style="width:100%;justify-content:center">Solicitar un diagnóstico</button>
       <p class="error" id="ferror" role="alert"></p>
     </form>
@@ -605,56 +629,7 @@ dialog::backdrop{background:rgba(13,29,22,.72);backdrop-filter:blur(4px)}
   </div>
 </dialog>
 
-<script>
-(function(){
-  /* CONFIGURA AQUÍ el destino del formulario.
-     - Si tienes un endpoint (Formspree, Brevo, PHP en Hostinger...), pon su URL en ENDPOINT.
-     - Si lo dejas vacío, el formulario abre WhatsApp con el mensaje ya escrito. */
-  var ENDPOINT = '';
-  var WHATSAPP = '34637207116';
-
-  var cab = document.getElementById('cabecera');
-  addEventListener('scroll', function(){ cab.classList.toggle('solid', scrollY > 40); }, {passive:true});
-  document.getElementById('anio').textContent = new Date().getFullYear();
-
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv,.velo,.regla,#telefono').forEach(function(el){ io.observe(el); });
-
-  var resp = document.querySelector('.respuesta');
-  document.querySelectorAll('.opciones button').forEach(function(b, i, all){
-    b.addEventListener('click', function(){
-      all.forEach(function(x){ x.setAttribute('aria-pressed', x === b); });
-      resp.classList.remove('in'); void resp.offsetWidth; resp.classList.add('in');
-    });
-  });
-
-  var modal = document.getElementById('modal'), form = document.getElementById('form'), ok = document.getElementById('ok'), err = document.getElementById('ferror');
-  document.querySelectorAll('.abrir').forEach(function(b){
-    b.addEventListener('click', function(){ form.hidden = false; ok.hidden = true; err.textContent=''; modal.showModal(); });
-  });
-  modal.querySelector('.cerrar').addEventListener('click', function(){ modal.close(); });
-  modal.addEventListener('click', function(e){ if(e.target === modal) modal.close(); });
-
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var d = Object.fromEntries(new FormData(form));
-    if(!d.nombre.trim() || !d.contacto.trim()){ err.textContent = 'Necesitamos tu nombre y una forma de contactarte.'; return; }
-    if(!document.getElementById('f-rgpd').checked){ err.textContent = 'Acepta la política de privacidad para continuar.'; return; }
-    err.textContent = '';
-    var hecho = function(){ form.hidden = true; ok.hidden = false; form.reset(); };
-    if(ENDPOINT){
-      fetch(ENDPOINT, {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(form)})
-        .then(function(r){ if(!r.ok) throw 0; hecho(); })
-        .catch(function(){ err.textContent = 'No se ha podido enviar. Escríbenos a contacto@nylandconsulting.es'; });
-    } else {
-      var txt = 'Hola, quiero solicitar un diagnóstico.\nNombre: ' + d.nombre + (d.empresa ? '\nEmpresa: ' + d.empresa : '') + '\nNegocio: ' + d.sector + '\nContacto: ' + d.contacto + (d.tarea ? '\nLo que más tiempo nos quita: ' + d.tarea : '');
-      window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(txt), '_blank', 'noopener');
-      hecho();
-    }
-  });
-})();
-</script>
+<script src="assets/cookies.js" defer></script>
+<script src="assets/rediseno.js" defer></script>
 </body>
 </html>
