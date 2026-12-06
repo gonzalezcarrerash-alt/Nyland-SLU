@@ -26,7 +26,7 @@ redactado. Alternativa por email a contacto@nylandconsulting.es.
 **Al publicar:** subir el contenido de esta carpeta a la raíz del dominio. Mantener en el
 servidor `privacidad.html`, `aviso-legal.html` y `assets/og-nyland.jpg`.
 
-Fuentes (Google Fonts): Newsreader, Geist, Geist Mono.
+Fuentes (alojadas en `assets/fuentes`, licencia OFL): Brygada 1918, Schibsted Grotesk y Fragment Mono.
 
 **Hilo 3D (v6):** `assets/js/nyland-3d.js` dibuja con Three.js (licencia MIT) las tres líneas
 Trabajador · Equipo · Empresa en un lienzo fijo detrás del contenido. Cambian de forma en cada
@@ -35,3 +35,8 @@ estaciones del método y convergencia en el pie. Las secciones claras las tapan.
 no tiene WebGL, se queda el mapa SVG de antes. Fuente: `src/nyland-3d.src.js`; para regenerar:
 `npx esbuild src/nyland-3d.src.js --bundle --minify --format=iife --outfile=assets/js/nyland-3d.js`
 (con `three` instalado).
+
+**v7:** fuentes propias (fuera de las típicas de las webs hechas con IA), estructura editorial
+con filetes en vez de tarjetas y pastillas, método contado con documentos de trabajo (cuaderno de
+entrevista, Ficha de puesto, Revisión mensual) y el globo del sello en 3D con siete anillos en la
+portada y el pie: cada punto es una persona; con «Aplica el método» se ordenan en el mundo.

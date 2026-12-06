@@ -6,7 +6,8 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Vector3, CatmullRomCurve3, TubeGeometry,
   MeshStandardMaterial, Mesh, SphereGeometry, TorusGeometry, AmbientLight, DirectionalLight,
-  PointLight, Color, MeshBasicMaterial, AdditiveBlending, SRGBColorSpace, ACESFilmicToneMapping
+  PointLight, Color, MeshBasicMaterial, AdditiveBlending, SRGBColorSpace, ACESFilmicToneMapping,
+  BufferGeometry, BufferAttribute, Points, PointsMaterial, CanvasTexture
 } from 'three';
 
 (() => {
@@ -68,13 +69,14 @@ import {
   }));
 
   /* Dónde se coloca cada forma en pantalla (desplazamiento x en unidades de medio ancho visible) */
-  const DESP = { caos: .42, orden: .42, filtro: -.02, railes: .5, metodo: .52, cierre: .56, oculto: .56 };
+  const DESP = { caos: .42, orden: .42, filtro: -.02, railes: .5, metodo: .52, cierre: .68, oculto: .68 };
   // Ancla vertical: [borde de la sección, píxeles] → las líneas se desplazan con su sección
-  const ANCLA = { caos: ['top', 'mitad'], orden: ['top', 'mitad'], filtro: ['bottom', -115], railes: ['top', 250], metodo: ['top', 272], cierre: ['top', 335], oculto: ['top', 0] };
+  const ANCLA = { caos: ['top', 'mitad'], orden: ['top', 'mitad'], filtro: ['bottom', -115], railes: ['top', 250], metodo: ['top', 272], cierre: ['top', 175], oculto: ['top', 0] };
   const ANCLA_MOVIL = { caos: ['top', .8], orden: ['top', .8], filtro: ['bottom', -80], railes: ['top', 0], metodo: ['top', 0], cierre: ['top', 300], oculto: ['top', 0] };
-  const ESC = { caos: 1, orden: 1, filtro: 1, railes: .6, metodo: .55, cierre: .55, oculto: .55 };
-  const OPAC = { caos: 1, orden: 1, filtro: .9, railes: .8, metodo: .8, cierre: 1, oculto: 0 };
-  const OPAC_MOVIL = { caos: .55, orden: .55, filtro: .7, railes: 0, metodo: 0, cierre: .7, oculto: 0 };
+  const ESC = { caos: 1, orden: 1, filtro: 1, railes: .6, metodo: .55, cierre: .42, oculto: .42 };
+  const OPAC = { caos: 0, orden: 0, filtro: .9, railes: .8, metodo: .8, cierre: 0, oculto: 0 };
+  const OPAC_MOVIL = { caos: 0, orden: 0, filtro: .7, railes: 0, metodo: 0, cierre: 0, oculto: 0 };
+  const GLOBO = { caos: 1, orden: 1, cierre: 1 };
 
   const COL = [0xF2F5F0, 0xB4CABD, 0x7FA392];
   const mats = COL.map(c => new MeshStandardMaterial({ color: c, roughness: .32, metalness: .15, transparent: true, emissive: new Color(c), emissiveIntensity: .12 }));
@@ -86,6 +88,44 @@ import {
 
   // Estaciones del método
   const estaciones = EST.map(x => { const s = new Mesh(new SphereGeometry(0.13, 32, 16), new MeshStandardMaterial({ color: 0x96E1BE, roughness: .3, emissive: 0x2f7a58, emissiveIntensity: .4, transparent: true, opacity: 0 })); s.position.set(x, 0, 0); grupo.add(s); return s; });
+
+  /* ——— El globo del sello: retícula, siete anillos y una persona en cada punto ——— */
+  const R = 1.45;
+  const globo = new Group(); grupo.add(globo);
+  const red = new Group(); globo.add(red);
+  const matRed = new MeshStandardMaterial({ color: 0xB4CABD, roughness: .4, metalness: .2, transparent: true, opacity: .55, emissive: 0x1c3a2e, emissiveIntensity: .3 });
+  for (let k = 0; k < 6; k++) { const m = new Mesh(new TorusGeometry(R, .006, 6, 140), matRed); m.rotation.y = k * Math.PI / 6; red.add(m); }
+  [-60, -30, 0, 30, 60].forEach(lat => { const a = lat * Math.PI / 180; const m = new Mesh(new TorusGeometry(R * Math.cos(a), .006, 6, 140), matRed); m.rotation.x = Math.PI / 2; m.position.y = R * Math.sin(a); red.add(m); });
+  const anillos = [];
+  const matAn = new MeshStandardMaterial({ color: 0xF2F5F0, roughness: .3, metalness: .3, transparent: true, opacity: .7 });
+  const matAnM = new MeshStandardMaterial({ color: 0x96E1BE, roughness: .3, metalness: .2, transparent: true, opacity: .7, emissive: 0x2f7a58, emissiveIntensity: .25 });
+  const matAnO = new MeshStandardMaterial({ color: 0xD6B26C, roughness: .25, metalness: .7, transparent: true, opacity: .9, emissive: 0x6b4e1a, emissiveIntensity: .3 });
+  for (let k = 0; k < 7; k++) {
+    const piv = new Group();
+    piv.rotation.set(1.2 + Math.sin(k * 1.7) * .5, k * .9, Math.cos(k * 1.3) * .4);
+    const m = new Mesh(new TorusGeometry(R * (1.22 + k * .12), k === 3 ? .014 : .008, 8, 200), k === 3 ? matAnO : k % 2 ? matAnM : matAn);
+    piv.add(m); globo.add(piv); anillos.push({ piv, m, v: (k % 2 ? 1 : -1) * (.05 + k * .012) });
+  }
+  // Personas: puntos que en el caos flotan sueltos y con el método forman el mundo
+  const NP = movil() ? 520 : 900;
+  const posOrden = new Float32Array(NP * 3), posCaos = new Float32Array(NP * 3), pos = new Float32Array(NP * 3);
+  const filas = movil() ? 13 : 17;
+  for (let n = 0; n < NP; n++) {
+    const fila = n % filas, lat = (fila + .5) / filas * Math.PI - Math.PI / 2;
+    const porFila = Math.round(NP / filas), j = Math.floor(n / filas);
+    const lon = j / porFila * Math.PI * 2 + fila * .37;
+    const rr = R * 1.004;
+    posOrden[n * 3] = rr * Math.cos(lat) * Math.cos(lon); posOrden[n * 3 + 1] = rr * Math.sin(lat); posOrden[n * 3 + 2] = rr * Math.cos(lat) * Math.sin(lon);
+    const u = azar(), v = azar(), w = azar();
+    const rad = 1.7 + Math.cbrt(u) * 1.5, th = v * Math.PI * 2, ph = Math.acos(2 * w - 1);
+    posCaos[n * 3] = rad * Math.sin(ph) * Math.cos(th) * 1.25; posCaos[n * 3 + 1] = rad * Math.cos(ph) * .8; posCaos[n * 3 + 2] = rad * Math.sin(ph) * Math.sin(th);
+  }
+  pos.set(posCaos);
+  const geoP = new BufferGeometry(); geoP.setAttribute('position', new BufferAttribute(pos, 3));
+  const punto = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.beginPath(); x.arc(32, 32, 26, 0, Math.PI * 2); x.fill(); return new CanvasTexture(c); })();
+  const matP = new PointsMaterial({ color: 0xF2F5F0, size: movil() ? .075 : .062, map: punto, alphaTest: .4, transparent: true, opacity: 1, sizeAttenuation: true });
+  const personas = new Points(geoP, matP); globo.add(personas);
+  let gK = 0, gObj = 0, gVis = 0;
 
   // Partículas que viajan por las líneas
   const partMat = new MeshBasicMaterial({ color: 0x96E1BE, transparent: true, opacity: .95, blending: AdditiveBlending, depthWrite: false });
@@ -203,6 +243,21 @@ import {
     estaciones.forEach((s, i) => { s.material.opacity = estO; s.visible = estO > .01; s.scale.setScalar(.5 + .5 * estO + Math.sin(ahora / 600 + i) * .05 * estO); });
     if (!reduce) aro.rotation.z = Math.sin(ahora / 1800) * .12;
 
+    // Globo
+    gVis += ((GLOBO[actual] ? 1 : 0) - gVis) * .06;
+    globo.visible = gVis > .01;
+    gObj = (actual === 'orden' || actual === 'cierre') ? 1 : 0;
+    gK += (gObj - gK) * (reduce ? 1 : .035);
+    if (globo.visible) {
+      const e2 = gK * gK * (3 - 2 * gK);
+      for (let n = 0; n < NP * 3; n++) pos[n] = posCaos[n] + (posOrden[n] - posCaos[n]) * e2;
+      if (!reduce && gK < .98) for (let n = 0; n < NP; n++) { pos[n * 3 + 1] += Math.sin(ahora / 900 + n) * .03 * (1 - gK); }
+      geoP.attributes.position.needsUpdate = true;
+      matP.opacity = gVis * (.8 + .2 * gK); matRed.opacity = .55 * gVis * (.35 + .65 * gK);
+      matAn.opacity = .7 * gVis; matAnM.opacity = .7 * gVis; matAnO.opacity = .9 * gVis;
+      if (!reduce) { red.rotation.y = personas.rotation.y = ahora / 9000; anillos.forEach(a => a.m.rotation.z = ahora / 1000 * a.v); }
+      globo.scale.setScalar(.85 + .15 * gVis);
+    }
     // Partículas: atascadas en el caos, fluidas en el orden
     const fluido = actual === 'caos' ? .25 : 1;
     parts.forEach(p => {

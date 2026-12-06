@@ -16,26 +16,30 @@
 <meta name="facebook-domain-verification" content="3efpudoat2csdr3g65sj1o0frqe0jz">
 <meta name="theme-color" content="#1C3A2E">
 <link rel="icon" href="assets/logo-nyland-consulting-web.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fuentes/brygada-1918-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fuentes/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /*
   Código Nyland aplicado:
   · Verde bosque #1C3A2E de fondo y autoridad. Oro #D6B26C solo para la acción principal
     o una decisión humana. Menta #96E1BE para lo resuelto. Marfil #F2F5F0 para leer.
-  · Newsreader (titulares y cifras) + Geist (texto y datos). Sin Inter, sin degradados de
+  · Brygada 1918 (titulares y cifras) + Schibsted Grotesk (texto) + Fragment Mono (lo que escribe la máquina). Sin Inter, sin degradados de
     color a color, sin cristal, sin rejillas de tres tarjetas iguales con icono.
   · Motivo propio: la línea Trabajador → Equipo → Empresa sobre cuadrícula de plano.
 */
+@font-face{font-family:'Brygada 1918';src:url(assets/fuentes/brygada-1918-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Brygada 1918';src:url(assets/fuentes/brygada-1918-latin-wght-italic.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(assets/fuentes/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(assets/fuentes/schibsted-grotesk-latin-wght-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Fragment Mono';src:url(assets/fuentes/fragment-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 :root{
   --noche:#152E24; --bosque:#1C3A2E; --verde:#1C3A2E; --verde-2:#24493A; --verde-3:#2F5C49;
   --oro:#D6B26C; --oro-c:#EAD6A6; --bronce:#9C7838; --menta:#96E1BE; --menta-o:#4FA27F;
   --marfil:#F2F5F0; --hueso:#E7ECE4; --tinta:#13281F; --tinta-s:#4D6159; --linea:rgba(19,40,31,.14);
   --claro:rgba(242,245,240,.92); --claro-s:rgba(242,245,240,.62); --claro-l:rgba(242,245,240,.14); --panel:#173126; --plano:rgba(242,245,240,.05); --plano-c:rgba(19,40,31,.06);
-  --serif:'Newsreader', 'Iowan Old Style', Georgia, serif;
-  --sans:'Geist', 'Helvetica Neue', Arial, sans-serif;
-  --mono:'Geist Mono', ui-monospace, Menlo, monospace;
+  --serif:'Brygada 1918', 'Iowan Old Style', Georgia, serif;
+  --sans:'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --mono:'Fragment Mono', ui-monospace, Menlo, monospace;
   --m:clamp(20px,4.4vw,64px); --max:1320px;
 }
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +48,7 @@ body{margin:0;background:var(--bosque);color:var(--claro);font:400 16.5px/1.6 va
 ::selection{background:var(--oro);color:var(--noche)}
 a{color:inherit}
 img{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;letter-spacing:-.022em;line-height:1.02;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.018em;line-height:1.02;text-wrap:balance}
 p{margin:0}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--menta);outline-offset:3px;border-radius:4px}
@@ -164,7 +168,7 @@ section{position:relative}
   .tres .mando3d .estado{font-size:12.5px;max-width:15ch}
   .tres .mando3d .boton{white-space:nowrap;padding:0 18px}
 }
-/* ——— Filtro humano: la IA en Geist Mono, la persona en Newsreader cursiva y trazo a mano ——— */
+/* ——— Filtro humano: la IA en Fragment Mono, la persona en Brygada cursiva y trazo a mano ——— */
 .filtro{background:var(--noche);border-top:1px solid var(--claro-l)}
 .filtro .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,6vw,96px);align-items:center}
 .codigo{margin-top:34px;display:grid;gap:10px}
@@ -320,9 +324,9 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .escena .txt h3{font-size:clamp(34px,3.4vw,50px);margin-bottom:18px}
 .escena .txt h3 em{font-style:italic}
 .vis{position:relative;border-radius:22px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--claro-l);min-height:380px;padding:28px;display:grid;place-items:center;overflow:hidden}
-.vis > div{width:100%;display:none}
-.vis > div.on{display:block;animation:entra .6s cubic-bezier(.2,.7,.2,1) both}
-.js .vis > div.on{opacity:0;transform:translateY(10px)}
+.vis > *{width:100%;display:none}
+.vis > .on{display:block;animation:entra .6s cubic-bezier(.2,.7,.2,1) both}
+.js .vis > .on{opacity:0;transform:translateY(10px)}
 .vis .cap{font-size:13px;color:var(--claro-s);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
 .vis .cap b{color:var(--claro);font-weight:500}
 .voces .f{display:grid;grid-template-columns:40px 1fr 110px;align-items:center;gap:14px;padding:10px 14px;border-radius:12px;background:rgba(242,245,240,.04);margin-bottom:10px}
@@ -403,8 +407,8 @@ form.pedir .boton{width:100%;min-height:56px;font-size:16px}
 
 /* ——— Pie ——— */
 footer.pie{background:var(--noche);padding:20px 0 40px;border-top:1px solid var(--claro-l)}
-.cierre{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding:60px 0 50px}
-.cierre p.g{font:300 clamp(60px,11.5vw,190px)/.95 var(--serif);letter-spacing:-.045em;color:var(--marfil);padding-bottom:.06em}
+.cierre{display:flex;flex-direction:column;align-items:flex-start;gap:30px;padding:60px 0 50px}
+.cierre p.g{font:400 clamp(56px,8.2vw,150px)/.95 var(--serif);letter-spacing:-.045em;color:var(--marfil);padding-bottom:.06em}
 .cierre p.g em{font-style:italic;color:var(--marfil)}
 .motivo{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--claro-s);margin-top:18px;flex-wrap:wrap}
 .motivo i{width:9px;height:9px;border-radius:50%;background:var(--menta)}
@@ -459,6 +463,75 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
   .barra-movil .boton{width:100%;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+html{overflow-x:clip}
+.top .wrap{gap:12px}
+.mando label{min-width:0}
+@media (max-width:900px){.mando label{gap:10px}.mando output{font-size:32px}}
+/* ════════ Capa editorial (v7): papel, filetes y tipografía; sin pastillas ni tarjetas ════════ */
+.boton{border-radius:3px;letter-spacing:.005em}
+.top nav{background:none;box-shadow:none;padding:0;gap:28px}
+.top nav a{padding:6px 0;border-radius:0;background:none!important;border-bottom:1px solid transparent}
+.top nav a:hover{border-bottom-color:var(--oro-c);color:var(--claro)}
+.mapa{border-radius:4px}
+.pestanas{gap:0 30px;padding-bottom:0}
+.pestana{border-radius:0;background:none;box-shadow:none;padding:12px 0 14px;font:400 clamp(18px,1.5vw,21px)/1 var(--serif);color:var(--claro-s);border-bottom:2px solid transparent;margin-bottom:-1px}
+.pestana[aria-selected="true"]{background:none;color:var(--marfil);border-bottom-color:var(--menta)}
+.selector{background:none;box-shadow:none;padding:0;gap:0 30px;border-radius:0;border-bottom:1px solid var(--linea)}
+.selector button{border-radius:0;padding:12px 0 14px;font:400 clamp(17px,1.4vw,20px)/1 var(--serif);border-bottom:2px solid transparent;margin-bottom:-1px}
+.selector button[aria-pressed="true"]{background:none;color:var(--tinta);border-bottom-color:var(--verde)}
+.pares{border-top:1px solid var(--claro-l)}
+.par{border-radius:0;box-shadow:none;border-bottom:1px solid var(--claro-l);grid-template-columns:minmax(0,1.1fr) 34px minmax(0,1fr)}
+.par .voz,.par .arreglo,.par .flecha{background:none}
+.par .voz{padding:22px 18px 20px 0}
+.par .arreglo{padding:22px 0 20px 18px;border-left:1px dashed var(--claro-l)}
+.par .arreglo small{font:400 11.5px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.sector .dato{border-radius:0;background:none;padding:4px 0 4px 16px;border-left:2px solid var(--menta)}
+.mandos{border-top:1px solid var(--linea)}
+.mando{border-radius:0;background:none;box-shadow:none;padding:22px 0;border-bottom:1px solid var(--linea)}
+.faq .lista{border-top:1px solid var(--tinta)}
+.faq details{border-radius:0;background:none;box-shadow:none;border-bottom:1px solid var(--linea)}
+.faq details[open]{background:none}
+.faq summary{padding:24px 0}
+.faq summary::after{content:"+";width:auto;height:auto;border-radius:0;background:none;font:300 30px/1 var(--serif);color:var(--tinta)}
+.faq details[open] summary::after{background:none}
+form.pedir,.enviado{border-radius:4px}
+.campo input,.campo select,.campo textarea{border-radius:2px}
+.hoja,.doc{border-radius:2px}
+.escena .txt .tag{border-radius:0;background:none;padding:0;font:400 12.5px var(--mono);letter-spacing:.03em;color:var(--claro-s)}
+.escena .txt .tag::before{width:18px;height:1.5px;border-radius:0}
+/* Método: documentos de trabajo */
+.vis{border-radius:0;background:none;box-shadow:none;padding:0;min-height:0;overflow:visible;display:block}
+.papel{background:#FCFDFA;color:var(--tinta);border-radius:2px;padding:26px clamp(22px,3vw,36px) 22px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);position:relative}
+.papel header{display:flex;justify-content:space-between;gap:12px;font:400 12px var(--mono);color:var(--tinta-s);letter-spacing:.02em;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.papel footer{margin-top:16px;font-size:12.5px;color:var(--tinta-s)}
+.cuaderno{rotate:-.8deg;background-color:#FCFDFA;background-image:linear-gradient(90deg,transparent 0 46px,rgba(156,59,42,.32) 46px 47px,transparent 47px),repeating-linear-gradient(180deg,transparent 0 37px,rgba(19,40,31,.08) 37px 38px);padding-left:64px}
+.cuaderno ol{list-style:none;margin:0;padding:0}
+.cuaderno li{padding:16px 0 12px;display:grid;gap:4px}
+.cuaderno q{font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);quotes:"«" "»"}
+.cuaderno .margen{justify-self:end;font:italic 400 15px var(--serif);color:#9C3B2A;border-bottom:1.5px solid rgba(156,59,42,.45);padding-bottom:1px}
+.ficha{rotate:.5deg}
+.ficha table{width:100%;border-collapse:collapse;margin-top:6px}
+.ficha th{font:400 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta-s);text-align:left;padding:12px 10px 8px 0}
+.ficha td{padding:12px 10px 12px 0;border-top:1px solid var(--linea);font-size:14.5px;vertical-align:top}
+.ficha td:first-child{font-weight:600}
+.ficha td:nth-child(2){color:var(--tinta-s);text-decoration:line-through;text-decoration-color:rgba(156,59,42,.55)}
+.ficha footer{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--linea);padding-top:14px}
+.aprueba{display:inline-flex;align-items:center;gap:8px}
+.aprueba::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oro)}
+.rubrica{width:140px;height:36px}
+.rubrica path,.curva .dato{fill:none;stroke:var(--verde-3);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1) .3s}
+.vis > .on .rubrica path,.vis > .on .curva .dato{stroke-dashoffset:0}
+.revision{rotate:-.4deg}
+.revision .cifra{margin-top:18px;font-size:15px;color:var(--tinta-s)}
+.revision .cifra b{display:block;font:400 clamp(48px,4.6vw,66px)/1 var(--serif);color:var(--tinta);letter-spacing:-.03em;margin-bottom:4px}
+.curva{display:block;width:100%;height:auto;margin-top:18px}
+.curva .eje{stroke:var(--linea);stroke-width:1}
+.meses{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--tinta-s);margin-top:6px}
+.decision{margin-top:20px;padding-top:14px;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.papel .maq{font:400 13px var(--mono);color:var(--tinta-s)}
+.papel .hum{font:italic 400 19px var(--serif);color:var(--bronce)}
+@media (max-width:900px){.pestanas{gap:0 20px}.cuaderno{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 34px,rgba(156,59,42,.32) 34px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 37px,rgba(19,40,31,.08) 37px 38px)}.ficha td,.ficha th{font-size:13px}}
 </style>
 </head>
 <body>
@@ -640,30 +713,35 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="escena" role="tabpanel" aria-live="polite">
       <div class="txt"><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
       <div class="vis" id="vis">
-        <div class="voces">
-          <p class="cap"><b>Entrevistas con todo el equipo</b><span>Ejemplo</span></p>
-          <div class="f"><span class="av">RC</span><span class="r">Recepción<small>Entrevista individual</small></span><span class="eq"><i></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.5s"></i></span></div>
-          <div class="f"><span class="av" style="background:#4A5E3A">CM</span><span class="r">Comercial<small>Un día acompañándole</small></span><span class="eq"><i style="animation-delay:.3s"></i><i></i><i style="animation-delay:.5s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.1s"></i></span></div>
-          <div class="f"><span class="av" style="background:#3B5A63">TC</span><span class="r">Equipo técnico<small>Entrevista en grupo</small></span><span class="eq"><i style="animation-delay:.1s"></i><i style="animation-delay:.4s"></i><i></i><i style="animation-delay:.3s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i></span></div>
-          <div class="f"><span class="av" style="background:#5E4B42">DR</span><span class="r">Dirección<small>Puesta en común</small></span><span class="eq"><i style="animation-delay:.4s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i><i></i><i style="animation-delay:.1s"></i><i style="animation-delay:.3s"></i></span></div>
-        </div>
-        <div class="checks" id="checks">
-          <p class="cap"><b>Ficha de puesto · Recepción</b><span>Ejemplo</span></p>
-          <div class="c"><i></i>Las citas de WhatsApp entran solas en la agenda</div>
-          <div class="c"><i></i>Recordatorio de revisión automático a cada paciente</div>
-          <div class="c"><i></i>Plantilla de presupuesto con los datos ya rellenos</div>
-          <div class="c"><i></i>Formación en el puesto, hasta que lo domina</div>
-        </div>
-        <div>
-          <div class="movil"><div class="pant">
-            <b class="h">Bandeja Nyland</b>
-            <p class="s">El sistema propone. Tú decides.</p>
-            <div class="k"><p>Enviar recordatorio de revisión a 12 pacientes</p><small>Basado en la agenda: sin visita desde junio</small><div class="bt"><span class="si">Aprobar</span><span>Corregir</span></div></div>
-            <div class="k"><p>Llamar a 3 presupuestos sin respuesta</p><small>Basado en presupuestos de más de 7 días</small><div class="bt"><span class="si">Aprobar</span><span>Corregir</span></div></div>
-            <div class="h-dev"><span>Horas devueltas este mes</span><strong>14 h</strong></div>
-            <p class="mini">Datos de ejemplo</p>
-          </div></div>
-        </div>
+        <article class="papel cuaderno">
+          <header><span>Entrevista · Recepción</span><span>Martes, 9:40</span></header>
+          <ol>
+            <li><q>Llamo uno a uno a los pacientes para recordarles la revisión.</q><em class="margen">casi 40 min al día</em></li>
+            <li><q>Los presupuestos se quedan en un cajón hasta que alguien pregunta.</q><em class="margen">nadie los sigue</em></li>
+            <li><q>Copio los mismos datos en la agenda y en facturación.</q><em class="margen">doble trabajo</em></li>
+          </ol>
+          <footer>Una de las catorce entrevistas del Mapa de fricciones · Ejemplo</footer>
+        </article>
+        <article class="papel ficha">
+          <header><span>Ficha de puesto</span><span>Recepción</span></header>
+          <table>
+            <thead><tr><th>Tarea</th><th>Antes</th><th>Ahora</th></tr></thead>
+            <tbody>
+              <tr><td>Recordatorios</td><td>Llamadas una a una</td><td>Mensaje automático que ella revisa cada lunes</td></tr>
+              <tr><td>Presupuestos</td><td>En un cajón</td><td>Seguimiento a los 3 y a los 10 días</td></tr>
+              <tr><td>Datos</td><td>Se copian dos veces</td><td>Se escriben una vez</td></tr>
+              <tr><td>Formación</td><td>Nadie la dio</td><td>En el puesto, hasta que lo domina</td></tr>
+            </tbody>
+          </table>
+          <footer><span class="aprueba">Aprueba la coordinadora</span><svg class="rubrica" viewBox="0 0 160 40" aria-hidden="true"><path d="M6 30c8-14 14-22 18-20 5 3-6 18-1 19 6 1 12-17 20-17 6 0 0 14 6 14 8 0 12-12 20-12 6 0 2 10 8 10 10 0 22-8 70-16"/></svg></footer>
+        </article>
+        <article class="papel revision">
+          <header><span>Revisión mensual</span><span>Ejemplo</span></header>
+          <p class="cifra"><b>14 h</b> devueltas a recepción este mes</p>
+          <svg class="curva" viewBox="0 0 300 90" aria-hidden="true"><path class="eje" d="M4 84H296"/><path class="dato" d="M8 78C40 74 60 70 84 62S130 50 156 40 210 30 236 20 280 10 292 8"/></svg>
+          <div class="meses"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span></div>
+          <p class="decision"><span class="maq">La IA propone ampliar los recordatorios a higiene.</span><span class="hum">Decide gerencia.</span></p>
+        </article>
       </div>
     </div>
   </div>
@@ -988,7 +1066,7 @@ const calc = () => {
 const MET = [
   ['Escucha <em>desde dentro</em>','Pasamos tiempo con cada persona antes de proponer nada: entrevistas, días acompañando a cada puesto y una puesta en común con dirección. Así sale el Mapa de fricciones: dónde se pierde el tiempo, quién lo sufre y cuánto cuesta.','Semanas 1 y 2 · Entregable: Mapa de fricciones. Es tuyo aunque no sigas con nosotros'],
   ['Transforma <em>puesto a puesto</em>','Empezamos por lo que más tiempo devuelve. Cada persona recibe su Ficha de puesto: qué cambia en su día, cómo se usa y quién lo aprueba. Lo que ya funciona, se queda.','Semanas 3 a 6 · Entregable: Ficha de puesto, con formación'],
-  ['Crece <em>con tu equipo</em>','Cada mes medimos las horas devueltas y ajustamos lo que no funciona. En tu móvil ves lo que propone el sistema, de dónde sale, y decides tú.','Cada mes · Entregable: Revisión mensual']
+  ['Crece <em>con tu equipo</em>','Cada mes medimos las horas devueltas y ajustamos lo que no funciona. La IA propone el siguiente paso y dice de dónde sale; decide una persona de tu equipo.','Cada mes · Entregable: Revisión mensual']
 ];
 const pasos = [...document.querySelectorAll('.paso')], vis = [...$('vis').children];
 let paso = 0, auto = null, ckT = [];
@@ -998,8 +1076,6 @@ const verPaso = i => {
   $('progreso').style.setProperty('--w', (i*100/3) + '%');
   $('m-tit').innerHTML = MET[i][0]; $('m-txt').textContent = MET[i][1]; $('m-tag').textContent = MET[i][2];
   vis.forEach((v,k) => v.classList.toggle('on', k===i));
-  ckT.forEach(clearTimeout); ckT = [];
-  if (i===1) { const cs = [...$('checks').querySelectorAll('.c')]; cs.forEach(c => c.classList.remove('ok')); cs.forEach((c,k) => ckT.push(setTimeout(() => c.classList.add('ok'), reduce?0:400 + k*500))); }
 };
 pasos.forEach((b,i) => b.addEventListener('click', () => { clearInterval(auto); auto = 'parado'; verPaso(i); }));
 verPaso(0);
