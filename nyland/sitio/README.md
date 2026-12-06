@@ -1,20 +1,19 @@
-# nylandconsulting.es · rediseño «Expediente»
+# nylandconsulting.es · rediseño (versión 2)
 
 Web completa en un solo `index.html` (CSS y JS dentro) + `assets/`.
 
-**Concepto:** la web como el cuaderno de campo de un consultor. Papel marfil, tinta verde,
-marcas a mano en oro (fluorescente, tachados, flechas, firma). Sin fotos de banco, sin
-degradados, sin tarjetas genéricas: tipografía editorial y piezas que se tocan.
+**Idea:** un mapa de procesos que se desenreda al pulsar «Aplica el método». Entrada oscura
+(bosque de Nyland, oro y menta), marfil en el centro y cierre oscuro con «Aplica el método».
 
-Piezas: transcripción de entrevistas en vivo · «¿Quién sabe mejor qué falla?» interactivo ·
-gráfico del efecto miércoles · ticket de tiempo perdido (calculadora) · tabla Hoy/Después
-tachada · método en 4 pasos · pacto de transparencia firmado · FAQ · formulario.
+Secciones interactivas: mapa de procesos por sector · persona → equipo → empresa ·
+sectores (construcción, estética, odontología, inmobiliaria, otros) con voces y soluciones ·
+efecto miércoles · ticket de tiempo (calculadora) · método en cuatro pasos · pacto firmado ·
+preguntas · formulario.
 
 **Formulario:** no guarda datos en la web; abre WhatsApp (+34 637 207 116) con el mensaje
 redactado. Alternativa por email a contacto@nylandconsulting.es.
 
 **Al publicar:** subir el contenido de esta carpeta a la raíz del dominio. Mantener en el
-servidor `privacidad.html`, `aviso-legal.html` y `assets/og-nyland.jpg`, que ya existen en la
-web actual y esta página enlaza.
+servidor `privacidad.html`, `aviso-legal.html` y `assets/og-nyland.jpg`.
 
-Fuentes (Google Fonts): Newsreader, Schibsted Grotesk, Spline Sans Mono.
+Fuentes (Google Fonts): Newsreader, Geist, Geist Mono.
