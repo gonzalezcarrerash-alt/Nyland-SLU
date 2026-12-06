@@ -19,6 +19,7 @@
 | Ubicación | Calafell (Tarragona), España |
 | Logotipo | `nyland/web/assets/logo-nyland-consulting-web.png` (cuadrado, 300 × 300 px o más) |
 | Portada | `nyland/marketing/redes/linkedin-empresa-1128x191.png` |
+| Correo de contacto | contacto@nylandconsulting.es. La ficha de la página no tiene un campo público de correo, así que va al final del Acerca de. Úsalo también si LinkedIn pide un correo de trabajo para verificar la página. |
 | Botón personalizado | «Visitar sitio web» → https://nylandconsulting.es |
 | Idioma de la página | Español |
 
@@ -56,7 +57,7 @@ Es una versión revisada de la que hay en `nyland/comercial/linkedin-perfil-y-pa
 >
 > Nos centramos en clínicas dentales, clínicas estéticas y empresas que dan servicio a clínicas.
 >
-> ¿Quieres saber dónde se le escapa el tiempo a tu empresa? Hablamos 15 minutos, gratis y sin compromiso: nylandconsulting.es
+> ¿Quieres saber dónde se le escapa el tiempo a tu empresa? Hablamos 15 minutos, gratis y sin compromiso: nylandconsulting.es · contacto@nylandconsulting.es
 
 **Especialidades** (campo propio, máx. 20): Consultoría de procesos · Inteligencia artificial · Automatización de procesos · Clínicas dentales · Clínicas estéticas · Seguimiento de presupuestos · Atención al cliente · Software a medida · Eficiencia de equipos
 
