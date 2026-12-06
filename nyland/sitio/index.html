@@ -179,6 +179,15 @@ section{position:relative}
 .hoja:not(.filtrada) .hoja-pie{opacity:.25}
 .hoja-pie{transition:opacity .5s 1.6s}
 @media (max-width:900px){.filtro .wrap{grid-template-columns:minmax(0,1fr)}.hoja{transform:none}}
+/* ——— Herramientas: filas editoriales, sin iconos ni tarjetas ——— */
+.herrs{margin-top:56px;border-top:1px solid var(--tinta)}
+.herrs article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1.6fr);gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--linea);transition:background .3s}
+.herrs article:hover{background:rgba(19,40,31,.03)}
+.herrs .sec{font:400 12.5px var(--mono);color:var(--tinta-s);letter-spacing:.02em}
+.herrs h3{font:400 clamp(26px,2.4vw,36px)/1.05 var(--serif);letter-spacing:-.015em;color:var(--tinta)}
+.herrs .para{font-size:15px;color:var(--tinta)}
+.herrs .inc{font-size:15px;color:var(--tinta-s)}
+@media (max-width:900px){.herrs article{grid-template-columns:minmax(0,1fr);gap:8px}}
 /* ——— Trabajador → Equipo → Empresa ——— */
 .selector{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea);margin-top:44px}
 .selector button{border:0;cursor:pointer;padding:12px 18px;border-radius:999px;background:transparent;font:500 14.5px var(--sans);color:var(--tinta-s);transition:all .25s}
@@ -205,7 +214,9 @@ section{position:relative}
 .pestana[aria-selected="true"]{background:var(--marfil);color:var(--noche);box-shadow:none}
 .sector{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(30px,5vw,80px);margin-top:48px;transition:opacity .25s}
 .sector.cambia{opacity:0}
-.sector h3{font-size:clamp(34px,3.4vw,52px)}
+.sector h3{font:400 clamp(28px,2.6vw,40px)/1.18 var(--serif);letter-spacing:-.015em}
+.sector .herr{margin-top:18px;font-size:14.5px;color:var(--claro-s)}
+.sector .herr a{color:var(--menta);text-decoration:none;border-bottom:1px solid rgba(150,225,190,.4)}
 .sector h3 em{font-style:italic;color:var(--marfil)}
 .sector .dato{margin-top:20px;padding:14px 16px;border-radius:12px;background:rgba(242,245,240,.05);font-size:14px;color:var(--claro-s);max-width:42ch}
 .sector .dato b{display:block;font:300 34px/1 var(--serif);color:var(--marfil);margin-bottom:6px}
@@ -439,7 +450,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Nyland Consulting, inicio"><img src="assets/logo-nyland-consulting-web.png" alt="" width="34" height="34"><span><b>Nyland</b><small>CONSULTING</small></span></a>
     <nav aria-label="Principal">
-      <a href="#sectores">Sectores</a><a href="#calculadora">Calculadora</a><a href="#metodo">Método</a><a href="#pacto">Pacto</a><a href="#preguntas">Preguntas</a>
+      <a href="#sectores">Sectores</a><a href="#metodo">Método</a><a href="#herramientas">Herramientas</a><a href="#calculadora">Calculadora</a><a href="#preguntas">Preguntas</a>
     </nav>
     <div class="der">
       <span class="reloj" aria-hidden="true"><i></i><span id="reloj">Barcelona</span></span>
@@ -485,7 +496,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="rv">
       <span class="etiqueta">El filtro Nyland</span>
       <h2 class="titulo">La IA propone. <em>Una persona decide.</em></h2>
-      <p class="entradilla">Nada de lo que escribe una máquina llega a tu empresa sin pasar antes por nosotros y por tu equipo.</p>
+      <p class="entradilla">Un bot contesta mensajes. Nosotros ordenamos el puesto de quien los contestaba.</p>
       <div class="codigo">
         <p><span class="maq">Así escribe la IA</span></p>
         <p><span class="hum">Así corrige una persona</span></p>
@@ -535,14 +546,15 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
   <div class="wrap">
     <div class="rv">
       <span class="etiqueta">Sectores</span>
-      <h2 class="titulo">Cada sector se atasca en un <em>sitio distinto</em>.</h2>
-      <p class="entradilla">Elige el tuyo y escucha lo que suele contar tu equipo.</p>
+      <h2 class="titulo">¿Te suena alguna de <em>estas frases</em>?</h2>
+      <p class="entradilla">Elige tu sector. Así suena tu equipo y esto es lo que cambiamos.</p>
     </div>
     <div class="pestanas" id="pestanas" role="tablist" aria-label="Sectores"></div>
     <div class="sector" id="sector" role="tabpanel" aria-live="polite">
       <div>
         <h3 id="s-tit"></h3>
-        <p class="desc" id="s-desc"></p>
+        <p class="herr" id="s-herr"></p>
+        <p class="desc" id="s-desc" hidden></p>
         <div id="s-dato"></div>
         <a class="boton" href="#contacto" id="s-cta">Hablemos <span class="fl">→</span></a>
       </div>
@@ -598,9 +610,9 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     </div>
     <div class="pista" role="tablist" aria-label="Fases del método">
       <span class="progreso" id="progreso"></span>
-      <button class="paso" role="tab" aria-selected="true"><span class="bola">1</span><h3>Escucha</h3><small>Mapa de fricciones</small></button>
-      <button class="paso" role="tab" aria-selected="false"><span class="bola">2</span><h3>Transforma</h3><small>Ficha de puesto</small></button>
-      <button class="paso" role="tab" aria-selected="false"><span class="bola">3</span><h3>Crece</h3><small>Revisión mensual</small></button>
+      <button class="paso" role="tab" aria-selected="true"><span class="bola">1</span><h3>Escucha</h3><small>Semanas 1 y 2 · Mapa de fricciones</small></button>
+      <button class="paso" role="tab" aria-selected="false"><span class="bola">2</span><h3>Transforma</h3><small>Semanas 3 a 6 · Ficha de puesto</small></button>
+      <button class="paso" role="tab" aria-selected="false"><span class="bola">3</span><h3>Crece</h3><small>Cada mes · Revisión mensual</small></button>
     </div>
     <div class="escena" role="tabpanel" aria-live="polite">
       <div class="txt"><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
@@ -621,7 +633,7 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
         </div>
         <div>
           <div class="movil"><div class="pant">
-            <b class="h">Para decidir hoy</b>
+            <b class="h">Bandeja Nyland</b>
             <p class="s">El sistema propone. Tú decides.</p>
             <div class="k"><p>Enviar recordatorio de revisión a 12 pacientes</p><small>Basado en la agenda: sin visita desde junio</small><div class="bt"><span class="si">Aprobar</span><span>Corregir</span></div></div>
             <div class="k"><p>Llamar a 3 presupuestos sin respuesta</p><small>Basado en presupuestos de más de 7 días</small><div class="bt"><span class="si">Aprobar</span><span>Corregir</span></div></div>
@@ -630,6 +642,23 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
           </div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section class="banda hueso herramientas" id="herramientas">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Herramientas Nyland</span>
+      <h2 class="titulo">Una base común. <em>Un módulo por sector.</em></h2>
+      <p class="entradilla">Todas empiezan por el Mapa de fricciones y terminan en la Bandeja Nyland: la IA propone en tu móvil y una persona aprueba. Esto es lo que pueden incluir; el detalle se cuenta en la propuesta.</p>
+    </div>
+    <div class="herrs rv">
+      <article><span class="sec">Odontología</span><h3>Recepción Nyland</h3><p class="para">Para recepción y gerencia</p><p class="inc">Citas y recordatorios por WhatsApp y teléfono · Recall de revisiones · Seguimiento de presupuestos no aceptados</p></article>
+      <article><span class="sec">Estética</span><h3>Agenda Viva</h3><p class="para">Para recepción y cada esteticista</p><p class="inc">Reservas · Reactivación de clientas · Control de bonos y sesiones · Seguimiento tras el tratamiento</p></article>
+      <article><span class="sec">Inmobiliaria</span><h3>Captación Nyland</h3><p class="para">Para cada comercial</p><p class="inc">Respuesta a leads de portales · Visitas · Avisos de propietarios · Seguimiento de valoraciones y exclusivas</p></article>
+      <article><span class="sec">Construcción y reformas</span><h3>Obra al Día</h3><p class="para">Para el jefe de obra y la oficina</p><p class="inc">Partes de obra por voz o WhatsApp · Presupuesto de reforma en 24 horas · Avisos de desvío de coste y plazo</p></article>
     </div>
   </div>
 </section>
@@ -673,7 +702,8 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
       <details><summary><h3>¿Cuánto cuesta?</h3></summary><p class="resp">La primera conversación de 15 minutos no tiene coste. El Mapa de fricciones tiene precio propio, que te decimos antes de empezar. A partir de ahí, nuestro precio se mide por lo que te ahorramos, no por las horas que trabajamos.</p></details>
       <details><summary><h3>¿Qué es el Mapa de fricciones?</h3></summary><p class="resp">Es el diagnóstico completo de tu empresa: dónde se pierde el tiempo, en qué puesto, cuánto cuesta y por dónde empezar. Lo hacemos hablando con todo el equipo y es tuyo aunque después no sigas con nosotros.</p></details>
       <details><summary><h3>¿Cuánto se tarda?</h3></summary><p class="resp">Las primeras soluciones pueden estar funcionando en pocas semanas, según el caso. Las herramientas propias llegan después, cuando el Mapa de fricciones lo justifica.</p></details>
-      <details><summary><h3>¿Vais a sustituir a mi equipo?</h3></summary><p class="resp">No. Nosotros nos encargamos del papeleo; tu equipo, de tus clientes. Le quitamos lo que le estorba para que haga mejor su trabajo.</p></details>
+      <details><summary><h3>¿Qué pasa con mis datos y los de mis clientes?</h3></summary><p class="resp">Tus clientes saben cuándo hablan con una IA. Los datos se quedan en servidores de la Unión Europea, cumpliendo el RGPD. Y cada decisión importante la toma una persona de tu equipo, con nombre y apellidos.</p></details>
+        <details><summary><h3>¿Vais a sustituir a mi equipo?</h3></summary><p class="resp">No. Nosotros nos encargamos del papeleo; tu equipo, de tus clientes. Le quitamos lo que le estorba para que haga mejor su trabajo.</p></details>
       <details><summary><h3>Ya uso programas y herramientas. ¿Tengo que cambiarlos?</h3></summary><p class="resp">No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
       </div>
   </div>
@@ -685,8 +715,8 @@ footer .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px
     <div class="rv">
       <span class="etiqueta">Tu turno</span>
       <h2>El método siempre ha estado aquí. <em>Ahora te toca a ti.</em></h2>
-      <p class="entradilla">Quince minutos. Nos cuentas qué le quita más tiempo a tu equipo y te decimos con franqueza si podemos ayudarte.</p>
-      <ul><li>Sin coste y sin compromiso</li><li>Respuesta en menos de 24 horas laborables</li><li>Si encaja, el siguiente paso es el Mapa de fricciones</li></ul>
+      <p class="entradilla">Quince minutos, sin coste. Nos cuentas qué le quita más tiempo a tu equipo y te decimos con franqueza si podemos ayudarte.</p>
+      <ul><li>Tus clientes saben cuándo hablan con una IA</li><li>Tus datos se quedan en servidores de la Unión Europea</li><li>Cada decisión importante la toma una persona con nombre</li></ul>
     </div>
     <div class="rv">
       <form class="pedir" id="pedir" novalidate>
@@ -752,35 +782,35 @@ addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 /* ——— Sectores ——— */
 const SECT = [
-  {id:'construccion', lin:['Cliente','Obra','Oficina'], cta:'Hablemos de tu obra', dato:{n:'11,4 %', t:'de las constructoras españolas usa IA, frente al 25,7 % en servicios.', f:'Interempresas, marzo de 2026', u:'https://www.interempresas.net/Construccion/626859-Solo-el-11-por-ciento-de-las-constructoras-espanolas-utiliza-la-inteligencia-artificial.html'}, dec:['Jefe de obra','Administración','Encargado'], nombre:'Construcción', form:'Construcción y reformas',
+  {id:'construccion', frase:'El presupuesto salió el viernes; el cliente ya había firmado con otro.', herr:'Obra al Día', lin:['Cliente','Obra','Oficina'], cta:'Hablemos de tu obra', dato:{n:'11,4 %', t:'de las constructoras españolas usa IA, frente al 25,7 % en servicios.', f:'Interempresas, marzo de 2026', u:'https://www.interempresas.net/Construccion/626859-Solo-el-11-por-ciento-de-las-constructoras-espanolas-utiliza-la-inteligencia-artificial.html'}, dec:['Jefe de obra','Administración','Encargado'], nombre:'Construcción', form:'Construcción y reformas',
    tit:'La obra va rápido. <em>Los papeles, no.</em>',
    desc:'Partes, pedidos y certificaciones viven en WhatsApp y en hojas sueltas. Ordenamos la oficina para que siga el ritmo de la obra.',
    lineas:[['Primera llamada','Visita y medición','Presupuesto'],['Pedido de material','Partes de obra','Certificación'],['Factura','Cobro','Postventa']],
    pares:[['Me paso la tarde pasando a limpio los partes que llegan por WhatsApp.','Jefe de obra','Partes de obra desde el móvil, que llegan ordenados a la oficina.'],
           ['Cada certificación la monto a mano a partir de tres hojas distintas.','Administración','La certificación se genera con los datos que ya existen.'],
           ['Hago los presupuestos en casa, de noche, porque de día estoy en obra.','Encargado','Plantillas por partidas: un presupuesto en minutos, no en una noche.']]},
-  {id:'estetica', lin:['Clienta','Cabina','Caja'], cta:'Hablemos de tu centro', dec:['Recepción','Esteticista','Dirección'], nombre:'Estética', form:'Estética',
+  {id:'estetica', frase:'La clienta del bono de diez sesiones no ha vuelto desde la cuarta, y nadie la ha llamado.', herr:'Agenda Viva', lin:['Clienta','Cabina','Caja'], cta:'Hablemos de tu centro', dec:['Recepción','Esteticista','Dirección'], nombre:'Estética', form:'Estética',
    tit:'Agenda llena. <em>Medio día en mensajes.</em>',
    desc:'Instagram, WhatsApp, bonos y fotos repartidas entre móviles. Lo juntamos para que el equipo vuelva a estar con el cliente.',
    lineas:[['Mensaje en Instagram','Valoración','Reserva'],['Agenda de cabinas','Tratamiento','Fotos antes y después'],['Cobro y bonos','Recordatorio','Reseña']],
    pares:[['Contesto los mismos diez mensajes de Instagram todos los días.','Recepción','Respuestas automáticas a lo repetido; el equipo atiende lo importante.'],
           ['Las fotos del antes y el después están en mi móvil personal.','Esteticista','Cada foto en la ficha de su clienta, no en un teléfono.'],
           ['No sé qué bonos están a medio consumir hasta que la clienta pregunta.','Dirección','Bonos y sesiones visibles en un panel, al momento.']]},
-  {id:'odontologia', lin:['Paciente','Gabinete','Administración'], cta:'Hablemos de tu clínica', dec:['Recepción','Auxiliar','Coordinación'], nombre:'Odontología', form:'Odontología',
+  {id:'odontologia', frase:'Son las nueve del miércoles, la sala está llena y el teléfono no para.', herr:'Recepción Nyland', lin:['Paciente','Gabinete','Administración'], cta:'Hablemos de tu clínica', dec:['Recepción','Auxiliar','Coordinación'], nombre:'Odontología', form:'Odontología',
    tit:'Planes que no se aceptan, <em>revisiones que nadie recuerda.</em>',
    desc:'Entre la recepción, el gabinete y el laboratorio se pierde información todos los días. La ponemos en un solo sitio.',
    lineas:[['Llamada','Primera visita','Plan de tratamiento'],['Agenda de gabinetes','Pedido al laboratorio','Seguimiento'],['Financiación','Aseguradoras','Revisión anual']],
    pares:[['Llamo uno a uno a los pacientes para recordarles la revisión.','Recepción','Recordatorios de revisión automáticos por WhatsApp.'],
           ['Los pedidos al laboratorio van por email y nadie sabe en qué punto están.','Auxiliar','Cada pedido con su estado y su fecha, a la vista de todos.'],
           ['El plan de tratamiento se explica en consulta y se olvida en el pasillo.','Coordinación','El paciente se lleva su plan explicado y recibe seguimiento.']]},
-  {id:'inmobiliaria', lin:['Comprador','Inmueble','Operación'], cta:'Hablemos de tu agencia', dec:['Agente','Captación','Dirección'], nombre:'Inmobiliaria', form:'Inmobiliaria',
+  {id:'inmobiliaria', frase:'El propietario pidió la valoración el lunes; el jueves firmó la exclusiva con otra agencia.', herr:'Captación Nyland', lin:['Comprador','Inmueble','Operación'], cta:'Hablemos de tu agencia', dec:['Agente','Captación','Dirección'], nombre:'Inmobiliaria', form:'Inmobiliaria',
    tit:'El que responde primero <em>se lleva la visita.</em>',
    desc:'Los contactos llegan de los portales a cualquier hora y las fichas se rehacen una y otra vez. Ganamos esas horas para vender.',
    lineas:[['Contacto del portal','Cualificación','Visita'],['Captación','Ficha y fotos','Seguimiento'],['Arras','Notaría','Postventa']],
    pares:[['Los contactos del portal me llegan a las once de la noche y respondo al día siguiente.','Agente','Primera respuesta inmediata con la visita propuesta, a cualquier hora.'],
           ['Rehago la misma ficha del inmueble en tres portales.','Captación','Una ficha, publicada en todos los portales a la vez.'],
           ['No sé cuántas visitas acaban en oferta.','Dirección','Un recorrido claro: de contacto a visita, de visita a oferta.']]},
-  {id:'otro', lin:['Cliente','Equipo','Administración'], cta:'Hablemos de tu empresa', dec:['Recepción','Comercial','Técnica'], nombre:'Otro sector', form:'Otro sector',
+  {id:'otro', frase:'Lo urgente se come el día y lo importante pasa a la semana que viene.', herr:'', lin:['Cliente','Equipo','Administración'], cta:'Hablemos de tu empresa', dec:['Recepción','Comercial','Técnica'], nombre:'Otro sector', form:'Otro sector',
    tit:'Cada empresa tiene <em>sus cuellos de botella.</em>',
    desc:'Los encontramos hablando con quien los sufre cada día, y los resolvemos sin cambiar lo que te hace distinto.',
    lineas:[['Contacto','Propuesta','Cierre'],['Planificación','Ejecución','Control'],['Factura','Cobro','Fidelización']],
@@ -870,7 +900,7 @@ chips.innerHTML = SECT.map((s,i) => `<button class="chip" type="button" aria-pre
 pest.innerHTML = SECT.map((s,i) => `<button class="pestana" role="tab" aria-selected="${i===sectorActual}" data-i="${i}">${esc(s.nombre)}</button>`).join('');
 const pintarSector = () => {
   const S = SECT[sectorActual];
-  $('s-tit').innerHTML = S.tit; $('s-desc').textContent = S.desc;
+  $('s-tit').textContent = '«' + S.frase + '»'; $('s-herr').innerHTML = S.herr ? `Herramienta Nyland para tu sector: <a href="#herramientas">${esc(S.herr)}</a>` : 'Partimos del Mapa de fricciones y construimos lo que tu empresa necesite.'; $('s-desc').textContent = S.desc;
   $('s-cta').innerHTML = esc(S.cta) + ' <span class="fl">→</span>';
   $('s-dato').innerHTML = S.dato ? `<p class="dato"><b>${esc(S.dato.n)}</b>${esc(S.dato.t)} Fuente: <a href="${esc(S.dato.u)}" target="_blank" rel="noopener">${esc(S.dato.f)}</a>.</p>` : '';
   $('s-pares').innerHTML = S.pares.map(([v,q,a],k) => `<div class="par"><div class="voz"><q>${esc(v)}</q><small>${esc(q)}</small></div><div class="flecha" aria-hidden="true">→</div><div class="arreglo"><small>Con el método</small><p>${esc(a)}</p><span class="decide"><span class="maq">Lo propone la IA</span><span class="hum">Decide ${esc(S.dec[k].toLowerCase())}</span></span></div></div>`).join('');
@@ -933,9 +963,9 @@ const calc = () => {
 
 /* ——— Método ——— */
 const MET = [
-  ['Escucha <em>desde dentro</em>','Pasamos tiempo con cada persona antes de proponer nada: entrevistas, días acompañando a cada puesto y una puesta en común con dirección. Así sale el Mapa de fricciones: dónde se pierde el tiempo, quién lo sufre y cuánto cuesta.','Entregable: Mapa de fricciones. Es tuyo aunque no sigas con nosotros'],
-  ['Transforma <em>puesto a puesto</em>','Empezamos por lo que más tiempo devuelve. Cada persona recibe su Ficha de puesto: qué cambia en su día, cómo se usa y quién lo aprueba. Lo que ya funciona, se queda.','Entregable: Ficha de puesto, con formación incluida'],
-  ['Crece <em>con tu equipo</em>','Cada mes medimos las horas devueltas y ajustamos lo que no funciona. En tu móvil ves lo que propone el sistema, de dónde sale, y decides tú.','Entregable: Revisión mensual']
+  ['Escucha <em>desde dentro</em>','Pasamos tiempo con cada persona antes de proponer nada: entrevistas, días acompañando a cada puesto y una puesta en común con dirección. Así sale el Mapa de fricciones: dónde se pierde el tiempo, quién lo sufre y cuánto cuesta.','Semanas 1 y 2 · Entregable: Mapa de fricciones. Es tuyo aunque no sigas con nosotros'],
+  ['Transforma <em>puesto a puesto</em>','Empezamos por lo que más tiempo devuelve. Cada persona recibe su Ficha de puesto: qué cambia en su día, cómo se usa y quién lo aprueba. Lo que ya funciona, se queda.','Semanas 3 a 6 · Entregable: Ficha de puesto, con formación'],
+  ['Crece <em>con tu equipo</em>','Cada mes medimos las horas devueltas y ajustamos lo que no funciona. En tu móvil ves lo que propone el sistema, de dónde sale, y decides tú.','Cada mes · Entregable: Revisión mensual']
 ];
 const pasos = [...document.querySelectorAll('.paso')], vis = [...$('vis').children];
 let paso = 0, auto = null, ckT = [];
