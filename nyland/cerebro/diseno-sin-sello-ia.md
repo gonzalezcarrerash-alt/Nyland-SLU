@@ -134,3 +134,15 @@
 
 ## 10. También fuera de la web
 Las mismas reglas valen para carruseles, banners, anuncios y vídeos: una idea por pieza, un acento de color, dos pesos de letra, nada inventado, movimiento con sentido y la prueba del intercambio en cada titular.
+
+## 11. Órdenes rápidas
+Se aplican a una parte concreta de una web o pieza, nunca a todo a la vez.
+
+| Orden | Para qué | Qué hace | Qué no hace |
+|---|---|---|---|
+| **revisar** | Saber qué falla antes de tocar nada | Lista de problemas de más grave a menos (bloqueante, importante, detalle), con dónde, por qué y cómo arreglarlo. Nota del 1 al 5 en idea clara, jerarquía, ejecución, personalidad, contención y textos | No cambia nada |
+| **más atrevido** | Una parte sosa o demasiado de plantilla | Titular más grande, más contraste de pesos (200 frente a 800), composición menos centrada, imagen mayor, un momento memorable propio | No añade degradados, brillos, animaciones de adorno ni datos |
+| **más tranquilo** | Una parte que grita o está recargada | Menos tamaños, menos oro, menos elementos, más aire; se quita antes de añadir | No cambia el mensaje ni la estructura |
+| **repaso final** | Justo antes de publicar | Pasa la lista de la sección 9 entera y arregla los detalles: contraste, foco, estados, cortes de línea, espacios, palabras huecas, imágenes y movimiento reducido | No cambia el diseño |
+
+Todas terminan con capturas de antes y después en ordenador y móvil. Si una nota de **revisar** baja de 3, se arregla antes de seguir.
