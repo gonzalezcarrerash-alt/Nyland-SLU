@@ -69,7 +69,7 @@ Empezamos la serie «Lo que no ves de tu pedido». Un capítulo cada semana.
 ```
 Primer comentario (publícalo tú justo después):
 ```
-Fuentes de cada caso en el post del capítulo. Y si quieres ver dónde se atasca un pedido en tu empresa, lo seguimos contigo de principio a fin: https://nylandconsulting.es
+Los cuatro casos son públicos: los publicaron Fortune, NPR, CNBC y la propia Nike en su presentación de resultados. Y si quieres ver dónde se atasca un pedido en tu empresa, lo seguimos contigo de principio a fin: https://nylandconsulting.es
 ```
 
 ## Fuentes
