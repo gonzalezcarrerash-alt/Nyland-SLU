@@ -77,8 +77,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:699px){.hero:after{background:linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
 
 /* Entrada de textos, como en los vídeos */
-.js .v{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.js .v.si{opacity:1;transform:none}
+.js .hero .v{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .hero .v.si{opacity:1;transform:none}
 .d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
 
 section{position:relative}
@@ -129,11 +129,11 @@ section{position:relative}
 @media(max-width:1000px){.paso{grid-template-columns:minmax(0,1fr) 200px}.paso .t{grid-column:1}.paso .foto{grid-row:1/3;grid-column:2}}@media(max-width:600px){.paso{grid-template-columns:1fr;gap:14px}.paso .foto{grid-row:auto;grid-column:auto}}
 
 /* Compromiso */
-.pacto{background:var(--verde)}
+.pacto{background:var(--fondo)}
 .pacto .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,110px)}
 .pacto h2{font-size:clamp(32px,4.2vw,58px);margin-top:22px}
 .lista{list-style:none;padding:0;border-top:1px solid var(--linea)}
-.lista li{display:block;padding:24px 0;border-bottom:1px solid var(--linea);font-size:19px}
+.lista li{display:block;padding:26px 0;border-bottom:1px solid var(--linea);font:300 clamp(20px,1.9vw,26px)/1.3 UB,sans-serif;letter-spacing:-.015em}
 .lista li span{font:400 12px MI,sans-serif;letter-spacing:.2em;color:var(--oro);padding-top:6px}
 @media(max-width:860px){.pacto .w{grid-template-columns:1fr}}
 
@@ -162,8 +162,8 @@ form .btn{justify-content:center;width:100%}
 @media(max-width:520px){.dos{grid-template-columns:1fr}}
 
 /* Preguntas */
-.faq .w{max-width:860px}
-.faq h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 40px}
+.faq .w{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,7vw,110px);align-items:start}@media(max-width:860px){.faq .w{grid-template-columns:1fr;gap:0}}
+.faq h2{font-size:clamp(32px,4.2vw,58px);margin:0 0 40px}
 details{border-bottom:1px solid var(--linea)}
 summary{list-style:none;cursor:pointer;padding:26px 50px 26px 0;position:relative;font:300 clamp(18px,1.7vw,22px)/1.35 UB,sans-serif;letter-spacing:-.01em}
 summary::-webkit-details-marker{display:none}
@@ -363,11 +363,13 @@ p,li,q,summary{text-wrap:pretty}
   <section class="faq bloque" id="preguntas" style="padding-top:0">
     <div class="w">
       <h2 class="h v d1">Lo que nos suelen <b>preguntar.</b></h2>
+      <div class="resp">
       <details><summary>¿Cuánto cuesta?</summary><p>Depende de cada empresa: nuestro precio se mide por lo que te ahorramos, no por las horas. La llamada de diagnóstico de 15 minutos no tiene coste.</p></details>
       <details><summary>¿Vais a sustituir a mi equipo?</summary><p>No. Le quitamos lo que le estorba para que haga mejor su trabajo. Sigue siendo tu empresa.</p></details>
       <details><summary>¿Tengo que cambiar los programas que ya uso?</summary><p>No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
       <details><summary>¿Por qué habláis con todo el equipo?</summary><p>Porque quien vive el problema cada día es quien mejor lo conoce.</p></details>
       <details><summary>¿Qué pasa cuando terminéis?</summary><p>No terminamos: el acompañamiento y el mantenimiento forman parte del servicio.</p></details>
+      </div>
     </div>
   </section>
 
