@@ -32,7 +32,7 @@ body{background:var(--fondo);color:var(--marfil);font:400 18px/1.6 JO,system-ui,
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .w{width:min(var(--ancho),100% - 40px);margin:0 auto}
-.k{font:400 12px/1.6 MI,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--menta)}
+.k{font:500 15px/1.4 JO,sans-serif;color:var(--menta)}
 .h{font-family:UB,sans-serif;font-weight:200;letter-spacing:-.03em;line-height:1.04}
 .h b{font-weight:800;letter-spacing:-.035em}.h .o{color:var(--oro)}
 .p{color:var(--gris);max-width:34em}
@@ -67,14 +67,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero picture img{object-position:62% 40%;transform:scale(1.06);animation:respira 18s cubic-bezier(.16,1,.3,1) 1 forwards}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(214,178,108,.28),transparent 70%),linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
 .hero .w{position:relative;z-index:1}
 .hero h1{font-size:clamp(40px,6.4vw,92px);margin:26px 0 28px;max-width:11.5em}
 .hero .p{font-size:19px;margin-bottom:38px}
 .acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.nota{margin-top:22px;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gris2)}
+.nota{margin-top:22px;font-size:15px;color:var(--gris)}
 @keyframes respira{to{transform:scale(1.13) translate(-1.5%,-1%)}}
-@media(max-width:699px){.hero:after{background:radial-gradient(ellipse 90% 40% at 0% 0%,rgba(214,178,108,.25),transparent 70%),linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
+@media(max-width:699px){.hero:after{background:linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
 
 /* Entrada de textos, como en los vídeos */
 .js .v{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
@@ -111,7 +111,7 @@ section{position:relative}
 .foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .foto:hover img{transform:scale(1.04)}
-.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,25,21,.55)),radial-gradient(ellipse at 0 0,rgba(214,178,108,.18),transparent 60%)}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,25,21,.55))}
 @media(max-width:860px){.mier .w{grid-template-columns:1fr}.mier .foto{aspect-ratio:4/3;order:-1}}
 
 /* Método */
@@ -140,7 +140,7 @@ section{position:relative}
 /* Guía y diagnóstico */
 .cierre .w{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 .tarjeta{border-radius:26px;padding:clamp(30px,4.5vw,56px);border:1px solid var(--linea)}
-.tarjeta.dx{background:radial-gradient(ellipse 80% 70% at 0% 0%,rgba(214,178,108,.22),transparent 65%),linear-gradient(160deg,var(--verde2),var(--verde))}
+.tarjeta.dx{background:var(--verde2)}
 .tarjeta.gu{background:var(--verde)}
 .tarjeta h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 16px}
 .tarjeta h3{font:800 26px/1.15 UB,sans-serif;letter-spacing:-.03em;margin:20px 0 14px}
@@ -177,7 +177,7 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
 footer .h{font-size:clamp(30px,4vw,52px)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--gris)}
 footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--marfil)}
-.legal{width:100%;margin-top:40px;font:400 11px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris2)}
+.legal{width:100%;margin-top:40px;font-size:14px;color:var(--gris2)}
 
 /* WhatsApp flotante */
 .wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--marfil);display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .25s}
@@ -195,17 +195,17 @@ p,li,q,summary{text-wrap:pretty}
 .cifra,.reloj{font-variant-numeric:tabular-nums}
 </style>
 <style>
-.hero.logi:after{background:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(214,178,108,.28),transparent 70%),linear-gradient(90deg,rgba(18,25,21,.96) 0%,rgba(18,25,21,.82) 40%,rgba(18,25,21,.2) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+.hero.logi:after{background:linear-gradient(90deg,rgba(18,25,21,.96) 0%,rgba(18,25,21,.82) 40%,rgba(18,25,21,.2) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
 .hero.logi picture img{object-position:30% 50%}
 .ruta .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
 .ruta h2,.medir h2,.para h2,.dif h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
 .paradas{display:flex;gap:8px;margin:34px 0 26px;flex-wrap:wrap}
-.paradas button{flex:1 1 0;min-width:96px;padding:14px 10px;border-radius:999px;border:1px solid rgba(244,243,239,.22);background:none;color:var(--gris);font:400 11px MI,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .3s}
+.paradas button{flex:1 1 0;min-width:96px;padding:14px 10px;border-radius:999px;border:1px solid rgba(244,243,239,.22);background:none;color:var(--gris);font:500 15px JO,sans-serif;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s,transform .3s}
 .paradas button:hover{border-color:var(--marfil);color:var(--marfil)}
 .paradas button[aria-pressed=true]{background:var(--marfil);color:var(--fondo);border-color:var(--marfil)}
 .antes{display:grid;gap:14px}
 .fila{border-radius:18px;padding:20px 22px;border:1px solid var(--linea)}
-.fila small{display:block;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
+.fila small{display:block;font:500 15px JO,sans-serif;margin-bottom:6px}
 .fila p{font:300 clamp(18px,1.6vw,21px)/1.4 UB,sans-serif;letter-spacing:-.01em}
 .fila.hoy small{color:var(--gris2)}.fila.hoy p{color:var(--gris)}
 .fila.ny{background:var(--verde);border-color:rgba(214,178,108,.35)}.fila.ny small{color:var(--oro)}
@@ -225,7 +225,7 @@ p,li,q,summary{text-wrap:pretty}
 .seg p{color:var(--gris);font-size:16px}
 .seg .n{font:400 11px MI,sans-serif;letter-spacing:.24em;color:var(--menta);margin-bottom:16px}
 .dif table{width:100%;border-collapse:collapse;margin-top:40px}
-.dif th{text-align:left;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:0 18px 16px 0;color:var(--gris2)}
+.dif th{text-align:left;font:500 15px JO,sans-serif;padding:0 18px 16px 0;color:var(--gris)}
 .dif th:last-child{color:var(--oro)}
 .dif td{padding:20px 18px 20px 0;border-top:1px solid var(--linea);vertical-align:top;font-size:17px}
 .dif td:first-child{color:var(--gris)}
@@ -247,18 +247,16 @@ p,li,q,summary{text-wrap:pretty}
   <section class="hero logi">
     <picture><source media="(max-width:699px)" srcset="img/logi-ruta-800.webp"><img src="img/logi-ruta.webp" alt="Recorrido de un pedido: oficina, almacén, camión y administración, con cada persona escuchada" width="1600" height="1000" fetchpriority="high"></picture>
     <div class="w">
-      <p class="k v">Método Nyland · Logística y transporte</p>
       <h1 class="h v d1">Tu camión llega a tiempo. <b>Tu factura, <span class="o">no.</span></b></h1>
       <p class="p v d2">Seguimos un pedido real desde que entra hasta que se cobra, escuchamos a cada persona que lo toca y dejamos funcionando lo que lo hace avanzar solo.</p>
       <div class="acciones v d3"><a class="btn" href="#diagnostico">Pide «La ruta de un pedido» <i>→</i></a><a class="btn sec" href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20ruta%20de%20un%20pedido" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
-      <p class="nota v d4">Para transportistas, operadores logísticos y distribuidoras</p>
+      <p class="nota v d4">Para transportistas, operadores logísticos, transitarios y distribuidoras de 15 a 150 personas.</p>
     </div>
   </section>
 
   <section class="ruta bloque" id="ruta">
     <div class="w">
       <div>
-        <p class="k v">La ruta de un pedido</p>
         <h2 class="h v d1">Cinco paradas. <b>Cinco sitios donde se pierde tiempo.</b></h2>
         <p class="p v d2">Pulsa cada parada y mira cómo suele estar hoy y cómo la dejamos.</p>
         <div class="paradas v d3" role="group" aria-label="Paradas del pedido">
@@ -277,7 +275,6 @@ p,li,q,summary{text-wrap:pretty}
     <div class="w">
       <video src="video/ruta-de-un-pedido.mp4" poster="video/ruta-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Vídeo: la ruta de un pedido explicada en 24 segundos"></video>
       <div>
-        <p class="k v">En 24 segundos</p>
         <h2 class="h v d1">El método, <b>en movimiento.</b></h2>
         <p class="p v d2">Primero escuchamos a quien coge el teléfono, a quien prepara, a quien conduce y a quien factura. Después, cada parada deja de depender de la memoria de alguien.</p>
       </div>
@@ -286,7 +283,6 @@ p,li,q,summary{text-wrap:pretty}
 
   <section class="medir bloque" id="medimos">
     <div class="w">
-      <p class="k v">Qué medimos</p>
       <h2 class="h v d1">Tres números que <b>cualquier gerente entiende.</b></h2>
       <div class="tres">
         <div class="met v"><p class="q">¿Cuántos días pasan de la entrega a la factura?</p><p>Lo medimos antes y después. Es dinero que tu empresa ya ha ganado y aún no ha cobrado.</p></div>
@@ -298,20 +294,18 @@ p,li,q,summary{text-wrap:pretty}
 
   <section class="para bloque">
     <div class="w">
-      <p class="k v">Para quién</p>
       <h2 class="h v d1">Empresas de 15 a 150 personas <b>que crecen más rápido que sus procesos.</b></h2>
       <div class="segs">
-        <article class="seg v"><p class="n">01</p><h3>Transportistas</h3><p>Tráfico, conductores y administración que se pisan cada día.</p></article>
-        <article class="seg v d1"><p class="n">02</p><h3>Operadores y almacenes</h3><p>Pedidos de muchos clientes que llegan por muchos canales.</p></article>
-        <article class="seg v d2"><p class="n">03</p><h3>Transitarios y aduanas</h3><p>Documentación repetida y clientes que preguntan por su envío.</p></article>
-        <article class="seg v d3"><p class="n">04</p><h3>Distribuidoras</h3><p>Rutas en hojas de cálculo y facturas que salen tarde.</p></article>
+        <article class="seg v"><h3>Transportistas</h3><p>Tráfico, conductores y administración que se pisan cada día.</p></article>
+        <article class="seg v d1"><h3>Operadores y almacenes</h3><p>Pedidos de muchos clientes que llegan por muchos canales.</p></article>
+        <article class="seg v d2"><h3>Transitarios y aduanas</h3><p>Documentación repetida y clientes que preguntan por su envío.</p></article>
+        <article class="seg v d3"><h3>Distribuidoras</h3><p>Rutas en hojas de cálculo y facturas que salen tarde.</p></article>
       </div>
     </div>
   </section>
 
   <section class="dif bloque" id="diferencia">
     <div class="w">
-      <p class="k v">La diferencia</p>
       <h2 class="h v d1">Otros te dicen qué hacer. <b>Nosotros lo dejamos <span class="o">funcionando.</span></b></h2>
       <div style="overflow-x:auto"><table class="v d2">
         <thead><tr><th>Lo habitual</th><th>Nyland</th></tr></thead>

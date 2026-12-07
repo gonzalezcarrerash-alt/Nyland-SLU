@@ -32,7 +32,7 @@ body{background:var(--fondo);color:var(--marfil);font:400 18px/1.6 JO,system-ui,
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 .w{width:min(var(--ancho),100% - 40px);margin:0 auto}
-.k{font:400 12px/1.6 MI,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--menta)}
+.k{font:500 15px/1.4 JO,sans-serif;color:var(--menta)}
 .h{font-family:UB,sans-serif;font-weight:200;letter-spacing:-.03em;line-height:1.04}
 .h b{font-weight:800;letter-spacing:-.035em}.h .o{color:var(--oro)}
 .p{color:var(--gris);max-width:34em}
@@ -67,14 +67,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
 .hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero picture img{object-position:62% 40%;transform:scale(1.06);animation:respira 18s cubic-bezier(.16,1,.3,1) 1 forwards}
-.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(214,178,108,.28),transparent 70%),linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
 .hero .w{position:relative;z-index:1}
 .hero h1{font-size:clamp(40px,6.4vw,92px);margin:26px 0 28px;max-width:11.5em}
 .hero .p{font-size:19px;margin-bottom:38px}
 .acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .nota{margin-top:22px;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gris2)}
 @keyframes respira{to{transform:scale(1.13) translate(-1.5%,-1%)}}
-@media(max-width:699px){.hero:after{background:radial-gradient(ellipse 90% 40% at 0% 0%,rgba(214,178,108,.25),transparent 70%),linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
+@media(max-width:699px){.hero:after{background:linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
 
 /* Entrada de textos, como en los vídeos */
 .js .v{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
@@ -85,10 +85,10 @@ section{position:relative}
 .bloque{padding:clamp(90px,12vw,160px) 0}
 
 /* Verdad incómoda */
-.verdad{background:radial-gradient(ellipse 70% 80% at 50% 40%,var(--verde2),var(--verde) 55%,var(--fondo) 100%);text-align:center;overflow:hidden}
+.verdad{background:var(--verde);text-align:center;overflow:hidden}
 .verdad .h{font-size:clamp(34px,5.2vw,74px)}
 .tach{position:relative;display:inline-block}
-.tach:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--oro);box-shadow:0 0 18px rgba(214,178,108,.45);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1) .9s}
+.tach:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--oro);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1) .9s}
 .si .tach:after{transform:scaleX(1)}
 .reloj{font:200 clamp(90px,15vw,210px)/1 UB,sans-serif;letter-spacing:-.06em;margin:46px 0 18px}
 .reloj span{animation:parp 1s steps(2) 5}
@@ -105,42 +105,42 @@ section{position:relative}
 .dias button.x[aria-pressed=true]{background:var(--oro);border-color:var(--oro)}
 .voz{min-height:150px;border-left:2px solid var(--oro);padding:6px 0 6px 24px}
 .voz q{display:block;font:300 clamp(19px,1.7vw,23px)/1.45 UB,sans-serif;letter-spacing:-.01em;quotes:"«" "»"}
-.voz small{display:block;margin-top:14px;font:400 11px MI,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--menta)}
+.voz small{display:block;margin-top:14px;font:500 15px JO,sans-serif;color:var(--menta)}
 .voz.cambia q,.voz.cambia small{animation:entra .55s cubic-bezier(.2,.7,.2,1)}
 @keyframes entra{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
 .foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .foto:hover img{transform:scale(1.04)}
-.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,25,21,.55)),radial-gradient(ellipse at 0 0,rgba(214,178,108,.18),transparent 60%)}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,25,21,.55))}
 @media(max-width:860px){.mier .w{grid-template-columns:1fr}.mier .foto{aspect-ratio:4/3;order:-1}}
 
 /* Método */
 .metodo{border-top:1px solid var(--linea)}
 .cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:64px}
 .cab h2{font-size:clamp(32px,4.2vw,58px);margin-top:22px}
-.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.paso{background:var(--verde);border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.paso .foto{aspect-ratio:16/11;border-radius:0}
-.paso div.t{padding:28px 28px 34px}
-.paso .n{font:400 11px MI,sans-serif;letter-spacing:.3em;color:var(--gris2)}
-.paso h3{font:800 28px/1.1 UB,sans-serif;letter-spacing:-.03em;margin:12px 0 12px}
-.paso h3 span{font-weight:200;display:block;font-size:17px;letter-spacing:-.01em;color:var(--gris);margin-top:8px}
-.paso p{color:var(--gris);font-size:17px}
-@media(max-width:900px){.pasos{grid-template-columns:1fr}}
+.pasos{list-style:none;padding:0;margin:0;border-top:1px solid var(--linea)}
+.paso{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 220px;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,3.5vw,44px) 0;border-bottom:1px solid var(--linea)}
+.nom{display:flex;align-items:baseline;gap:.35em}
+.paso .n{font:200 clamp(36px,3.4vw,48px)/1 UB,sans-serif;letter-spacing:-.04em;color:var(--oro)}
+.paso h3{font:800 clamp(36px,3.4vw,48px)/1 UB,sans-serif;letter-spacing:-.04em}
+.paso .sub{color:var(--marfil);font-weight:500;margin-bottom:8px}
+.paso .t p:not(.sub){color:var(--gris);font-size:17px;max-width:34em}
+.paso .foto{aspect-ratio:4/3;border-radius:16px}
+@media(max-width:1000px){.paso{grid-template-columns:minmax(0,1fr) 200px}.paso .t{grid-column:1}.paso .foto{grid-row:1/3;grid-column:2}}@media(max-width:600px){.paso{grid-template-columns:1fr;gap:14px}.paso .foto{grid-row:auto;grid-column:auto}}
 
 /* Compromiso */
 .pacto{background:var(--verde)}
 .pacto .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,110px)}
 .pacto h2{font-size:clamp(32px,4.2vw,58px);margin-top:22px}
 .lista{list-style:none;padding:0;border-top:1px solid var(--linea)}
-.lista li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:24px 0;border-bottom:1px solid var(--linea);font-size:19px}
+.lista li{display:block;padding:24px 0;border-bottom:1px solid var(--linea);font-size:19px}
 .lista li span{font:400 12px MI,sans-serif;letter-spacing:.2em;color:var(--oro);padding-top:6px}
 @media(max-width:860px){.pacto .w{grid-template-columns:1fr}}
 
 /* Guía y diagnóstico */
 .cierre .w{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
 .tarjeta{border-radius:26px;padding:clamp(30px,4.5vw,56px);border:1px solid var(--linea)}
-.tarjeta.dx{background:radial-gradient(ellipse 80% 70% at 0% 0%,rgba(214,178,108,.22),transparent 65%),linear-gradient(160deg,var(--verde2),var(--verde))}
+.tarjeta.dx{background:var(--verde2)}
 .tarjeta.gu{background:var(--verde)}
 .tarjeta h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 16px}
 .tarjeta h3{font:800 26px/1.15 UB,sans-serif;letter-spacing:-.03em;margin:20px 0 14px}
@@ -177,7 +177,7 @@ footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;ali
 footer .h{font-size:clamp(30px,4vw,52px)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--gris)}
 footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--marfil)}
-.legal{width:100%;margin-top:40px;font:400 11px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris2)}
+.legal{width:100%;margin-top:40px;font-size:14px;color:var(--gris2)}
 
 /* WhatsApp flotante */
 .wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--marfil);display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .25s}
@@ -194,7 +194,7 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 .cortos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .cortos figure{margin:0}.cortos figure:nth-child(2){margin-top:60px}
 .cortos video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--linea);background:var(--fondo);display:block}
-.cortos figcaption{margin-top:12px;font:400 10px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.cortos figcaption{margin-top:12px;font-size:14px;color:var(--gris)}
 @media(max-width:860px){.logi-sec .w{grid-template-columns:1fr}.cortos figure:nth-child(2){margin-top:30px}}
 
 /* Acabado: superficies del navegador y cortes de línea */
@@ -230,20 +230,17 @@ p,li,q,summary{text-wrap:pretty}
       <img src="img/foto2.webp" alt="Una consultora escucha a un técnico de la empresa en una reunión" width="1024" height="688" fetchpriority="high">
     </picture>
     <div class="w">
-      <p class="k v">Consultoría de procesos e IA para pymes</p>
       <h1 class="h v d1">Tu empresa ya sabe lo que le pasa. <b>Nadie le ha <span class="o">preguntado.</span></b></h1>
-      <p class="p v d2">Escuchamos a cada persona de tu equipo, ordenamos lo que se atasca y aplicamos inteligencia artificial con vuestra forma de trabajar.</p>
+      <p class="p v d2">Consultoría para pymes: escuchamos a tu equipo y arreglamos lo que se atasca.</p>
       <div class="acciones v d3">
         <a class="btn" href="#diagnostico">Pide tu diagnóstico de 15 minutos <i>→</i></a>
         <a class="btn sec" href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%2015%20minutos" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
       </div>
-      <p class="nota v d4">Sin compromiso: 15 minutos, directamente con nuestro equipo.</p>
     </div>
   </section>
 
   <section class="verdad bloque">
     <div class="w">
-      <p class="k v">Una verdad incómoda</p>
       <p class="h v d1" style="margin-top:30px">Tu marca no es <b class="tach">tu logo.</b></p>
       <p class="reloj v d2" aria-label="13:47">13<span>:</span>47</p>
       <p class="p v d3">Es cómo suena tu empresa cuando alguien llama un miércoles a las 13:47, con tres líneas sonando y nadie libre para atender.</p>
@@ -253,7 +250,6 @@ p,li,q,summary{text-wrap:pretty}
   <section class="mier bloque" id="miercoles">
     <div class="w">
       <div>
-        <p class="k v">El efecto miércoles</p>
         <h2 class="h v d1">Hay un día en que <b>todo cuesta más.</b></h2>
         <p class="p v d2">Sin motivo aparente. Casi siempre hay uno, y casi nunca está en una herramienta. Lo sabe quien coge el teléfono. Pulsa un día:</p>
         <div class="dias v d3" role="group" aria-label="Días de la semana">
@@ -272,36 +268,38 @@ p,li,q,summary{text-wrap:pretty}
   <section class="metodo bloque" id="metodo">
     <div class="w">
       <div class="cab">
-        <div><p class="k v">El Cambio Nyland</p><h2 class="h v d1">Primero escuchar. <b>Después, la IA.</b></h2></div>
+        <div><h2 class="h v d1">Primero escuchar. <b>Después, la IA.</b></h2></div>
         <p class="p v d2">No instalamos una herramienta y desaparecemos. Entendemos por qué las cosas no funcionan y construimos lo que de verdad necesitas.</p>
       </div>
-      <div class="pasos">
-        <article class="paso v">
+      <ol class="pasos">
+        <li class="paso v">
+          <div class="nom"><span class="n" aria-hidden="true">1</span><h3>Escucha</h3></div>
+          <div class="t"><p class="sub">Diagnóstico desde dentro</p><p>Hablamos con cada persona, del dueño al último puesto, y localizamos qué se atasca y por qué.</p></div>
           <figure class="foto"><img src="img/foto2-640.webp" alt="Conversación con una persona del equipo" width="640" height="430" loading="lazy" decoding="async"></figure>
-          <div class="t"><p class="n">01</p><h3>Escucha<span>Diagnóstico desde dentro</span></h3><p>Hablamos con cada persona, del dueño al último puesto, y localizamos qué se atasca y por qué.</p></div>
-        </article>
-        <article class="paso v d1">
+        </li>
+        <li class="paso v">
+          <div class="nom"><span class="n" aria-hidden="true">2</span><h3>Transforma</h3></div>
+          <div class="t"><p class="sub">Procesos y tecnología a tu medida</p><p>Soluciones rápidas para lo urgente y, cuando el estudio lo justifica, software hecho para tu forma de trabajar.</p></div>
           <figure class="foto"><img src="img/foto3-640.webp" alt="Mesa con el mapa de un proceso rediseñado" width="640" height="430" loading="lazy" decoding="async"></figure>
-          <div class="t"><p class="n">02</p><h3>Transforma<span>Procesos y tecnología a tu medida</span></h3><p>Soluciones rápidas para lo urgente y, cuando el estudio lo justifica, software hecho para tu forma de trabajar.</p></div>
-        </article>
-        <article class="paso v d2">
+        </li>
+        <li class="paso v">
+          <div class="nom"><span class="n" aria-hidden="true">3</span><h3>Crece</h3></div>
+          <div class="t"><p class="sub">Acompañamiento continuo</p><p>Mantenemos y mejoramos cada herramienta mientras tu negocio crece.</p></div>
           <figure class="foto"><img src="img/foto4-640.webp" alt="Panel de la empresa en un móvil" width="640" height="430" loading="lazy" decoding="async"></figure>
-          <div class="t"><p class="n">03</p><h3>Crece<span>Acompañamiento continuo</span></h3><p>Mantenemos y mejoramos cada herramienta mientras tu negocio crece. Tu empresa, en la palma de la mano.</p></div>
-        </article>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <section class="logi-sec bloque" id="logistica">
     <div class="w">
       <div class="txt">
-        <p class="k v">Sector · Logística y transporte</p>
         <h2 class="h v d1">Tu camión llega a tiempo. <b>Tu factura, <span class="o">no.</span></b></h2>
         <p class="p v d2">Aplicamos El Cambio Nyland a transportistas, operadores logísticos, transitarios y distribuidoras de 15 a 150 personas. Seguimos un pedido real de principio a fin y escuchamos a cada persona que lo toca.</p>
         <ul class="ganas v d3">
-          <li><span>01</span>Pedidos que entran solos al programa, sin teclearlos.</li>
-          <li><span>02</span>Albarán con una foto y factura el mismo día.</li>
-          <li><span>03</span>Aviso automático al cliente: menos llamadas de «¿dónde está?».</li>
+          <li>Pedidos que entran solos al programa, sin teclearlos.</li>
+          <li>Albarán con una foto y factura el mismo día.</li>
+          <li>Aviso automático al cliente: menos llamadas de «¿dónde está?».</li>
         </ul>
         <div class="acciones v d4"><a class="btn" href="logistica.html">Ver «La ruta de un pedido» <i>→</i></a><a class="btn sec" href="#diagnostico">Pide tu diagnóstico</a></div>
       </div>
@@ -314,12 +312,12 @@ p,li,q,summary{text-wrap:pretty}
 
   <section class="pacto bloque">
     <div class="w">
-      <div><p class="k v">Nuestro compromiso</p><h2 class="h v d1">La IA la tiene cualquiera. <b>El criterio, <span class="o">no.</span></b></h2></div>
+      <div><h2 class="h v d1">La IA la tiene cualquiera. <b>El criterio, <span class="o">no.</span></b></h2></div>
       <ul class="lista">
-        <li class="v"><span>01</span>Te entregamos el diagnóstico completo, aunque después no nos contrates.</li>
-        <li class="v d1"><span>02</span>Te decimos también lo que no merece la pena automatizar.</li>
-        <li class="v d2"><span>03</span>Lo que nos cuente tu equipo es confidencial. Siempre.</li>
-        <li class="v d3"><span>04</span>Si no encontramos nada que mejorar, te lo diremos.</li>
+        <li class="v">Te entregamos el diagnóstico completo, aunque después no nos contrates.</li>
+        <li class="v d1">Te decimos también lo que no merece la pena automatizar.</li>
+        <li class="v d2">Lo que nos cuente tu equipo es confidencial. Siempre.</li>
+        <li class="v d3">Si no encontramos nada que mejorar, te lo diremos.</li>
       </ul>
     </div>
   </section>
@@ -364,8 +362,7 @@ p,li,q,summary{text-wrap:pretty}
 
   <section class="faq bloque" id="preguntas" style="padding-top:0">
     <div class="w">
-      <p class="k v">Lo que nos suelen preguntar</p>
-      <h2 class="h v d1">Preguntas <b>claras.</b></h2>
+      <h2 class="h v d1">Lo que nos suelen <b>preguntar.</b></h2>
       <details><summary>¿Cuánto cuesta?</summary><p>Depende de cada empresa: nuestro precio se mide por lo que te ahorramos, no por las horas. La llamada de diagnóstico de 15 minutos no tiene coste.</p></details>
       <details><summary>¿Vais a sustituir a mi equipo?</summary><p>No. Le quitamos lo que le estorba para que haga mejor su trabajo. Sigue siendo tu empresa.</p></details>
       <details><summary>¿Tengo que cambiar los programas que ya uso?</summary><p>No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
