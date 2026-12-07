@@ -1,20 +1,20 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:IS;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
 @font-face{font-family:IS;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
-@font-face{font-family:MR;font-weight:400;src:url(fonts/manrope-latin-400-normal.woff2)}
-@font-face{font-family:MR;font-weight:500;src:url(fonts/manrope-latin-500-normal.woff2)}
-@font-face{font-family:MR;font-weight:600;src:url(fonts/manrope-latin-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:CG;font-weight:600;src:url(fonts/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:500;font-style:italic;src:url(fonts/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:CG;font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2)}
 :root{--bl:#F4F3EF;--gr:#A4ADA8;--gr2:#6F7B75;--oro:#C9AE7A}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:MR}
+body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:CG}
 .f{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 42%,#2b3b33 0%,#1c2722 55%,#121915 100%)}
 .grano{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.cab{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:space-between;padding:0 96px;font:500 22px MR;letter-spacing:.32em;color:var(--gr2);text-transform:uppercase}
 .barra{position:absolute;left:96px;right:96px;bottom:110px;height:2px;background:rgba(244,243,239,.12)}.barra i{display:block;height:100%;background:var(--bl);transform-origin:left;transform:scaleX(0);animation:prog 20s linear forwards}
 .esc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;opacity:0}
-.k{font:600 24px MR;letter-spacing:.34em;text-transform:uppercase;color:#96C9AE}
+.k{font:600 30px CG;letter-spacing:.3em;text-transform:uppercase;color:#96C9AE}
 .h{font:400 132px/1.0 IS;color:var(--bl);letter-spacing:-.01em}.h em{font-style:italic}
-.m{font:400 40px/1.45 MR;color:var(--gr)}
+.m{font:italic 500 50px/1.35 CG;color:var(--gr)}
 .a{opacity:0;animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}
 .tach{position:relative;display:inline-block}.tach:after{content:"";position:absolute;left:-6px;right:-6px;top:56%;height:6px;background:var(--oro);transform:scaleX(0);transform-origin:left;animation:raya .55s cubic-bezier(.6,0,.2,1) 1.75s forwards}
 .reloj{font:400 300px/1 IS;color:var(--bl);letter-spacing:-.02em;margin:40px 0 24px}.reloj b{font-weight:400;animation:parp 1s steps(2) infinite}
@@ -27,7 +27,6 @@ body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:M
 @keyframes entra{from{opacity:0}to{opacity:1}}
 @keyframes sale{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:translateY(-28px);filter:blur(5px)}}
 </style></head><body><div class="f"></div>
-<div class="cab"><span>Nyland · Consulting</span><span>Calafell</span></div>
 
 <section class="esc" style="animation:entra .4s ease 0s forwards,sale .55s ease-in 2.55s forwards">
  <div class="k a" style="animation-delay:.1s">Una verdad incómoda</div>
@@ -36,8 +35,8 @@ body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:M
 </section>
 
 <section class="esc" style="animation:entra .4s ease 2.85s forwards,sale .55s ease-in 8.3s forwards">
- <div class="m a" style="color:var(--bl);font-size:46px;animation-delay:2.9s">Es cómo suena tu empresa</div>
- <div class="m a" style="font-size:46px;animation-delay:4.2s">cuando alguien llama a las</div>
+ <div class="m a" style="color:var(--bl);font-size:58px;animation-delay:2.9s">Es cómo suena tu empresa</div>
+ <div class="m a" style="font-size:58px;animation-delay:4.2s">cuando alguien llama a las</div>
  <div class="reloj a" style="animation-delay:5.55s">13<b>:</b>47</div>
  <div class="k a" style="animation-delay:6.7s;line-height:1.9">Miércoles · tres líneas sonando<br>y nadie libre para atender</div>
 </section>
@@ -55,7 +54,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:M
  <div class="k a" style="animation-delay:15.25s">Escucha · Transforma · Crece</div>
  <div class="h a" style="font-size:104px;margin-top:48px;animation-delay:16.4s">Forja tu identidad</div>
  <div class="h a" style="font-size:104px;animation-delay:16.9s"><em>empresarial.</em></div>
- <div class="m a" style="margin-top:56px;font-size:32px;letter-spacing:.08em;animation-delay:17.7s">nylandconsulting.es</div>
+ <div class="m a" style="margin-top:56px;font-size:40px;font-style:normal;letter-spacing:.1em;animation-delay:17.7s">nylandconsulting.es</div>
 </section>
 <div class="barra"><i></i></div><div class="grano"></div>
 <script>
