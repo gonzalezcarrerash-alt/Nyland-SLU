@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:UB;font-weight:200;src:url(fonts/unbounded-latin-200-normal.woff2)}
+@font-face{font-family:UB;font-weight:300;src:url(fonts/unbounded-latin-300-normal.woff2)}
+@font-face{font-family:UB;font-weight:800;src:url(fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:MI;src:url(fonts/michroma-latin-400-normal.woff2)}
+body{margin:0;background:#111}
+.c{position:relative;overflow:hidden;color:#F4F3EF;font-family:UB;
+background:radial-gradient(ellipse 55% 120% at 0% 0%,rgba(214,178,108,.32) 0%,rgba(214,178,108,.08) 45%,transparent 70%),radial-gradient(ellipse 70% 120% at 60% 40%,#2b3b33 0%,#1c2722 55%,#121915 100%)}
+.grano{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.aro{position:absolute;border-radius:50%;border:1.5px solid rgba(214,178,108,.28)}
+.lin{position:absolute;height:1.5px;background:linear-gradient(90deg,transparent,rgba(214,178,108,.5),transparent)}
+.k{font:400 14px MI;letter-spacing:.38em;text-transform:uppercase;color:#96C9AE}
+h1{margin:0;font-weight:200;letter-spacing:-.03em;line-height:1.02}h1 b{font-weight:800;letter-spacing:-.035em}h1 i{font-style:normal;color:#D6B26C}
+.p{font:400 14px MI;letter-spacing:.32em;text-transform:uppercase;color:#A4ADA8}
+.sep{height:1.5px;background:#6F7B75}
+#perfil{width:1584px;height:396px}
+#perfil .t{position:absolute;right:104px;top:0;bottom:14px;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+#perfil h1{font-size:58px;margin:18px 0 22px}
+#perfil .sep{width:90px;margin-bottom:22px}
+#empresa{width:1128px;height:191px}
+#empresa .t{position:absolute;right:56px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right}
+#empresa .k{font-size:10px}#empresa h1{font-size:30px;margin:8px 0 10px}#empresa .p{font-size:10px}
+</style></head><body>
+<div class="c" id="perfil">
+ <div class="aro" style="left:-170px;top:-300px;width:640px;height:640px"></div>
+ <div class="aro" style="left:-280px;top:-410px;width:860px;height:860px;border-color:rgba(214,178,108,.13)"></div>
+ <div class="aro" style="left:470px;top:250px;width:16px;height:16px;border-color:rgba(150,201,174,.7)"></div>
+ <div class="lin" style="left:560px;right:104px;bottom:52px"></div>
+ <div class="t">
+  <div class="k">Consultoría de procesos e IA</div>
+  <h1>Forja tu identidad<br><b>empresarial<i>.</i></b></h1>
+  <div class="sep"></div>
+  <div class="p">Escucha · Transforma · Crece</div>
+ </div>
+ <div class="p" style="position:absolute;right:104px;bottom:22px;font-size:12px;color:#6F7B75">nylandconsulting.es</div>
+ <div class="grano"></div>
+</div>
+<div style="height:30px"></div>
+<div class="c" id="empresa">
+ <div class="aro" style="left:-120px;top:-220px;width:440px;height:440px"></div>
+ <div class="aro" style="left:-200px;top:-300px;width:600px;height:600px;border-color:rgba(214,178,108,.13)"></div>
+ <div class="t">
+  <div class="k">Consultoría de procesos e IA</div>
+  <h1>Forja tu identidad<br><b>empresarial<i>.</i></b></h1>
+  <div class="p">Escucha · Transforma · Crece</div>
+ </div>
+ <div class="grano"></div>
+</div>
+</body></html>
