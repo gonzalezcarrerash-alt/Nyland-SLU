@@ -16,8 +16,6 @@
 <link rel="icon" type="image/png" href="img/logo.png">
 <link rel="preload" href="fonts/unbounded-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/foto2.webp" as="image" media="(min-width:700px)">
-<link rel="preload" href="img/foto2-640.webp" as="image" media="(max-width:699px)">
 <style>
 @font-face{font-family:UB;font-weight:200;font-display:swap;src:url(fonts/unbounded-latin-200-normal.woff2) format("woff2")}
 @font-face{font-family:UB;font-weight:300;font-display:swap;src:url(fonts/unbounded-latin-300-normal.woff2) format("woff2")}
@@ -65,16 +63,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 
 /* Portada */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero picture img{object-position:62% 40%;transform:scale(1.06);animation:respira 18s cubic-bezier(.16,1,.3,1) 1 forwards}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+
+
+.orbe{position:absolute;top:50%;right:-9vw;width:min(58vw,880px);height:auto;transform:translateY(-50%)}
+.orbe .t{stroke-dasharray:2400;stroke-dashoffset:0;animation:traza 1.6s cubic-bezier(.16,1,.3,1) both}
+.orbe .o{animation-delay:.25s}.orbe .c{animation-delay:.1s}
+.orbe .chip{transform-origin:0 0;animation:aparece .8s cubic-bezier(.16,1,.3,1) .5s both}
+@keyframes traza{from{stroke-dashoffset:2400}}@keyframes aparece{from{opacity:0;transform:scale(.92)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fondo) 0%,rgba(18,25,21,.88) 34%,rgba(18,25,21,.15) 64%,transparent 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 26%)}
 .hero .w{position:relative;z-index:1}
-.hero h1{font-size:clamp(40px,6.4vw,92px);margin:26px 0 28px;max-width:11.5em}
+.hero h1{font-size:clamp(40px,5.9vw,86px);margin:26px 0 28px;max-width:10.4em}
 .hero .p{font-size:19px;margin-bottom:38px}
 .acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .nota{margin-top:22px;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gris2)}
-@keyframes respira{to{transform:scale(1.13) translate(-1.5%,-1%)}}
-@media(max-width:699px){.hero:after{background:linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
+
+@media(max-width:699px){.orbe{top:84px;right:50%;width:min(70vw,320px);transform:translateX(50%)}.hero{padding-top:calc(92px + min(70vw,320px));padding-bottom:40px}.hero h1{margin:10px 0 18px}.hero .p{margin-bottom:26px}.hero:after{background:linear-gradient(0deg,var(--fondo) 0%,transparent 30%)}}
 
 /* Entrada de textos, como en los vídeos */
 .js .hero .v{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
@@ -225,10 +228,7 @@ p,li,q,summary{text-wrap:pretty}
 <main id="inicio">
 
   <section class="hero">
-    <picture>
-      <source media="(max-width:699px)" srcset="img/foto2-640.webp">
-      <img src="img/foto2.webp" alt="Una consultora escucha a un técnico de la empresa en una reunión" width="1024" height="688" fetchpriority="high">
-    </picture>
+    <svg class="orbe" viewBox="-500 -500 1000 1000" aria-hidden="true" focusable="false"><g class="anillos" fill="none" stroke="#D6B26C"><circle r="478" stroke-width="3" opacity=".55"/><circle r="464" stroke-width="1" opacity=".45"/><circle r="372" stroke-width="2" opacity=".5"/><circle r="362" stroke-width="1" opacity=".35"/></g><g class="esfera" fill="none" stroke-linecap="round"><circle class="t" r="250" fill="#163126" stroke="none"/><ellipse class="t" rx="70" ry="250" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" rx="145" ry="250" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" rx="215" ry="250" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><line class="t" x1="0" y1="-250" x2="0" y2="250" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" cy="-170" rx="183" ry="17" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" cy="-90" rx="233" ry="19" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" cy="0" rx="250" ry="20" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" cy="90" rx="233" ry="19" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t" cy="170" rx="183" ry="17" stroke="#A9C9B6" stroke-width="5" opacity=".75"/><ellipse class="t o" cy="-118" rx="300" ry="20" stroke="#C9DCD0" stroke-width="5" opacity=".6"/><ellipse class="t o" cy="0" rx="345" ry="20" stroke="#C9DCD0" stroke-width="5" opacity=".6"/><ellipse class="t o" cy="118" rx="300" ry="20" stroke="#C9DCD0" stroke-width="5" opacity=".6"/><ellipse class="t" cy="-226" rx="150" ry="18" stroke="#C9DCD0" stroke-width="5" opacity=".55"/><ellipse class="t" cy="226" rx="150" ry="18" stroke="#C9DCD0" stroke-width="5" opacity=".55"/><circle class="t c" r="250" stroke="#ECF1EC" stroke-width="16"/></g><g class="chip"><rect x="-58" y="-150" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-58" y="116" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-150" y="-58" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="116" y="-58" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="-22" y="-150" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-22" y="116" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-150" y="-22" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="116" y="-22" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="14" y="-150" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="14" y="116" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-150" y="14" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="116" y="14" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="50" y="-150" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="50" y="116" width="8" height="34" rx="3" fill="#D6B26C"/><rect x="-150" y="50" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="116" y="50" width="34" height="8" rx="3" fill="#D6B26C"/><rect x="-124" y="-124" width="248" height="248" rx="38" fill="#ECF1EC"/><rect x="-110" y="-110" width="220" height="220" rx="28" fill="#173d2c"/><path d="M-46 62V-62L46 62V-62" fill="none" stroke="#ECF1EC" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-46" cy="-62" r="11" fill="#96E1BE"/><circle cx="46" cy="62" r="11" fill="#96E1BE"/></g></svg>
     <div class="w">
       <h1 class="h v d1">Tu empresa ya sabe lo que le pasa. <b>Nadie le ha <span class="o">preguntado.</span></b></h1>
       <p class="p v d2">Consultoría para pymes: escuchamos a tu equipo y arreglamos lo que se atasca.</p>
