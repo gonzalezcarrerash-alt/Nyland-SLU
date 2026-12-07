@@ -185,16 +185,17 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 .wa svg{width:28px;height:28px;fill:var(--fondo)}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.v{opacity:1;transform:none;filter:none}}
-.sectores h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 40px}
-.sects{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
-.sect{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;background:var(--verde);transition:transform .3s,border-color .3s}
-.sect:hover{transform:translateY(-4px);border-color:rgba(214,178,108,.6)}
-.sect img{width:100%;height:280px;object-fit:cover;display:block}
-.sect>div{padding:28px}
-.sect h3{font:200 clamp(24px,2.4vw,32px)/1.12 UB,sans-serif;letter-spacing:-.02em;margin:14px 0 12px}.sect h3 b{font-weight:800}
-.sect p:not(.k){color:var(--gris);font-size:16px}
-.sect .ir{display:inline-block;margin-top:18px;color:var(--oro);font-size:15px}
-@media(max-width:860px){.sects{grid-template-columns:1fr}.sect img{height:220px}}
+.logi-sec{background:var(--verde);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.logi-sec .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.logi-sec h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
+.ganas{list-style:none;padding:0;margin:30px 0 34px;display:grid;gap:14px}
+.ganas li{display:flex;gap:16px;align-items:baseline;font-size:17px;padding-bottom:14px;border-bottom:1px solid var(--linea)}
+.ganas span{font:400 11px MI,sans-serif;letter-spacing:.24em;color:var(--oro)}
+.cortos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cortos figure{margin:0}.cortos figure:nth-child(2){margin-top:60px}
+.cortos video{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;border:1px solid var(--linea);background:var(--fondo);display:block}
+.cortos figcaption{margin-top:12px;font:400 10px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+@media(max-width:860px){.logi-sec .w{grid-template-columns:1fr}.cortos figure:nth-child(2){margin-top:30px}}
 </style>
 </head>
 <body>
@@ -205,9 +206,8 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
     <nav aria-label="Principal" id="nav">
       <a href="#miercoles">El efecto miércoles</a>
       <a href="#metodo">Método</a>
+      <a href="#logistica">Logística</a>
       <a href="#preguntas">Preguntas</a>
-      <a href="logistica.html">Logística</a>
-      <a href="serie.html">Serie</a>
     </nav>
     <div class="der"><a class="btn" href="#diagnostico">Diagnóstico gratis</a><button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
   </div>
@@ -283,6 +283,26 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
     </div>
   </section>
 
+  <section class="logi-sec bloque" id="logistica">
+    <div class="w">
+      <div class="txt">
+        <p class="k v">Sector · Logística y transporte</p>
+        <h2 class="h v d1">Tu camión llega a tiempo. <b>Tu factura, <span class="o">no.</span></b></h2>
+        <p class="p v d2">Aplicamos El Cambio Nyland a transportistas, operadores logísticos, transitarios y distribuidoras de 15 a 150 personas. Seguimos un pedido real de principio a fin y escuchamos a cada persona que lo toca.</p>
+        <ul class="ganas v d3">
+          <li><span>01</span>Pedidos que entran solos al programa, sin teclearlos.</li>
+          <li><span>02</span>Albarán con una foto y factura el mismo día.</li>
+          <li><span>03</span>Aviso automático al cliente: menos llamadas de «¿dónde está?».</li>
+        </ul>
+        <div class="acciones v d4"><a class="btn" href="logistica.html">Ver «La ruta de un pedido» <i>→</i></a><a class="btn sec" href="#diagnostico">Pide tu diagnóstico</a></div>
+      </div>
+      <div class="cortos">
+        <figure class="v d2"><video data-src="video/ruta-de-un-pedido.mp4" poster="video/ruta-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la ruta de un pedido, el método Nyland en logística"></video><figcaption>La ruta de un pedido · 24 s</figcaption></figure>
+        <figure class="v d3"><video data-src="video/serie-cap-01.mp4" poster="video/serie-cap-01.jpg" muted loop playsinline preload="none" aria-label="Vídeo: por qué tu pedido online se retrasa"></video><figcaption>¿Por qué tu pedido online se retrasa? · 24 s</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="pacto bloque">
     <div class="w">
       <div><p class="k v">Nuestro compromiso</p><h2 class="h v d1">La IA la tiene cualquiera. <b>El criterio, <span class="o">no.</span></b></h2></div>
@@ -308,7 +328,7 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
             <label class="c">Nombre<input name="nombre" autocomplete="name" required></label>
             <label class="c">Teléfono, WhatsApp o email<input name="contacto" autocomplete="tel" required></label>
           </div>
-          <label class="c">Tipo de negocio<select name="sector" required><option value="">Elige una opción</option><option>Clínica dental</option><option>Clínica estética</option><option>Anestesia y sedación</option><option>Otra empresa</option></select></label>
+          <label class="c">Tipo de negocio<select name="sector" required><option value="">Elige una opción</option><option>Clínica dental</option><option>Clínica estética</option><option>Anestesia y sedación</option><option>Logística y transporte</option><option>Otra empresa</option></select></label>
           <label class="check"><input type="checkbox" name="rgpd" required><span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
           <p class="aviso" id="error" aria-live="assertive"></p>
           <button class="btn" type="submit">Pedir mi diagnóstico <i>→</i></button>
@@ -333,23 +353,6 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
     </div>
   </section>
 
-  <section class="sectores bloque" id="sectores" style="padding-top:0">
-    <div class="w">
-      <p class="k v">Nyland por sectores</p>
-      <h2 class="h v d1">El mismo método, <b>en el idioma <span class="o">de tu sector.</span></b></h2>
-      <div class="sects">
-        <a class="sect v" href="logistica.html">
-          <img src="img/logi-ruta-800.webp" alt="Recorrido de un pedido en 3D: oficina, almacén, camión y administración" width="800" height="500" loading="lazy" decoding="async">
-          <div><p class="k">Nyland Logística</p><h3>Tu camión llega a tiempo. <b>Tu factura, no.</b></h3><p>Para transportistas, operadores logísticos, transitarios y distribuidoras.</p><span class="ir">Ver «La ruta de un pedido» →</span></div>
-        </a>
-        <a class="sect v d1" href="serie.html">
-          <img src="video/serie-cap-01.jpg" alt="Serie en 3D: por qué tu pedido online se retrasa" width="720" height="900" loading="lazy" decoding="async">
-          <div><p class="k">Serie · Lo que no ves de tu pedido</p><h3>¿Por qué tu pedido online <b>se retrasa?</b></h3><p>Casos reales en 3D: Suez, Nike, Amazon, Inditex.</p><span class="ir">Ver la serie →</span></div>
-        </a>
-      </div>
-    </div>
-  </section>
-
   <section class="faq bloque" id="preguntas" style="padding-top:0">
     <div class="w">
       <p class="k v">Lo que nos suelen preguntar</p>
@@ -368,7 +371,7 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
   <div class="w">
     <p class="h">Sigue siendo <b>tú.</b></p>
     <nav aria-label="Contacto y legal">
-      <a href="logistica.html">Logística</a><a href="serie.html">Serie</a>
+      <a href="logistica.html">Logística</a>
       <a href="mailto:contacto@nylandconsulting.es">contacto@nylandconsulting.es</a>
       <a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="#" data-cookies>Cookies</a>
     </nav>
@@ -384,6 +387,14 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
   // Cabecera con fondo al bajar
   var top=document.getElementById('top');
   var pinta=function(){top.classList.toggle('lleno',scrollY>30)};pinta();addEventListener('scroll',pinta,{passive:true});
+  // Vídeos cortos: se cargan y se reproducen solo al verlos
+  var vids=document.querySelectorAll('video[data-src]');
+  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var pr=v.play();pr&&pr.catch(function(){})}else if(v.src)v.pause()})},{threshold:.35});
+    vids.forEach(function(v){vo.observe(v)});
+  } else vids.forEach(function(v){v.src=v.dataset.src;v.controls=true});
+
   // Menú en móvil
   var mb=document.querySelector('.menu');if(mb){mb.addEventListener('click',function(){var a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a)});
   top.querySelectorAll('nav a').forEach(function(l){l.addEventListener('click',function(){top.classList.remove('abierto');mb.setAttribute('aria-expanded','false')})})}
