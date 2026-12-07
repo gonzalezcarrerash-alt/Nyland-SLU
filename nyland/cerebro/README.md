@@ -29,6 +29,7 @@ Automatización e IA aplicada → `automatizacion-nyland.md`: ideología de trab
 | `nyland/cerebro/metodos-nyland.md` | Métodos propios de creación: EGMC, Del gancho a la pieza y agentes n8n. |
 | `nyland/cerebro/automatizacion-nyland.md` | Ideología de trabajo con IA y rama de automatización: web→Google/Meta/ChatGPT, correos inteligentes, APIs, agentes, landings y CRM, fórmula de anuncios. |
 | `nyland/herramientas/generador-piezas/` | Generador de prompts propio (sin conexión). |
+| `nyland/cerebro/diseno-sin-sello-ia.md` | Método de diseño para webs y piezas: lo que delata a la IA, valores de letra, color, espacio y movimiento, y lista de control. Skill `nyland-diseno-web`. |
 | `nyland/cerebro/tipografia/README.md` | Tipografía oficial (Unbounded + Michroma), referencias y reglas de diseño. |
 | `nyland/cerebro/videos-lanzamiento-linkedin.md` | Qué hace ganar un vídeo de marca o lanzamiento en LinkedIn, lista de control y ejemplo aplicado. |
 

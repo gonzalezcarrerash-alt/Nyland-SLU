@@ -10,6 +10,8 @@ Sigue íntegramente el prompt maestro de @prompts/ingeniero-ia-nyland.md.
 - Guarda cada entregable en la carpeta del cliente según `clientes/README.md`.
 - Las maquetas HTML usan los colores de Nyland: verde #1C3A2E, oro #D6B26C,
   menta #96E1BE, marfil #F2F5F0.
+- Toda web, página o pieza visual sigue `nyland/cerebro/diseno-sin-sello-ia.md`
+  (skill `nyland-diseno-web`): nada que delate a la IA, nada inventado.
 - El agente propone, una persona decide: todo entregable se revisa antes de
   instalarse en el cliente.
 - Idioma por defecto: español de España.
