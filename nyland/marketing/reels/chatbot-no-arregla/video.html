@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:UB;font-weight:200;src:url(fonts/unbounded-latin-200-normal.woff2)}
+@font-face{font-family:UB;font-weight:300;src:url(fonts/unbounded-latin-300-normal.woff2)}
+@font-face{font-family:UB;font-weight:800;src:url(fonts/unbounded-latin-800-normal.woff2)}
+@font-face{font-family:MI;src:url(fonts/michroma-latin-400-normal.woff2)}
+:root{--bl:#F4F3EF;--gr:#A4ADA8;--gr2:#6F7B75;--oro:#C9AE7A}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:UB}
+.f{position:absolute;inset:0;background:radial-gradient(ellipse 75% 45% at 0% 0%,rgba(214,178,108,.30) 0%,rgba(214,178,108,.08) 45%,transparent 70%),radial-gradient(ellipse 80% 60% at 50% 42%,#2b3b33 0%,#1c2722 55%,#121915 100%)}
+.grano{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.barra{position:absolute;left:96px;right:96px;bottom:110px;height:2px;background:rgba(244,243,239,.12)}.barra i{display:block;height:100%;background:var(--bl);transform-origin:left;transform:scaleX(0);animation:prog 12.5s linear forwards}
+.esc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;opacity:0}
+.k{font:400 20px MI;letter-spacing:.3em;white-space:nowrap;text-transform:uppercase;color:#96C9AE}
+.h{font:200 118px/1.04 UB;color:var(--bl);letter-spacing:-.03em}.h b{font-weight:800;letter-spacing:-.035em}.h .o{color:var(--oro)}
+.m{font:300 40px/1.45 UB;color:var(--gr);letter-spacing:-.01em}
+.a{opacity:0;animation:sube .7s cubic-bezier(.2,.7,.2,1) forwards}
+.tach{position:relative;display:inline-block}.tach:after{content:"";position:absolute;left:-6px;right:-6px;top:52%;height:10px;z-index:2;background:var(--oro);box-shadow:0 0 18px rgba(214,178,108,.45);transform:scaleX(0);transform-origin:left;animation:raya .55s cubic-bezier(.6,0,.2,1) 1.25s forwards}
+.reloj{font:200 230px/1 UB;color:var(--bl);letter-spacing:-.06em;margin:44px 0 30px}.reloj b{font-weight:400;animation:parp 1s steps(2) infinite}
+.sep{width:120px;height:2px;background:var(--gr2);margin:44px 0}
+.logo{width:230px;opacity:.92;margin-bottom:60px;filter:grayscale(1) brightness(1.6) contrast(1.05)}
+.y{opacity:1;animation:none}
+.p{animation-name:golpe!important}
+@keyframes golpe{0%{opacity:0;transform:scale(1.18);filter:blur(8px)}60%{opacity:1;transform:scale(.985);filter:none}100%{opacity:1;transform:none}}
+.lineas{display:flex;gap:22px;margin-top:34px}.lineas i{width:18px;height:18px;border-radius:50%;border:2px solid #96C9AE;opacity:.25;animation:llama 1.2s ease-out infinite}
+.lineas i:nth-child(2){animation-delay:.2s}.lineas i:nth-child(3){animation-delay:.4s}
+@keyframes llama{0%{opacity:.25;transform:scale(1);background:transparent}25%{opacity:1;transform:scale(1.25);background:#96C9AE}60%,100%{opacity:.25;transform:scale(1);background:transparent}}
+@keyframes sube{from{opacity:0;transform:translateY(34px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes raya{to{transform:scaleX(1)}}
+@keyframes prog{to{transform:scaleX(1)}}
+@keyframes parp{50%{opacity:.25}}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+@keyframes sale{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:translateY(-28px);filter:blur(5px)}}
+</style></head><body><div class="f"></div>
+
+<section class="esc" style="opacity:1;animation:sale .45s ease-in 2.45s forwards">
+ <div class="k y">Lo que nadie te cuenta</div>
+ <div class="h y" style="margin-top:56px">Un chatbot</div>
+ <div class="h a" style="animation-delay:.25s">no arregla</div>
+ <div class="h a p" style="animation-delay:.6s"><b>un proceso</b></div>
+ <div class="h a p" style="animation-delay:.81s"><b class="o">roto.</b></div>
+</section>
+
+<section class="esc" style="animation:entra .3s ease 2.8s forwards,sale .45s ease-in 5.5s forwards">
+ <div class="m a" style="color:var(--bl);font-size:46px;animation-delay:2.86s">El presupuesto</div>
+ <div class="m a" style="font-size:46px;animation-delay:3.3s">que enviaste el lunes</div>
+ <div class="reloj a p" style="animation-delay:4.0s">72<b> </b>h</div>
+ <div class="k a" style="animation-delay:4.6s;line-height:1.9">Sin respuesta · sin seguimiento<br>y nadie sabe a quién le toca</div>
+ <div class="lineas a" style="animation-delay:4.75s"><i></i><i></i><i></i></div>
+</section>
+
+<section class="esc" style="animation:entra .3s ease 5.85s forwards,sale .45s ease-in 8.95s forwards">
+ <div class="h a" style="font-size:92px;animation-delay:5.88s">Primero,</div>
+ <div class="h a p" style="font-size:92px;animation-delay:6.11s"><b>escuchar.</b></div>
+ <div class="h a" style="font-size:92px;margin-top:22px;animation-delay:6.45s">Después,</div>
+ <div class="h a p" style="font-size:92px;animation-delay:6.71s"><b>ordenar.</b></div>
+ <div class="h a" style="font-size:92px;margin-top:22px;animation-delay:7.0s">Y al final,</div>
+ <div class="h a p" style="font-size:92px;animation-delay:7.31s"><b class="o">la IA.</b></div>
+ <div class="sep a" style="animation-delay:7.8s"></div>
+ <div class="m a" style="animation-delay:7.95s">Así la tecnología <span style="color:var(--bl)">sí funciona</span>.</div>
+</section>
+
+<section class="esc" style="align-items:center;text-align:center;animation:entra .3s ease 9.3s forwards,sale .4s ease-in 12.1s forwards">
+ <img class="logo a" src="logo.png" style="animation-delay:9.33s">
+ <div class="k a" style="animation-delay:9.65s">Escucha · Transforma · Crece</div>
+ <div class="h a" style="font-size:90px;margin-top:48px;animation-delay:9.95s">El lado</div>
+ <div class="h a" style="font-size:90px;animation-delay:10.2s">humano</div>
+ <div class="h a p" style="font-size:90px;animation-delay:10.52s"><b>de la IA.</b></div>
+ <div class="k a" style="margin-top:56px;font-size:22px;color:var(--gr);animation-delay:11.0s">nylandconsulting.es</div>
+</section>
+<div class="barra"><i></i></div><div class="grano"></div>
+<script>
+document.getAnimations().forEach(a=>a.pause());
+window.ir=t=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000})};
+</script></body></html>
