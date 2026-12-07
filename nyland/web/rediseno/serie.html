@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lo que no ves de tu pedido · Serie Nyland</title>
+<meta name="description" content="Serie de vídeos cortos con personajes 3D: qué pasa por dentro de un pedido desde que pagas hasta que llega a tu puerta, y por qué se retrasa.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Nyland Consulting">
+<meta property="og:title" content="Nyland Consulting · Forja tu identidad empresarial">
+<meta property="og:description" content="Tu empresa ya sabe lo que le pasa. Nadie le ha preguntado.">
+<meta property="og:image" content="https://nylandconsulting.es/assets/og-nyland.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121915">
+<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="preload" href="fonts/unbounded-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logi-ruta.webp" as="image" media="(min-width:700px)">
+<link rel="preload" href="img/logi-ruta-800.webp" as="image" media="(max-width:699px)">
+<style>
+@font-face{font-family:UB;font-weight:200;font-display:swap;src:url(fonts/unbounded-latin-200-normal.woff2) format("woff2")}
+@font-face{font-family:UB;font-weight:300;font-display:swap;src:url(fonts/unbounded-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:UB;font-weight:800;font-display:swap;src:url(fonts/unbounded-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:MI;font-display:swap;src:url(fonts/michroma-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:JO;font-weight:400;font-display:swap;src:url(fonts/jost-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:JO;font-weight:500;font-display:swap;src:url(fonts/jost-latin-500-normal.woff2) format("woff2")}
+:root{--fondo:#121915;--verde:#1c2722;--verde2:#2b3b33;--marfil:#F4F3EF;--gris:#A4ADA8;--gris2:#6F7B75;--oro:#D6B26C;--menta:#96C9AE;--linea:rgba(244,243,239,.12);--ancho:1180px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--fondo);color:var(--marfil);font:400 18px/1.6 JO,system-ui,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.w{width:min(var(--ancho),100% - 40px);margin:0 auto}
+.k{font:400 12px/1.6 MI,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--menta)}
+.h{font-family:UB,sans-serif;font-weight:200;letter-spacing:-.03em;line-height:1.04}
+.h b{font-weight:800;letter-spacing:-.035em}.h .o{color:var(--oro)}
+.p{color:var(--gris);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 28px;border-radius:999px;background:var(--marfil);color:var(--fondo);font:500 16px JO,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#fff}
+.btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(4px)}
+.btn.sec{background:none;color:var(--marfil);border:1px solid rgba(244,243,239,.3)}.btn.sec:hover{border-color:var(--marfil)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Cabecera */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.top.lleno{background:rgba(18,25,21,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--linea)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:76px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 14px MI,sans-serif;letter-spacing:.3em}
+.marca img{width:34px;height:34px}
+.top nav{display:flex;gap:34px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--gris);transition:color .2s}.top nav a:hover{color:var(--marfil)}
+.top .btn{padding:11px 20px;font-size:14px}
+@media(max-width:860px){.top nav{display:none}}
+
+/* Portada */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero picture img{object-position:62% 40%;transform:scale(1.06);animation:respira 18s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(214,178,108,.28),transparent 70%),linear-gradient(90deg,rgba(18,25,21,.95) 0%,rgba(18,25,21,.78) 42%,rgba(18,25,21,.25) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+.hero .w{position:relative;z-index:1}
+.hero h1{font-size:clamp(40px,6.4vw,92px);margin:26px 0 28px;max-width:11.5em}
+.hero .p{font-size:19px;margin-bottom:38px}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nota{margin-top:22px;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gris2)}
+@keyframes respira{to{transform:scale(1.13) translate(-1.5%,-1%)}}
+@media(max-width:699px){.hero:after{background:radial-gradient(ellipse 90% 40% at 0% 0%,rgba(214,178,108,.25),transparent 70%),linear-gradient(0deg,var(--fondo) 18%,rgba(18,25,21,.82) 60%,rgba(18,25,21,.45) 100%)}.hero picture img{object-position:70% 30%}}
+
+/* Entrada de textos, como en los vídeos */
+.v{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+.v.si{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}.d4{transition-delay:.48s}
+
+section{position:relative}
+.bloque{padding:clamp(90px,12vw,160px) 0}
+
+/* Verdad incómoda */
+.verdad{background:radial-gradient(ellipse 70% 80% at 50% 40%,var(--verde2),var(--verde) 55%,var(--fondo) 100%);text-align:center;overflow:hidden}
+.verdad .h{font-size:clamp(34px,5.2vw,74px)}
+.tach{position:relative;display:inline-block}
+.tach:after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:.12em;background:var(--oro);box-shadow:0 0 18px rgba(214,178,108,.45);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1) .9s}
+.si .tach:after{transform:scaleX(1)}
+.reloj{font:200 clamp(90px,15vw,210px)/1 UB,sans-serif;letter-spacing:-.06em;margin:46px 0 18px}
+.reloj span{animation:parp 1s steps(2) infinite}
+@keyframes parp{50%{opacity:.25}}
+.verdad .p{margin:0 auto}
+
+/* Efecto miércoles (interactivo) */
+.mier .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.mier h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
+.dias{display:flex;gap:10px;margin:38px 0 26px}
+.dias button{flex:1;aspect-ratio:1;max-width:72px;border-radius:50%;border:1px solid rgba(244,243,239,.22);background:none;color:var(--gris);font:300 22px UB,sans-serif;cursor:pointer;transition:all .3s}
+.dias button:hover{border-color:var(--marfil);color:var(--marfil)}
+.dias button[aria-pressed=true]{background:var(--marfil);color:var(--fondo);border-color:var(--marfil);font-weight:800}
+.dias button.x[aria-pressed=true]{background:var(--oro);border-color:var(--oro)}
+.voz{min-height:150px;border-left:2px solid var(--oro);padding:6px 0 6px 24px}
+.voz q{display:block;font:300 clamp(19px,1.7vw,23px)/1.45 UB,sans-serif;letter-spacing:-.01em;quotes:"«" "»"}
+.voz small{display:block;margin-top:14px;font:400 11px MI,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--menta)}
+.voz.cambia q,.voz.cambia small{animation:entra .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(12px);filter:blur(4px)}}
+.foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.foto:hover img{transform:scale(1.04)}
+.foto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(18,25,21,.55)),radial-gradient(ellipse at 0 0,rgba(214,178,108,.18),transparent 60%)}
+@media(max-width:860px){.mier .w{grid-template-columns:1fr}.mier .foto{aspect-ratio:4/3;order:-1}}
+
+/* Método */
+.metodo{border-top:1px solid var(--linea)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:64px}
+.cab h2{font-size:clamp(32px,4.2vw,58px);margin-top:22px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.paso{background:var(--verde);border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.paso .foto{aspect-ratio:16/11;border-radius:0}
+.paso div.t{padding:28px 28px 34px}
+.paso .n{font:400 11px MI,sans-serif;letter-spacing:.3em;color:var(--gris2)}
+.paso h3{font:800 28px/1.1 UB,sans-serif;letter-spacing:-.03em;margin:12px 0 12px}
+.paso h3 span{font-weight:200;display:block;font-size:17px;letter-spacing:-.01em;color:var(--gris);margin-top:8px}
+.paso p{color:var(--gris);font-size:17px}
+@media(max-width:900px){.pasos{grid-template-columns:1fr}}
+
+/* Compromiso */
+.pacto{background:var(--verde)}
+.pacto .w{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,110px)}
+.pacto h2{font-size:clamp(32px,4.2vw,58px);margin-top:22px}
+.lista{list-style:none;padding:0;border-top:1px solid var(--linea)}
+.lista li{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:24px 0;border-bottom:1px solid var(--linea);font-size:19px}
+.lista li span{font:400 12px MI,sans-serif;letter-spacing:.2em;color:var(--oro);padding-top:6px}
+@media(max-width:860px){.pacto .w{grid-template-columns:1fr}}
+
+/* Guía y diagnóstico */
+.cierre .w{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.tarjeta{border-radius:26px;padding:clamp(30px,4.5vw,56px);border:1px solid var(--linea)}
+.tarjeta.dx{background:radial-gradient(ellipse 80% 70% at 0% 0%,rgba(214,178,108,.22),transparent 65%),linear-gradient(160deg,var(--verde2),var(--verde))}
+.tarjeta.gu{background:var(--verde)}
+.tarjeta h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 16px}
+.tarjeta h3{font:800 26px/1.15 UB,sans-serif;letter-spacing:-.03em;margin:20px 0 14px}
+form{display:grid;gap:14px;margin-top:28px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.c{display:grid;gap:6px;font-size:14px;color:var(--gris)}
+input,select{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(244,243,239,.18);background:rgba(18,25,21,.55);color:var(--marfil);font:400 16px JO,sans-serif}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gris) 50%),linear-gradient(135deg,var(--gris) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+input::placeholder{color:var(--gris2)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--gris)}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--oro)}
+.trampa{position:absolute;left:-9999px;opacity:0}
+.aviso{min-height:1.4em;font-size:14px;color:#f0b3a0}.aviso.bien{color:var(--menta)}
+form .btn{justify-content:center;width:100%}
+.peq{font-size:14px;color:var(--gris2)}
+.peq a{color:var(--marfil)}
+.ok{display:none;padding:30px 0 0}.ok.si{display:block}
+@media(max-width:900px){.cierre .w{grid-template-columns:1fr}}
+@media(max-width:520px){.dos{grid-template-columns:1fr}}
+
+/* Preguntas */
+.faq .w{max-width:860px}
+.faq h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 40px}
+details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer;padding:26px 50px 26px 0;position:relative;font:300 clamp(18px,1.7vw,22px)/1.35 UB,sans-serif;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--oro),var(--oro)) center/100% 2px no-repeat,linear-gradient(var(--oro),var(--oro)) center/2px 100% no-repeat;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 26px;color:var(--gris);max-width:40em}
+
+/* Pie */
+footer{border-top:1px solid var(--linea);padding:70px 0 40px}
+footer .w{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer .h{font-size:clamp(30px,4vw,52px)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15px;color:var(--gris)}
+footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--marfil)}
+.legal{width:100%;margin-top:40px;font:400 11px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris2)}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--marfil);display:grid;place-items:center;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:transform .25s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px;fill:var(--fondo)}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.v{opacity:1;transform:none;filter:none}}
+</style>
+<style>
+.hero.logi:after{background:radial-gradient(ellipse 60% 55% at 0% 0%,rgba(214,178,108,.28),transparent 70%),linear-gradient(90deg,rgba(18,25,21,.96) 0%,rgba(18,25,21,.82) 40%,rgba(18,25,21,.2) 100%),linear-gradient(0deg,var(--fondo) 0%,transparent 40%)}
+.hero.logi picture img{object-position:30% 50%}
+.ruta .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.ruta h2,.medir h2,.para h2,.dif h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
+.paradas{display:flex;gap:8px;margin:34px 0 26px;flex-wrap:wrap}
+.paradas button{flex:1 1 0;min-width:96px;padding:14px 10px;border-radius:999px;border:1px solid rgba(244,243,239,.22);background:none;color:var(--gris);font:400 11px MI,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.paradas button:hover{border-color:var(--marfil);color:var(--marfil)}
+.paradas button[aria-pressed=true]{background:var(--marfil);color:var(--fondo);border-color:var(--marfil)}
+.antes{display:grid;gap:14px}
+.fila{border-radius:18px;padding:20px 22px;border:1px solid var(--linea)}
+.fila small{display:block;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;margin-bottom:8px}
+.fila p{font:300 clamp(18px,1.6vw,21px)/1.4 UB,sans-serif;letter-spacing:-.01em}
+.fila.hoy small{color:var(--gris2)}.fila.hoy p{color:var(--gris)}
+.fila.ny{background:var(--verde);border-color:rgba(214,178,108,.35)}.fila.ny small{color:var(--oro)}
+.cambia .fila{animation:entra .55s cubic-bezier(.2,.7,.2,1)}
+.video .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(40px,7vw,110px);align-items:center}
+.video video{width:100%;border-radius:22px;border:1px solid var(--linea);aspect-ratio:4/5;object-fit:cover;background:var(--verde)}
+.video h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
+.medir{border-top:1px solid var(--linea)}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.met{border-top:2px solid var(--oro);padding-top:26px}
+.met .q{font:800 clamp(24px,2.4vw,32px)/1.12 UB,sans-serif;letter-spacing:-.03em}
+.met p{color:var(--gris);margin-top:14px;font-size:17px}
+.para{background:var(--verde)}
+.segs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.seg{border:1px solid var(--linea);border-radius:20px;padding:26px;background:rgba(18,25,21,.35)}
+.seg h3{font:800 21px/1.15 UB,sans-serif;letter-spacing:-.02em;margin-bottom:10px}
+.seg p{color:var(--gris);font-size:16px}
+.seg .n{font:400 11px MI,sans-serif;letter-spacing:.24em;color:var(--menta);margin-bottom:16px}
+.dif table{width:100%;border-collapse:collapse;margin-top:40px}
+.dif th{text-align:left;font:400 11px MI,sans-serif;letter-spacing:.24em;text-transform:uppercase;padding:0 18px 16px 0;color:var(--gris2)}
+.dif th:last-child{color:var(--oro)}
+.dif td{padding:20px 18px 20px 0;border-top:1px solid var(--linea);vertical-align:top;font-size:17px}
+.dif td:first-child{color:var(--gris)}
+.dif td:last-child{font-weight:500}
+@media(max-width:900px){.ruta .w,.video .w{grid-template-columns:1fr}.tres{grid-template-columns:1fr}.segs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.segs{grid-template-columns:1fr}.dif td,.dif th{font-size:15px;padding-right:10px}}
+</style>
+<style>
+.serie .w{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,7vw,110px);align-items:center}
+.serie{padding-top:clamp(130px,16vw,190px)}
+.serie h1{font-size:clamp(40px,6vw,86px);margin:22px 0 26px}
+.serie video{width:100%;border-radius:22px;border:1px solid var(--linea);aspect-ratio:4/5;object-fit:cover;background:var(--verde)}
+.caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.capi{border:1px solid var(--linea);border-radius:20px;padding:26px;background:rgba(18,25,21,.35);display:flex;flex-direction:column;gap:12px}
+.capi.ya{border-color:rgba(214,178,108,.55);background:linear-gradient(160deg,rgba(214,178,108,.12),rgba(18,25,21,.35) 60%)}
+.capi .n{font:400 11px MI,sans-serif;letter-spacing:.24em;color:var(--menta)}
+.capi.ya .n{color:var(--oro)}
+.capi h3{font:800 21px/1.18 UB,sans-serif;letter-spacing:-.02em}
+.capi p{color:var(--gris);font-size:16px}
+.capi .e{margin-top:auto;font:400 11px MI,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gris2,#6F7B75)}
+.capi.ya .e{color:var(--oro)}
+.capi a{color:inherit;text-decoration:none}
+.capi a::after{content:"";position:absolute;inset:0}.capi{position:relative}
+.caps-h2,.empresa h2,.seguir h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 24px}
+.seguir .redes{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.empresa .caja{border:1px solid var(--linea);border-radius:28px;padding:clamp(32px,5vw,64px);background:radial-gradient(ellipse 70% 90% at 0% 0%,rgba(214,178,108,.18),transparent 70%),var(--verde)}
+.empresa .acciones{margin-top:34px}
+@media(max-width:900px){.serie .w{grid-template-columns:1fr}.caps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.caps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="w">
+    <a class="marca" href="index.html" aria-label="Nyland Consulting, inicio"><img src="img/logo.png" alt="" width="34" height="34">NYLAND</a>
+    <nav aria-label="Principal"><a href="#capitulos">Capítulos</a><a href="#seguir">Síguela</a><a href="logistica.html">Para empresas</a></nav>
+    <a class="btn" href="logistica.html#diagnostico">Diagnóstico gratis</a>
+  </div>
+</header>
+<main>
+  <section class="serie bloque" id="cap1">
+    <div class="w">
+      <div>
+        <p class="k v">Serie Nyland · Lo que no ves de tu pedido</p>
+        <h1 class="h v d1">¿Quieres que tus pedidos <b>dejen de llegar <span class="o">tarde?</span></b></h1>
+        <p class="p v d2">Vídeos cortos con personajes 3D que te enseñan qué pasa por dentro de un pedido, desde que pagas hasta que llama a tu puerta. Y por qué casi nunca es culpa del camión.</p>
+        <div class="acciones v d3"><a class="btn" href="#seguir">Síguela, sale un capítulo nuevo <i>→</i></a><a class="btn sec" href="#capitulos">Ver capítulos</a></div>
+        <p class="nota v d4">Capítulo 01 · ¿Por qué tu pedido online llega tarde?</p>
+      </div>
+      <video class="v d2" src="video/serie-cap-01.mp4" poster="video/serie-cap-01.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Capítulo 1: por qué tu pedido online llega tarde"></video>
+    </div>
+  </section>
+
+  <section class="para bloque" id="capitulos">
+    <div class="w">
+      <p class="k v">Capítulos</p>
+      <h2 class="h v d1 caps-h2">Cada pedido tiene <b>una historia que no ves.</b></h2>
+      <div class="caps">
+        <article class="capi v ya"><p class="n">Capítulo 01</p><h3><a href="#cap1">¿Por qué tu pedido online llega tarde?</a></h3><p>El camión va rápido. Lo que frena tu pedido pasa antes: alguien lo copia a mano.</p><p class="e">Ya disponible</p></article>
+        <article class="capi v d1"><p class="n">Capítulo 02</p><h3>¿Por qué nadie sabe dónde está tu pedido?</h3><p>La llamada que nadie puede contestar y el aviso que podría salir solo.</p><p class="e">Próximamente</p></article>
+        <article class="capi v d2"><p class="n">Capítulo 03</p><h3>¿Por qué te llega incompleto?</h3><p>Lo que pasa en el almacén cuando se prepara buscando papeles.</p><p class="e">Próximamente</p></article>
+        <article class="capi v"><p class="n">Capítulo 04</p><h3>¿Qué pasa si cambias la dirección a última hora?</h3><p>El cambio que se apunta en un pósit y nunca llega al conductor.</p><p class="e">Próximamente</p></article>
+        <article class="capi v d1"><p class="n">Capítulo 05</p><h3>¿Por qué en Navidad todo va más lento?</h3><p>Temporada alta: el mismo equipo, el doble de pedidos y los mismos pasos de más.</p><p class="e">Próximamente</p></article>
+        <article class="capi v d2"><p class="n">Capítulo 06</p><h3>¿Qué pasa cuando el jefe de tráfico se va de vacaciones?</h3><p>Cuando todo vive en la cabeza de una persona.</p><p class="e">Próximamente</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="seguir bloque" id="seguir">
+    <div class="w">
+      <p class="k v">Síguela</p>
+      <h2 class="h v d1">Un capítulo nuevo, <b>cada semana.</b></h2>
+      <p class="p v d2">Si te ha picado la curiosidad, síguenos y te llega el siguiente. Si conoces a alguien que trabaja en logística, pásaselo: se va a ver reflejado.</p>
+      <div class="redes v d3">
+        <!-- PENDIENTE: poner las direcciones reales de los perfiles de Nyland -->
+        <a class="btn" href="#" data-pendiente>LinkedIn <i>→</i></a>
+        <a class="btn sec" href="#" data-pendiente>TikTok</a>
+        <a class="btn sec" href="#" data-pendiente>Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="empresa bloque" style="padding-top:0">
+    <div class="w">
+      <div class="caja">
+        <p class="k v">¿Trabajas en logística?</p>
+        <h2 class="h v d1">Si esto pasa en tu empresa, <b>lo vemos contigo <span class="o">en 15 minutos.</span></b></h2>
+        <p class="p v d2">Seguimos un pedido real de principio a fin, escuchamos a cada persona que lo toca y dejamos funcionando lo que lo hace avanzar solo.</p>
+        <div class="acciones v d3"><a class="btn" href="logistica.html">Ver «La ruta de un pedido» <i>→</i></a><a class="btn sec" href="https://wa.me/34637207116?text=Hola%2C%20he%20visto%20la%20serie%20de%20los%20pedidos%20y%20quiero%20informaci%C3%B3n" data-wa target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="w">
+    <p class="h">Sigue siendo <b>tú.</b></p>
+    <nav aria-label="Contacto y legal">
+      <a href="mailto:contacto@nylandconsulting.es">contacto@nylandconsulting.es</a>
+      <a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="#" data-cookies>Cookies</a>
+    </nav>
+    <p class="legal">© Nyland Consulting · Forja tu identidad empresarial · El lado humano de la inteligencia artificial</p>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%2015%20minutos" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<a class="wa" href="https://wa.me/34637207116?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20diagn%C3%B3stico%20de%2015%20minutos" data-wa target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+<script src="../cookies.js" defer></script>
+<script>
+(function(){
+  var top=document.getElementById('top');
+  var pinta=function(){top.classList.toggle('lleno',scrollY>30)};pinta();addEventListener('scroll',pinta,{passive:true});
+  var vs=document.querySelectorAll('.v');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+    vs.forEach(function(v){io.observe(v)});
+  } else vs.forEach(function(v){v.classList.add('si')});
+  document.querySelectorAll('.redes a').forEach(function(a){a.addEventListener('click',function(){window.nylandEvento&&window.nylandEvento('seguir_serie')})});
+})();
+</script>
+</body></html>
