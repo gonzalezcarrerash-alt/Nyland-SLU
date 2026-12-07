@@ -53,6 +53,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .top nav a{text-decoration:none;color:var(--gris);transition:color .2s}.top nav a:hover{color:var(--marfil)}
 .top .btn{padding:11px 20px;font-size:14px}
 @media(max-width:860px){.top nav{display:none}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,243,239,.3);background:none;color:var(--marfil);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
+.top.abierto .menu span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.top.abierto .menu span:nth-child(2){opacity:0}.top.abierto .menu span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.top .der{display:flex;align-items:center;gap:10px}
+@media(max-width:860px){.menu{display:flex}.top.abierto{background:rgba(18,25,21,.96);border-color:var(--linea)}
+.top.abierto nav{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:rgba(18,25,21,.97);border-bottom:1px solid var(--linea);padding:8px clamp(20px,5vw,40px) 20px}
+.top.abierto nav a{padding:15px 0;border-bottom:1px solid var(--linea);font-size:17px;color:var(--marfil)}
+.top .btn{padding:10px 16px;font-size:13px}}
+
 
 /* Portada */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
@@ -244,8 +253,8 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 <header class="top" id="top">
   <div class="w">
     <a class="marca" href="index.html" aria-label="Nyland Consulting, inicio"><img src="img/logo.png" alt="" width="34" height="34">NYLAND</a>
-    <nav aria-label="Principal"><a href="#capitulos">Capítulos</a><a href="#seguir">Síguela</a><a href="logistica.html">Para empresas</a></nav>
-    <a class="btn" href="logistica.html#diagnostico">Diagnóstico gratis</a>
+    <nav aria-label="Principal" id="nav"><a href="#capitulos">Capítulos</a><a href="#seguir">Síguela</a><a href="logistica.html">Para empresas</a></nav>
+    <div class="der"><a class="btn" href="logistica.html#diagnostico">Diagnóstico gratis</a><button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
   </div>
 </header>
 <main>
@@ -308,6 +317,7 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
   <div class="w">
     <p class="h">Sigue siendo <b>tú.</b></p>
     <nav aria-label="Contacto y legal">
+      <a href="logistica.html">Logística</a><a href="serie.html">Serie</a>
       <a href="mailto:contacto@nylandconsulting.es">contacto@nylandconsulting.es</a>
       <a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="#" data-cookies>Cookies</a>
     </nav>
@@ -323,6 +333,10 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 (function(){
   var top=document.getElementById('top');
   var pinta=function(){top.classList.toggle('lleno',scrollY>30)};pinta();addEventListener('scroll',pinta,{passive:true});
+  // Menú en móvil
+  var mb=document.querySelector('.menu');if(mb){mb.addEventListener('click',function(){var a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a)});
+  top.querySelectorAll('nav a').forEach(function(l){l.addEventListener('click',function(){top.classList.remove('abierto');mb.setAttribute('aria-expanded','false')})})}
+
   var vs=document.querySelectorAll('.v');
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('si');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});

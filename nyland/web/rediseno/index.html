@@ -53,6 +53,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .top nav a{text-decoration:none;color:var(--gris);transition:color .2s}.top nav a:hover{color:var(--marfil)}
 .top .btn{padding:11px 20px;font-size:14px}
 @media(max-width:860px){.top nav{display:none}}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,243,239,.3);background:none;color:var(--marfil);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+.menu span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
+.top.abierto .menu span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}.top.abierto .menu span:nth-child(2){opacity:0}.top.abierto .menu span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.top .der{display:flex;align-items:center;gap:10px}
+@media(max-width:860px){.menu{display:flex}.top.abierto{background:rgba(18,25,21,.96);border-color:var(--linea)}
+.top.abierto nav{display:flex;flex-direction:column;gap:0;position:absolute;top:76px;left:0;right:0;background:rgba(18,25,21,.97);border-bottom:1px solid var(--linea);padding:8px clamp(20px,5vw,40px) 20px}
+.top.abierto nav a{padding:15px 0;border-bottom:1px solid var(--linea);font-size:17px;color:var(--marfil)}
+.top .btn{padding:10px 16px;font-size:13px}}
+
 
 /* Portada */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 72px;overflow:hidden}
@@ -176,6 +185,16 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 .wa svg{width:28px;height:28px;fill:var(--fondo)}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.v{opacity:1;transform:none;filter:none}}
+.sectores h2{font-size:clamp(32px,4.2vw,58px);margin:22px 0 40px}
+.sects{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.sect{display:flex;flex-direction:column;border:1px solid var(--linea);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;background:var(--verde);transition:transform .3s,border-color .3s}
+.sect:hover{transform:translateY(-4px);border-color:rgba(214,178,108,.6)}
+.sect img{width:100%;height:280px;object-fit:cover;display:block}
+.sect>div{padding:28px}
+.sect h3{font:200 clamp(24px,2.4vw,32px)/1.12 UB,sans-serif;letter-spacing:-.02em;margin:14px 0 12px}.sect h3 b{font-weight:800}
+.sect p:not(.k){color:var(--gris);font-size:16px}
+.sect .ir{display:inline-block;margin-top:18px;color:var(--oro);font-size:15px}
+@media(max-width:860px){.sects{grid-template-columns:1fr}.sect img{height:220px}}
 </style>
 </head>
 <body>
@@ -183,14 +202,14 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
 <header class="top" id="top">
   <div class="w">
     <a class="marca" href="#inicio" aria-label="Nyland Consulting, inicio"><img src="img/logo.png" alt="" width="34" height="34">NYLAND</a>
-    <nav aria-label="Principal">
+    <nav aria-label="Principal" id="nav">
       <a href="#miercoles">El efecto miércoles</a>
       <a href="#metodo">Método</a>
       <a href="#preguntas">Preguntas</a>
       <a href="logistica.html">Logística</a>
       <a href="serie.html">Serie</a>
     </nav>
-    <a class="btn" href="#diagnostico">Diagnóstico gratis</a>
+    <div class="der"><a class="btn" href="#diagnostico">Diagnóstico gratis</a><button class="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button></div>
   </div>
 </header>
 
@@ -314,6 +333,23 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
     </div>
   </section>
 
+  <section class="sectores bloque" id="sectores" style="padding-top:0">
+    <div class="w">
+      <p class="k v">Nyland por sectores</p>
+      <h2 class="h v d1">El mismo método, <b>en el idioma <span class="o">de tu sector.</span></b></h2>
+      <div class="sects">
+        <a class="sect v" href="logistica.html">
+          <img src="img/logi-ruta-800.webp" alt="Recorrido de un pedido en 3D: oficina, almacén, camión y administración" width="800" height="500" loading="lazy" decoding="async">
+          <div><p class="k">Nyland Logística</p><h3>Tu camión llega a tiempo. <b>Tu factura, no.</b></h3><p>Para transportistas, operadores logísticos, transitarios y distribuidoras.</p><span class="ir">Ver «La ruta de un pedido» →</span></div>
+        </a>
+        <a class="sect v d1" href="serie.html">
+          <img src="video/serie-cap-01.jpg" alt="Serie en 3D: por qué tu pedido online se retrasa" width="720" height="900" loading="lazy" decoding="async">
+          <div><p class="k">Serie · Lo que no ves de tu pedido</p><h3>¿Por qué tu pedido online <b>se retrasa?</b></h3><p>Casos reales en 3D: Suez, Nike, Amazon, Inditex.</p><span class="ir">Ver la serie →</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="faq bloque" id="preguntas" style="padding-top:0">
     <div class="w">
       <p class="k v">Lo que nos suelen preguntar</p>
@@ -332,6 +368,7 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
   <div class="w">
     <p class="h">Sigue siendo <b>tú.</b></p>
     <nav aria-label="Contacto y legal">
+      <a href="logistica.html">Logística</a><a href="serie.html">Serie</a>
       <a href="mailto:contacto@nylandconsulting.es">contacto@nylandconsulting.es</a>
       <a href="privacidad.html">Privacidad</a><a href="aviso-legal.html">Aviso legal</a><a href="#" data-cookies>Cookies</a>
     </nav>
@@ -347,6 +384,10 @@ footer nav a{text-decoration:none;padding:6px 0}footer nav a:hover{color:var(--m
   // Cabecera con fondo al bajar
   var top=document.getElementById('top');
   var pinta=function(){top.classList.toggle('lleno',scrollY>30)};pinta();addEventListener('scroll',pinta,{passive:true});
+  // Menú en móvil
+  var mb=document.querySelector('.menu');if(mb){mb.addEventListener('click',function(){var a=top.classList.toggle('abierto');mb.setAttribute('aria-expanded',a)});
+  top.querySelectorAll('nav a').forEach(function(l){l.addEventListener('click',function(){top.classList.remove('abierto');mb.setAttribute('aria-expanded','false')})})}
+
 
   // Entradas al hacer scroll
   var vs=document.querySelectorAll('.v');
