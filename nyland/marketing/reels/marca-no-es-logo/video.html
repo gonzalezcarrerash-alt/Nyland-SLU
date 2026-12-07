@@ -10,13 +10,13 @@ body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:M
 .f{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 42%,#2b3b33 0%,#1c2722 55%,#121915 100%)}
 .grano{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .cab{position:absolute;top:96px;left:0;right:0;display:flex;justify-content:space-between;padding:0 96px;font:500 22px MR;letter-spacing:.32em;color:var(--gr2);text-transform:uppercase}
-.barra{position:absolute;left:96px;right:96px;bottom:110px;height:2px;background:rgba(244,243,239,.12)}.barra i{display:block;height:100%;background:var(--bl);transform-origin:left;transform:scaleX(0);animation:prog 12.5s linear forwards}
+.barra{position:absolute;left:96px;right:96px;bottom:110px;height:2px;background:rgba(244,243,239,.12)}.barra i{display:block;height:100%;background:var(--bl);transform-origin:left;transform:scaleX(0);animation:prog 20s linear forwards}
 .esc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;opacity:0}
 .k{font:600 24px MR;letter-spacing:.34em;text-transform:uppercase;color:#96C9AE}
 .h{font:400 132px/1.0 IS;color:var(--bl);letter-spacing:-.01em}.h em{font-style:italic}
 .m{font:400 40px/1.45 MR;color:var(--gr)}
 .a{opacity:0;animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}
-.tach{position:relative;display:inline-block}.tach:after{content:"";position:absolute;left:-6px;right:-6px;top:56%;height:6px;background:var(--oro);transform:scaleX(0);transform-origin:left;animation:raya .55s cubic-bezier(.6,0,.2,1) 1.9s forwards}
+.tach{position:relative;display:inline-block}.tach:after{content:"";position:absolute;left:-6px;right:-6px;top:56%;height:6px;background:var(--oro);transform:scaleX(0);transform-origin:left;animation:raya .55s cubic-bezier(.6,0,.2,1) 1.75s forwards}
 .reloj{font:400 300px/1 IS;color:var(--bl);letter-spacing:-.02em;margin:40px 0 24px}.reloj b{font-weight:400;animation:parp 1s steps(2) infinite}
 .sep{width:120px;height:2px;background:var(--gr2);margin:44px 0}
 .logo{width:230px;opacity:.92;margin-bottom:60px;filter:grayscale(1) brightness(1.6) contrast(1.05)}
@@ -24,37 +24,38 @@ body{width:1080px;height:1920px;overflow:hidden;background:#18211d;font-family:M
 @keyframes raya{to{transform:scaleX(1)}}
 @keyframes prog{to{transform:scaleX(1)}}
 @keyframes parp{50%{opacity:.25}}
-@keyframes vida{0%{opacity:0}4%{opacity:1}96%{opacity:1}100%{opacity:0}}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+@keyframes sale{from{opacity:1;transform:none;filter:none}to{opacity:0;transform:translateY(-28px);filter:blur(5px)}}
 </style></head><body><div class="f"></div>
 <div class="cab"><span>Nyland · Consulting</span><span>Calafell</span></div>
 
-<section class="esc" style="animation:vida 3s linear 0s forwards">
- <div class="k a" style="animation-delay:.15s">Una verdad incómoda</div>
- <div class="h a" style="margin-top:56px;animation-delay:.45s">Tu marca</div>
- <div class="h a" style="animation-delay:.75s">no es <em class="tach">tu logo.</em></div>
+<section class="esc" style="animation:entra .4s ease 0s forwards,sale .55s ease-in 2.55s forwards">
+ <div class="k a" style="animation-delay:.1s">Una verdad incómoda</div>
+ <div class="h a" style="margin-top:56px;animation-delay:.35s">Tu marca</div>
+ <div class="h a" style="animation-delay:.95s">no es <em class="tach">tu logo.</em></div>
 </section>
 
-<section class="esc" style="animation:vida 3.6s linear 3s forwards">
- <div class="m a" style="color:var(--bl);font-size:46px;animation-delay:3.15s">Es cómo suena tu empresa</div>
- <div class="m a" style="font-size:46px;animation-delay:3.4s">cuando alguien llama a las</div>
- <div class="reloj a" style="animation-delay:3.75s">13<b>:</b>47</div>
- <div class="k a" style="animation-delay:4.5s;line-height:1.9">Miércoles · tres líneas sonando<br>y nadie libre para atender</div>
+<section class="esc" style="animation:entra .4s ease 2.85s forwards,sale .55s ease-in 8.3s forwards">
+ <div class="m a" style="color:var(--bl);font-size:46px;animation-delay:2.9s">Es cómo suena tu empresa</div>
+ <div class="m a" style="font-size:46px;animation-delay:4.2s">cuando alguien llama a las</div>
+ <div class="reloj a" style="animation-delay:5.55s">13<b>:</b>47</div>
+ <div class="k a" style="animation-delay:6.7s;line-height:1.9">Miércoles · tres líneas sonando<br>y nadie libre para atender</div>
 </section>
 
-<section class="esc" style="animation:vida 3s linear 6.6s forwards">
- <div class="h a" style="font-size:112px;animation-delay:6.75s">Quien coge</div>
- <div class="h a" style="font-size:112px;animation-delay:7s">el teléfono</div>
- <div class="h a" style="font-size:112px;color:var(--gr);animation-delay:7.3s"><em>sabe dónde se atasca todo.</em></div>
- <div class="sep a" style="animation-delay:7.9s"></div>
- <div class="m a" style="animation-delay:8.1s">Por eso empezamos <span style="color:var(--bl)">escuchándole</span>.</div>
+<section class="esc" style="animation:entra .4s ease 8.6s forwards,sale .55s ease-in 14.35s forwards">
+ <div class="h a" style="font-size:112px;animation-delay:8.75s">Quien coge</div>
+ <div class="h a" style="font-size:112px;animation-delay:9.45s">el teléfono</div>
+ <div class="h a" style="font-size:112px;color:var(--gr);animation-delay:10.15s"><em>sabe dónde se atasca todo.</em></div>
+ <div class="sep a" style="animation-delay:11.9s"></div>
+ <div class="m a" style="animation-delay:12.2s">Por eso empezamos <span style="color:var(--bl)">escuchándole</span>.</div>
 </section>
 
-<section class="esc" style="align-items:center;text-align:center;animation:vida 3.2s linear 9.6s forwards">
- <img class="logo a" src="logo.png" style="animation-delay:9.7s">
- <div class="k a" style="animation-delay:10.1s">Escucha · Transforma · Crece</div>
- <div class="h a" style="font-size:104px;margin-top:48px;animation-delay:10.4s">Forja tu identidad</div>
- <div class="h a" style="font-size:104px;animation-delay:10.6s"><em>empresarial.</em></div>
- <div class="m a" style="margin-top:56px;font-size:32px;letter-spacing:.08em;animation-delay:11.1s">nylandconsulting.es</div>
+<section class="esc" style="align-items:center;text-align:center;animation:entra .4s ease 14.65s forwards">
+ <img class="logo a" src="logo.png" style="animation-delay:14.7s">
+ <div class="k a" style="animation-delay:15.25s">Escucha · Transforma · Crece</div>
+ <div class="h a" style="font-size:104px;margin-top:48px;animation-delay:16.4s">Forja tu identidad</div>
+ <div class="h a" style="font-size:104px;animation-delay:16.9s"><em>empresarial.</em></div>
+ <div class="m a" style="margin-top:56px;font-size:32px;letter-spacing:.08em;animation-delay:17.7s">nylandconsulting.es</div>
 </section>
 <div class="barra"><i></i></div><div class="grano"></div>
 <script>
