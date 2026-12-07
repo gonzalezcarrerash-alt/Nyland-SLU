@@ -51,7 +51,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .marca img{width:34px;height:34px}
 .top nav{display:flex;gap:34px;font-size:15px}
 .top nav a{text-decoration:none;color:var(--gris);transition:color .2s}.top nav a:hover{color:var(--marfil)}
-.top .btn{padding:11px 20px;font-size:14px}
+.top .btn{padding:11px 20px;font-size:14px;background:none;color:var(--marfil);border:1px solid rgba(244,243,239,.35)}.top .btn:hover{background:var(--marfil);color:var(--fondo)}
 @media(max-width:860px){.top nav{display:none}}
 .menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,243,239,.3);background:none;color:var(--marfil);cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
 .menu span{display:block;width:18px;height:1.5px;background:currentColor;transition:transform .25s,opacity .25s}
@@ -93,7 +93,7 @@ section{position:relative}
 .reloj{font:200 clamp(90px,15vw,210px)/1 UB,sans-serif;letter-spacing:-.06em;margin:46px 0 18px}
 .reloj span{animation:parp 1s steps(2) 5}
 @keyframes parp{50%{opacity:.25}}
-.verdad .p{margin:0 auto}
+.verdad .p{margin:0 auto;max-width:26em;font:300 clamp(19px,1.8vw,24px)/1.45 UB,sans-serif;letter-spacing:-.01em;color:var(--marfil)}
 
 /* Efecto miércoles (interactivo) */
 .mier .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
@@ -138,10 +138,10 @@ section{position:relative}
 @media(max-width:860px){.pacto .w{grid-template-columns:1fr}}
 
 /* Guía y diagnóstico */
-.cierre .w{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.cierre .w{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(30px,5vw,72px);align-items:start}
 .tarjeta{border-radius:26px;padding:clamp(30px,4.5vw,56px);border:1px solid var(--linea)}
 .tarjeta.dx{background:var(--verde2)}
-.tarjeta.gu{background:var(--verde)}
+.tarjeta.gu{background:none;border:0;border-top:1px solid var(--linea);border-radius:0;padding:28px 0 0}
 .tarjeta h2{font-size:clamp(28px,3.4vw,46px);margin:20px 0 16px}
 .tarjeta h3{font:800 26px/1.15 UB,sans-serif;letter-spacing:-.03em;margin:20px 0 14px}
 form{display:grid;gap:14px;margin-top:28px}
@@ -269,7 +269,7 @@ p,li,q,summary{text-wrap:pretty}
     <div class="w">
       <div class="cab">
         <div><h2 class="h v d1">Primero escuchar. <b>Después, la IA.</b></h2></div>
-        <p class="p v d2">No instalamos una herramienta y desaparecemos. Entendemos por qué las cosas no funcionan y construimos lo que de verdad necesitas.</p>
+        <p class="p v d2">Antes de tocar nada, entendemos por qué las cosas no funcionan. Después construimos solo lo que hace falta.</p>
       </div>
       <ol class="pasos">
         <li class="paso v">
