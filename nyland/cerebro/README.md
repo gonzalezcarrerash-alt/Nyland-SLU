@@ -30,6 +30,7 @@ Automatización e IA aplicada → `automatizacion-nyland.md`: ideología de trab
 | `nyland/cerebro/automatizacion-nyland.md` | Ideología de trabajo con IA y rama de automatización: web→Google/Meta/ChatGPT, correos inteligentes, APIs, agentes, landings y CRM, fórmula de anuncios. |
 | `nyland/herramientas/generador-piezas/` | Generador de prompts propio (sin conexión). |
 | `nyland/cerebro/tipografia/README.md` | Tipografía oficial (Unbounded + Michroma), referencias y reglas de diseño. |
+| `nyland/cerebro/videos-lanzamiento-linkedin.md` | Qué hace ganar un vídeo de marca o lanzamiento en LinkedIn, lista de control y ejemplo aplicado. |
 
 ## 2. La idea central (Big Idea)
 
