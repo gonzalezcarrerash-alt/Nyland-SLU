@@ -532,6 +532,38 @@ form.pedir,.enviado{border-radius:4px}
 .papel .maq{font:400 13px var(--mono);color:var(--tinta-s)}
 .papel .hum{font:italic 400 19px var(--serif);color:var(--bronce)}
 @media (max-width:900px){.pestanas{gap:0 20px}.cuaderno{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 34px,rgba(156,59,42,.32) 34px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 37px,rgba(19,40,31,.08) 37px 38px)}.ficha td,.ficha th{font-size:13px}}
+/* Quién te escucha (fundador) */
+.fundador .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
+.fundador figure{margin:0;position:sticky;top:110px}
+.fundador figure img{width:100%;height:auto;border-radius:2px;filter:saturate(.85) contrast(1.02);box-shadow:0 50px 90px -40px rgba(19,40,31,.45)}
+.fundador figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:13.5px;color:var(--tinta-s);border-top:1px solid var(--tinta);padding-top:10px}
+.fundador .texto p{font:300 clamp(18px,1.45vw,21px)/1.6 var(--sans);color:var(--tinta-s);max-width:56ch;margin-top:22px}
+.fundador .texto p b{font-weight:500;color:var(--tinta)}
+.creo{list-style:none;padding:0;margin:44px 0 0;border-top:1px solid var(--linea)}
+.creo li{font:400 clamp(21px,1.9vw,27px)/1.3 var(--serif);color:var(--tinta);padding:18px 0;border-bottom:1px solid var(--linea);display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:baseline}
+.creo li span{font:400 12.5px/1 var(--mono);color:var(--bronce);letter-spacing:.04em}
+.fundador .mismo{font:italic 400 clamp(20px,1.7vw,24px)/1.4 var(--serif);color:var(--tinta);margin-top:40px;max-width:40ch}
+.fundador .acc{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px}
+.fundador .acc small{font-size:13.5px;color:var(--tinta-s)}
+@media (max-width:900px){.fundador .wrap{grid-template-columns:minmax(0,1fr)}.fundador figure{position:static;max-width:420px}.creo li{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* Firma del fundador en contacto */
+.quien{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--claro-l)}
+.quien img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:50% 22%}
+.quien p{font-size:15px;line-height:1.45;color:var(--claro-s)}
+/* Por qué ahora */
+.ahora .wrap{max-width:1100px}
+.ahora .hechos{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--tinta)}
+.ahora .hechos li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:30px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.ahora .hechos b{font:400 clamp(30px,3vw,44px)/1.05 var(--serif);color:var(--tinta)}
+.ahora .hechos b small{display:block;font:400 12.5px/1.4 var(--mono);color:var(--bronce);letter-spacing:.04em;margin-top:10px}
+.ahora .hechos p{font-size:18px;line-height:1.55;color:var(--tinta-s);max-width:52ch}
+.ahora .hechos p strong{font-weight:500;color:var(--tinta)}
+.ahora .fuente{margin-top:22px;font:400 12.5px/1.5 var(--mono);color:var(--tinta-s)}
+@media (max-width:900px){.ahora .hechos li{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* Pregunta del empresario en cada fase del método */
+.escena .txt .preg{font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--oro-c);margin-bottom:14px;max-width:34ch}
+/* Respuesta antes de enviar */
+.contacto .plazo{margin-top:18px;font-size:14.5px;color:var(--claro-s)}
 </style>
 </head>
 <body>
@@ -542,7 +574,7 @@ form.pedir,.enviado{border-radius:4px}
   <div class="wrap">
     <a class="marca" href="#inicio" aria-label="Nyland Consulting, inicio"><img src="assets/logo-nyland-consulting-web.png" alt="" width="34" height="34"><span><b>Nyland</b><small>CONSULTING</small></span></a>
     <nav aria-label="Principal">
-      <a href="#sectores">Sectores</a><a href="#metodo">Método</a><a href="#herramientas">Herramientas</a><a href="#calculadora">Calculadora</a><a href="#preguntas">Preguntas</a>
+      <a href="#sectores">Sectores</a><a href="#metodo">Método</a><a href="#herramientas">Herramientas</a><a href="#calculadora">Calculadora</a><a href="#quien">Quién te escucha</a><a href="#preguntas">Preguntas</a>
     </nav>
     <div class="der">
       <span class="reloj" aria-hidden="true"><i></i><span id="reloj">Barcelona</span></span>
@@ -696,6 +728,23 @@ form.pedir,.enviado{border-radius:4px}
   </div>
 </section>
 
+<!-- POR QUÉ AHORA -->
+<section class="banda hueso ahora" id="ahora">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Por qué ahora</span>
+      <h2 class="titulo">La ley ya pide <em>lo que nosotros firmamos</em>.</h2>
+      <p class="entradilla">Lo que ha cambiado en 2026 para cualquier empresa que use IA con sus clientes o con su equipo.</p>
+    </div>
+    <ul class="hechos rv">
+      <li><b>2 de agosto de 2026<small>REGLAMENTO EUROPEO DE IA · ART. 50</small></b><p>Si un cliente habla con una IA, <strong>hay que avisarle</strong>. Desde agosto es obligatorio, no una cortesía. En nuestro pacto ya estaba desde el primer día.</p></li>
+      <li><b>Formación del equipo<small>REGLAMENTO EUROPEO DE IA · ART. 4</small></b><p>Las empresas que usan IA tienen que poner medios para que su gente sepa usarla. Por eso <strong>la formación va dentro de cada Ficha de puesto</strong>, no como un curso aparte.</p></li>
+      <li><b>11,4 %<small>CONSTRUCTORAS QUE USAN IA · INTEREMPRESAS, MARZO 2026</small></b><p>Frente al 25,7 % de las empresas de servicios. En los sectores donde todo va por teléfono y papel, <strong>quien ordene primero sus procesos</strong> responde antes que su competencia.</p></li>
+    </ul>
+    <p class="fuente">Resumen informativo, no asesoramiento legal. Si tu caso lo necesita, te lo decimos y lo revisa un abogado.</p>
+  </div>
+</section>
+
 <!-- MÉTODO -->
 <section class="banda metodo plano" id="metodo" data-hilo="metodo">
   <div class="wrap">
@@ -711,7 +760,7 @@ form.pedir,.enviado{border-radius:4px}
       <button class="paso" role="tab" aria-selected="false"><span class="bola">3</span><h3>Crece</h3><small>Cada mes · Revisión mensual</small></button>
     </div>
     <div class="escena" role="tabpanel" aria-live="polite">
-      <div class="txt"><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
+      <div class="txt"><p class="preg" id="m-preg"></p><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
       <div class="vis" id="vis">
         <article class="papel cuaderno">
           <header><span>Entrevista · Recepción</span><span>Martes, 9:40</span></header>
@@ -792,6 +841,34 @@ form.pedir,.enviado{border-radius:4px}
   </div>
 </section>
 
+<!-- QUIÉN TE ESCUCHA -->
+<section class="banda claro fundador" id="quien">
+  <div class="wrap">
+    <figure class="rv">
+      <img src="assets/hector-gonzalez.jpg" alt="Hector González, fundador de Nyland Consulting" width="720" height="900" loading="lazy">
+      <figcaption><span>Hector González</span><span>Fundador · Nyland Consulting</span></figcaption>
+    </figure>
+    <div class="texto rv">
+      <span class="etiqueta">Quién te escucha</span>
+      <h2 class="titulo">Soy Hector. <em>La primera llamada la hago yo.</em></h2>
+      <p>Antes de fundar Nyland preparé pedidos en un almacén logístico, con objetivos por hora y un lector de radiofrecuencia en la mano. Ahí aprendí que <b>casi todos los errores vienen de un proceso mal pensado, no de una persona.</b></p>
+      <p>Por eso no empiezo por la tecnología. Me siento con tu recepcionista, tu jefe de obra o tu comercial y le pregunto cómo es su día. Lo demás viene después.</p>
+      <ul class="creo">
+        <li><span>CREO QUE</span>una empresa es la suma de los días de su gente.</li>
+        <li><span>CREO QUE</span>quien hace el trabajo sabe mejor que nadie qué falla.</li>
+        <li><span>CREO QUE</span>la IA tiene que quitar papeleo, no personas.</li>
+        <li><span>CREO QUE</span>si algo no merece la pena automatizarlo, hay que decirlo.</li>
+      </ul>
+      <p class="mismo">Lo que te digo en la primera llamada es lo que firmo en el pacto.</p>
+      <div class="acc">
+        <a class="boton oscuro" href="#contacto">Habla conmigo 15 minutos <span class="fl">→</span></a>
+        <small>Sin comerciales ni intermediarios.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- FAQ -->
 <section class="banda hueso faq" id="preguntas">
   <div class="wrap" style="max-width:1000px">
@@ -805,6 +882,10 @@ form.pedir,.enviado{border-radius:4px}
       <details><summary><h3>¿Cuánto se tarda?</h3></summary><p class="resp">Las primeras soluciones pueden estar funcionando en pocas semanas, según el caso. Las herramientas propias llegan después, cuando el Mapa de fricciones lo justifica.</p></details>
       <details><summary><h3>¿Qué pasa con mis datos y los de mis clientes?</h3></summary><p class="resp">Tus clientes saben cuándo hablan con una IA. Los datos se quedan en servidores de la Unión Europea, cumpliendo el RGPD. Y cada decisión importante la toma una persona de tu equipo, con nombre y apellidos.</p></details>
         <details><summary><h3>¿Vais a sustituir a mi equipo?</h3></summary><p class="resp">No. Nosotros nos encargamos del papeleo; tu equipo, de tus clientes. Le quitamos lo que le estorba para que haga mejor su trabajo.</p></details>
+      <details><summary><h3>¿Tenéis casos con resultados?</h3></summary><p class="resp">Nyland es una consultoría nueva y no vamos a inventarnos casos ni cifras. Los publicaremos cuando haya datos reales medidos en la Revisión mensual y el permiso del cliente. Mientras tanto, el Mapa de fricciones te da tus propias cifras: lo que hoy os cuesta cada tarea, medido con tu equipo.</p></details>
+      <details><summary><h3>¿Cómo sabré si ha funcionado?</h3></summary><p class="resp">Antes de cambiar nada, el Mapa de fricciones deja medido cuánto tiempo lleva hoy cada tarea. Esa es la línea base. Cada mes, la Revisión mensual compara con ella: horas devueltas a cada puesto, presupuestos enviados, citas confirmadas. Si algo no mejora, se corrige o se quita.</p></details>
+      <details><summary><h3>¿Qué me pide la ley europea de IA?</h3></summary><p class="resp">Para la mayoría de pymes, dos cosas: avisar a tus clientes cuando hablan con una IA y formar a tu equipo para usarla bien. Las dos van incluidas en el método. Si tu caso necesita revisión legal, te lo decimos antes de empezar.</p></details>
+      <details><summary><h3>¿De quién es lo que construimos?</h3></summary><p class="resp">Tuyo. Las herramientas, los datos y la documentación se quedan en tu empresa. Si un día dejas de trabajar con nosotros, te lo llevas todo documentado y tu equipo sabe usarlo.</p></details>
       <details><summary><h3>Ya uso programas y herramientas. ¿Tengo que cambiarlos?</h3></summary><p class="resp">No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
       </div>
   </div>
@@ -817,7 +898,9 @@ form.pedir,.enviado{border-radius:4px}
       <span class="etiqueta">Tu turno</span>
       <h2>El método siempre ha estado aquí. <em>Ahora te toca a ti.</em></h2>
       <p class="entradilla">Quince minutos, sin coste. Nos cuentas qué le quita más tiempo a tu equipo y te decimos con franqueza si podemos ayudarte.</p>
+      <p class="plazo">Te respondemos en menos de 24 horas laborables. Si vemos que no podemos ayudarte, te lo decimos en esa misma llamada.</p>
       <ul><li>Tus clientes saben cuándo hablan con una IA</li><li>Tus datos se quedan en servidores de la Unión Europea</li><li>Cada decisión importante la toma una persona con nombre</li></ul>
+      <div class="quien"><img src="assets/hector-gonzalez.jpg" alt="" width="56" height="56" loading="lazy"><p><b>Hector González</b><br>La llamada la hace el consultor que después escucha a tu equipo.</p></div>
     </div>
     <div class="rv">
       <form class="pedir" id="pedir" novalidate>
@@ -828,6 +911,8 @@ form.pedir,.enviado{border-radius:4px}
         </div>
         <div class="campo"><label for="f-sector">Sector</label>
           <select id="f-sector" name="sector" required><option value="">Elige una opción</option><option>Construcción y reformas</option><option>Estética</option><option>Odontología</option><option>Inmobiliaria</option><option>Otro sector</option></select></div>
+        <div class="campo"><label for="f-equipo">Personas en tu equipo <span class="o">(opcional)</span></label>
+          <select id="f-equipo" name="equipo"><option value="">Elige una opción</option><option>1 a 5</option><option>6 a 15</option><option>16 a 50</option><option>Más de 50</option></select></div>
         <div class="campo"><label for="f-tiempo">¿Qué le quita más tiempo a tu equipo? <span class="o">(opcional)</span></label><textarea id="f-tiempo" name="tiempo" rows="3"></textarea></div>
         <label class="check"><input type="checkbox" name="rgpd" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
         <p class="error" id="error" aria-live="assertive"></p>
