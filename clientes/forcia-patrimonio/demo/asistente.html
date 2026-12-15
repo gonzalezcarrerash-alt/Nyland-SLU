@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente de ejemplo para gestora patrimonial</title>
+<meta name="claude:search" content="Demo guiada de un asistente de IA para una gestora de patrimonios, preparada por Nyland Consulting. A la izquierda, una conversación simulada en la web o WhatsApp de la gestora; a la derecha, la Bandeja Nyland donde asesor, marketing y cumplimiento aprueban lo que propone la IA. Es una maqueta de ejemplo con datos ficticios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--verde:#1C3A2E;--oro:#D6B26C;--menta:#96E1BE;--marfil:#F2F5F0;
+--bg:light-dark(#F2F5F0,#0F1F18);--ink:light-dark(#1C3A2E,#E7EEE9);--muted:light-dark(#587066,#9FB5AA);
+--card:light-dark(#FFFFFF,#16291F);--line:light-dark(#D5DED8,#2A4538);--soft:light-dark(#E3F3EA,#1C3A2E);
+--bub:light-dark(#FFFFFF,#1E3529);--me:light-dark(#DDEFE4,#24483A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;margin:0;line-height:1.1}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--menta);outline-offset:2px}
+.top{background:var(--verde);color:#F2F5F0;padding:14px clamp(16px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;
+background-image:linear-gradient(rgba(242,245,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(242,245,240,.06) 1px,transparent 1px);background-size:28px 28px}
+.brand{font-family:Newsreader,serif;font-size:1.25rem}
+.brand small{display:block;font-family:Geist,sans-serif;font-size:.8rem;color:var(--menta)}
+.name{display:flex;gap:8px;align-items:center;font-size:.85rem}
+.name input{background:rgba(242,245,240,.1);border:1px solid rgba(242,245,240,.3);border-radius:8px;padding:8px 10px;font-size:16px;color:#F2F5F0;width:220px}
+.note{background:var(--soft);font-size:.85rem;padding:8px clamp(16px,3vw,32px);color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 48px}
+.intro{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.intro h1{font-size:clamp(1.8rem,3.6vw,2.8rem);max-width:22ch}
+.intro p{color:var(--muted);max-width:52ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--verde);color:#F2F5F0;border-color:var(--verde)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* chat */
+.phone{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:620px}
+.ph-h{background:var(--verde);color:#F2F5F0;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.av{width:38px;height:38px;border-radius:50%;background:var(--menta);color:var(--verde);display:grid;place-items:center;font-family:Newsreader,serif;font-weight:600}
+.ph-h b{display:block;font-weight:600}
+.ph-h span{font-size:.8rem;color:var(--menta)}
+.ia-tag{margin-left:auto;font-size:.75rem;border:1px solid var(--menta);color:var(--menta);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:
+radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 1.5px) 0 0/22px 22px}
+.sys{align-self:center;text-align:center;font-size:.8rem;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:90%}
+.m{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.95rem;white-space:pre-line;animation:in .25s ease}
+.m.c{align-self:flex-end;background:var(--me);border-bottom-right-radius:4px}
+.m.ia{align-self:flex-start;background:var(--bub);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.h{align-self:flex-start;background:var(--bub);border:2px solid var(--oro);border-bottom-left-radius:4px}
+.m small{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.typing{align-self:flex-start;color:var(--muted);font-size:.85rem}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.m{animation:none}}
+.ctl{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);align-items:center}
+.ctl span{flex:1;font-size:.82rem;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.go{background:var(--oro);color:#1C3A2E}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+/* bandeja */
+.tray{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px;min-height:620px}
+.tray-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tray-h h2{font-size:1.6rem}
+.tray-h p{color:var(--muted);font-size:.85rem}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;animation:in .3s ease}
+.card.done{border-color:var(--menta);background:var(--soft)}
+.card .who{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.card .who b{color:var(--ink);font-weight:600}
+.card h3{font-size:1.2rem}
+.card .body{font-size:.92rem;white-space:pre-line;background:var(--bg);border-radius:10px;padding:10px 12px}
+.card .src{font-size:.8rem;color:var(--muted)}
+.card .acts{display:flex;gap:8px;flex-wrap:wrap}
+.card .acts .ok{background:var(--oro);color:#1C3A2E}
+.state{font-size:.85rem;font-weight:600}
+.foot{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 28px;border-top:1px solid var(--line);padding-top:18px;font-size:.88rem;color:var(--muted)}
+.foot b{color:var(--ink);display:block;margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Nyland Consulting<small>Cerebro del negocio · demo para gestora patrimonial</small></div>
+  <label class="name">Gestora: <input id="gname" value="Tu gestora" aria-label="Nombre de la gestora"></label>
+</header>
+<div class="note">Maqueta de ejemplo con conversaciones y datos ficticios. No está conectada a ningún sistema ni da asesoramiento real.</div>
+<main>
+  <div class="intro">
+    <h1>La IA prepara el trabajo. Tu equipo decide qué sale.</h1>
+    <p>Elige una situación y pulsa «Siguiente». A la izquierda, lo que ve el cliente. A la derecha, la Bandeja Nyland: lo que la IA propone y quién lo aprueba.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="grid">
+    <section class="phone" aria-label="Conversación de ejemplo">
+      <div class="ph-h"><div class="av" id="av">G</div><div><b id="chname">Tu gestora</b><span id="chan">Web · asistente</span></div><span class="ia-tag">Asistente de IA</span></div>
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="ctl"><span id="step">Paso 0</span><button class="btn ghost" id="reset">Reiniciar</button><button class="btn go" id="next">Siguiente</button></div>
+    </section>
+    <section class="tray" aria-label="Bandeja Nyland">
+      <div class="tray-h"><h2>Bandeja Nyland</h2><p>Hoy · propuestas pendientes de una persona</p></div>
+      <div id="cards"><div class="empty">Aún no hay nada que aprobar. Cuando la IA prepare algo, aparecerá aquí con su origen y su responsable.</div></div>
+    </section>
+  </div>
+  <div class="foot">
+    <div><b>La IA propone, una persona decide</b>Ningún mensaje con contenido financiero sale sin que lo apruebe el asesor o cumplimiento.</div>
+    <div><b>Transparencia</b>El cliente sabe desde el primer mensaje que habla con un asistente de IA y puede pedir una persona.</div>
+    <div><b>Sin recomendaciones de inversión</b>El asistente no evalúa perfiles ni recomienda productos: eso lo hace el asesor, con el test de idoneidad.</div>
+    <div><b>Datos</b>Servidores en la UE, mínimo de datos personales y acceso por permisos. Caso a revisar con vuestro responsable de protección de datos.</div>
+  </div>
+</main>
+<script>
+{
+const S=[
+ {id:'nuevo',tab:'Cliente nuevo desde la web',chan:'Web · asistente',msgs:[
+  ['sys','Estás hablando con el asistente de IA de {G}. Si prefieres hablar con una persona, escribe «persona».'],
+  ['c','Hola. Acabo de vender mi empresa y no sé muy bien qué hacer con el dinero. ¿Me podéis ayudar?'],
+  ['ia','Enhorabuena por la operación. Es justo el tipo de situación que vemos a menudo.\nYo no puedo recomendarte inversiones: eso lo hace un asesor, después de conocerte. Lo que sí puedo es preparar esa primera conversación para que no empieces de cero.'],
+  ['ia','¿Te parece si te hago tres preguntas rápidas?\n1. ¿Desde qué provincia nos escribes?\n2. ¿Prefieres reunión en oficina o por videollamada?\n3. ¿Hay algún plazo que te preocupe (impuestos, familia, otra compra)?'],
+  ['c','Sevilla. Mejor en persona. Y sí, me preocupa cómo tributa la venta antes de la renta de junio.'],
+  ['ia','Gracias. Le paso tu caso a un asesor con esto resumido, y te propongo hueco en la oficina de Sevilla:\n· Martes 10:00\n· Jueves 17:30\n¿Cuál te viene mejor?'],
+  ['c','El jueves.'],
+  ['ia','Anotado como propuesta. En cuanto el asesor confirme, te llega la cita por email con lo que conviene traer (escritura de venta y última renta).'],
+  ['card',{who:'Asesor patrimonial · Sevilla',title:'Nuevo contacto: venta de empresa, Sevilla',body:'Situación: ha vendido su empresa, liquidez reciente.\nPreocupación: fiscalidad de la venta antes de la renta de junio.\nPreferencia: reunión presencial.\nCita propuesta: jueves 17:30, oficina de Sevilla.\nDocumentos a pedir: escritura de venta, última renta.',src:'Basado en la conversación de la web de hoy, 11:42. Sin datos económicos guardados.',ok:'Confirmar cita',state:'Cita confirmada por el asesor. Email enviado al cliente.'}]
+ ]},
+ {id:'cliente',tab:'Cliente actual pide un documento',chan:'WhatsApp · asistente',msgs:[
+  ['sys','Asistente de IA de {G} en WhatsApp. Tu asesor revisa todo lo que se envía.'],
+  ['c','Buenas, necesito el certificado fiscal de este año para mi gestor, que me lo pide para la renta.'],
+  ['ia','Claro. Por seguridad, te he enviado un código al móvil que tenemos registrado. ¿Me lo dices?'],
+  ['c','4821'],
+  ['ia','Perfecto, identidad comprobada. He preparado el certificado fiscal del ejercicio. Antes de enviarlo lo revisa tu asesora, que suele hacerlo en el día.'],
+  ['c','Vale. Y ya que estoy, ¿es buen momento para meter más dinero en el fondo?'],
+  ['ia','Esa es una pregunta para tu asesora, no para mí: depende de tu perfil y de tus objetivos. Le dejo la pregunta apuntada para que te llame ella. ¿Mañana por la mañana te va bien?'],
+  ['c','Sí, mejor a partir de las 10.'],
+  ['card',{who:'Asesora del cliente',title:'Enviar certificado fiscal + llamada pendiente',body:'1. Certificado fiscal del ejercicio preparado. Pendiente de revisar y enviar.\n2. El cliente pregunta si aportar más al fondo. El asistente no ha respondido. Llamar mañana desde las 10:00.',src:'Basado en la conversación de WhatsApp de hoy y en la ficha del cliente.',ok:'Revisar y enviar',state:'Certificado enviado. Llamada agendada mañana a las 10:00.'}]
+ ]},
+ {id:'marketing',tab:'Marketing: publicación de la semana',chan:'Interno · equipo de marketing',msgs:[
+  ['sys','Canal interno. Aquí no hay clientes: el asistente trabaja con el equipo de marketing de {G}.'],
+  ['c','Necesito el post de LinkedIn de esta semana. Tema: qué revisar antes de heredar una empresa familiar.'],
+  ['ia','He preparado un borrador a partir de las tres preguntas que más se han repetido este mes en la web sobre herencias.\nTono: cercano, sin recomendar productos y con una llamada a conversar con un asesor.'],
+  ['ia','También te propongo:\n· Versión corta para el boletín mensual.\n· Una pregunta para encuesta de LinkedIn.\nTodo queda pendiente de revisión de cumplimiento antes de publicar.'],
+  ['c','Perfecto. Pásalo a cumplimiento.'],
+  ['card',{who:'Cumplimiento normativo + responsable de marketing',title:'Post LinkedIn: «Antes de heredar una empresa familiar»',body:'«Heredar una empresa no empieza en la notaría. Empieza años antes, en una conversación en la cocina.\nTres cosas que conviene mirar con calma: quién va a dirigir, cómo se reparte la propiedad entre hermanos y qué impuestos hay que prever.\nSi estás en ese punto, hablemos.»',src:'Basado en las preguntas sobre herencias recibidas en la web este mes. Sin cifras ni rentabilidades.',ok:'Aprobar y programar',state:'Aprobado por cumplimiento. Programado para el martes a las 9:00.'}]
+ ]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cur=S[0],i=0,busy=false;
+const G=()=>($('gname').value.trim()||'Tu gestora');
+try{const s=localStorage.getItem('nyl-gestora');if(s)$('gname').value=s}catch(e){}
+function brand(){const g=G();$('chname').textContent=g;$('av').textContent=g[0].toUpperCase();try{localStorage.setItem('nyl-gestora',g)}catch(e){}}
+$('tabs').innerHTML=S.map(s=>`<button role="tab" id="t-${s.id}" aria-selected="${s===cur}">${s.tab}</button>`).join('');
+function reset(){i=0;busy=false;$('msgs').innerHTML='';$('cards').innerHTML='<div class="empty">Aún no hay nada que aprobar. Cuando la IA prepare algo, aparecerá aquí con su origen y su responsable.</div>';$('chan').textContent=cur.chan;upd()}
+function upd(){$('step').textContent=i>=cur.msgs.length?'Fin de la demo':`Paso ${i} de ${cur.msgs.length}`;$('next').disabled=i>=cur.msgs.length}
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;$('msgs').appendChild(d);$('msgs').scrollTop=1e6;return d}
+function card(c){
+  const el=document.createElement('div');el.className='card';
+  el.innerHTML=`<div class="who"><span>Responsable: <b>${esc(c.who)}</b></span><span>Propuesta de la IA</span></div><h3>${esc(c.title)}</h3><div class="body">${esc(c.body)}</div><div class="src">${esc(c.src)}</div><div class="acts"><button class="btn ok">${esc(c.ok)}</button><button class="btn ghost" data-a="fix">Corregir</button><button class="btn ghost" data-a="no">Descartar</button></div>`;
+  $('cards').innerHTML='';$('cards').appendChild(el);
+  el.querySelector('.acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    const a=b.dataset.a,acts=el.querySelector('.acts');
+    if(a==='fix'){el.querySelector('.body').contentEditable='true';el.querySelector('.body').focus();b.textContent='Editando: cambia el texto y aprueba';return}
+    el.querySelector('.body').contentEditable='false';
+    acts.outerHTML=`<p class="state">${a==='no'?'Descartado. La IA no envía nada.':esc(c.state)}</p>`;
+    if(a!=='no'){el.classList.add('done');add('m h',`<small>Persona del equipo · ${esc(c.who)}</small>${esc(c.state)}`)}
+  });
+}
+function next(){
+  if(busy||i>=cur.msgs.length)return;
+  const [k,v]=cur.msgs[i++];busy=true;
+  const txt=typeof v==='string'?v.replaceAll('{G}',G()):v;
+  const done=()=>{busy=false;upd()};
+  if(k==='card'){card(v);add('sys','Propuesta enviada a la Bandeja Nyland. Nada sale sin aprobación.');done();return}
+  if(k==='ia'){const t=add('typing','El asistente está escribiendo…');setTimeout(()=>{t.remove();add('m ia','<small>Asistente de IA</small>'+esc(txt));done()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:700);return}
+  add(k==='sys'?'sys':'m c',esc(txt));done();
+}
+$('next').addEventListener('click',next);
+$('reset').addEventListener('click',reset);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&e.target.tagName!=='INPUT'&&!e.target.isContentEditable)next()});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=S.find(s=>'t-'+s.id===b.id);
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));reset()});
+$('gname').addEventListener('input',brand);
+brand();reset();
+}
+</script>
+</body>
+</html>
