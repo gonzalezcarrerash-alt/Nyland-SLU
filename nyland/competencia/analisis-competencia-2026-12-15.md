@@ -2,7 +2,7 @@
 
 15 de diciembre de 2026 · Escucha · Transforma · Crece
 
-**Resumen.** Los competidores venden escala: ingenieros, certificaciones y casos con grandes cifras. Nyland no puede ni debe competir ahí. Lo que sí puede copiar es *cómo* presentan la confianza: dicen quién trabaja, cómo se mide el resultado y qué pide la ley. Hemos llevado a la web seis de estas ideas en versión Nyland, sin inventar ningún dato. Las demás quedan como acciones de marketing.
+**Resumen.** Los competidores venden escala: ingenieros, certificaciones y casos con grandes cifras. Nyland no puede ni debe competir ahí. Lo que sí puede copiar es *cómo* presentan la confianza: dicen quién trabaja, cómo se mide el resultado y qué pide la ley. Hemos llevado a la web varias de estas ideas en versión Nyland, sin inventar ningún dato. Las demás quedan como acciones de marketing.
 
 ## 1. Quién es quién
 
@@ -25,14 +25,14 @@ Fuente de precios y tamaños: [ranking de Hiberus Booster, 9/12/2026](https://ww
 |---|---|---|---|
 | 1 | Izertis abre cada servicio con la pregunta del cliente («¿Por dónde empezamos?», «¿Cómo sé que vuestro equipo realmente usa lo que me vende?») | Cada fase del método empieza con la pregunta del empresario: «¿Por dónde empiezo, si todo parece urgente?», «¿Y si mi equipo no lo usa?», «¿Cómo sé que ha funcionado?» | Método |
 | 2 | Galadrim define los indicadores de éxito al principio y mide el ROI después | El Mapa de fricciones pasa a ser la **línea base**, y cada Revisión mensual se compara con ella | Método y preguntas |
-| 3 | Galadrim presenta a su equipo con nombre, cargo y lo que hace | Vuelve «Quién te escucha»: Hector, su historia y sus «creo que». En el contacto, foto y nombre de quien llama | Sección nueva y contacto |
 | 4 | Izertis tiene una sección «Por qué ahora» basada en la regulación (AI Act) | «Por qué ahora: la ley ya pide lo que nosotros firmamos». Art. 50 (avisar de que es una IA, desde el 2/8/2026), art. 4 (formación) y el 11,4 % de constructoras con IA | Sección nueva |
-| 5 | Galadrim, Izertis, Hiberus y Q2B dicen cuándo responden (1 h, 48 h, 24 h) | Se ve antes de enviar: «Te respondemos en menos de 24 horas laborables. Si no podemos ayudarte, te lo decimos en esa llamada» | Contacto |
 | 6 | Galadrim pide el presupuesto en su formulario | Nyland pregunta el **tamaño del equipo** (opcional), porque vende por puesto | Formulario |
 | 7 | Q2B responde en sus preguntas frecuentes «¿Quién será propietario del código, los datos y la documentación?» | «¿De quién es lo que construimos? Tuyo, y documentado» (principio 7 del Código) | Preguntas |
 | 8 | Izertis: «Aquí no hay estimaciones»; Galadrim: casos con cifras | No tenemos casos y lo decimos: «¿Tenéis casos con resultados?», con una respuesta honesta | Preguntas |
 
 ## 3. Lo que NO copiamos
+
+- **Equipo con nombre y foto** (Galadrim) y **plazo de respuesta visible** (Galadrim 1 h, Izertis 48 h, Hiberus 24 h): Hector decidió no incluirlos. También se quita el «24 horas laborables» que salía tras enviar el formulario.
 
 - **Cifras de impacto en la portada** (150 soluciones, 30 M€). Nyland no tiene casos propios todavía, y el Código prohíbe las cifras sin fuente.
 - **Sellos y certificaciones** (ISO 42001, ENS). No los tenemos. Ponerlos o insinuarlos sería engañoso.
@@ -48,10 +48,8 @@ Fuente de precios y tamaños: [ranking de Hiberus Booster, 9/12/2026](https://ww
 5. **Primer caso real publicado**, con permiso y con la cifra de la Revisión mensual. Cuando exista, irá en la portada, que es donde Galadrim pone sus casos.
 6. **Mensaje de comparación** para ventas y LinkedIn: «Un diagnóstico de IA de una consultora grande cuesta entre 15.000 y 45.000 € (Hiberus, 2026). Nosotros empezamos por un puesto.» Usarlo sin dar nuestro precio.
 
-## 5. Preguntas pendientes
+## 5. Pendiente
 
-- ¿Recuperamos la foto y el texto de «Quién te escucha» tal cual estaban en la versión anterior de la web?
-- ¿Mantienes el compromiso de responder en menos de 24 horas laborables? Ya aparecía tras enviar el formulario; ahora se ve antes.
 - La parte legal es un resumen informativo de fuentes de divulgación. Antes de usarla en ventas, conviene que la revise un abogado.
 
 ## Test anti-plantilla
