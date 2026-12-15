@@ -544,6 +544,16 @@ form.pedir,.enviado{border-radius:4px}
 @media (max-width:900px){.ahora .hechos li{grid-template-columns:minmax(0,1fr);gap:12px}}
 /* Pregunta del empresario en cada fase del método */
 .escena .txt .preg{font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--oro-c);margin-bottom:14px;max-width:34ch}
+/* Por qué confiar: lo que suele fallar y cómo lo hacemos */
+.confianza .wrap{max-width:1180px}
+.confianza .filas{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--tinta)}
+.confianza .filas li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:32px 0;border-bottom:1px solid var(--linea);align-items:start}
+.confianza .falla{font:400 12.5px/1.4 var(--mono);color:var(--tinta-s);letter-spacing:.03em}
+.confianza .falla q{display:block;margin-top:10px;font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--tinta-s);letter-spacing:0;quotes:"«" "»"}
+.confianza h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);color:var(--tinta)}
+.confianza .filas p{margin-top:12px;font-size:18px;line-height:1.55;color:var(--tinta-s);max-width:54ch}
+.confianza .filas p strong{font-weight:500;color:var(--tinta)}
+@media (max-width:900px){.confianza .filas li{grid-template-columns:minmax(0,1fr);gap:14px}}
 </style>
 </head>
 <body>
@@ -773,6 +783,23 @@ form.pedir,.enviado{border-radius:4px}
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- POR QUÉ CONFIAR -->
+<section class="banda claro plano confianza" id="confianza">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Por qué confiar</span>
+      <h2 class="titulo">Muchos proyectos de IA se quedan en el cajón. <em>Así evitamos que pase el tuyo.</em></h2>
+      <p class="entradilla">Casi nunca falla la tecnología. Falla todo lo que la rodea: quién la usa, quién la cuida y qué pasa cuando el consultor se va.</p>
+    </div>
+    <ul class="filas rv">
+      <li><div class="falla">LO QUE SUELE PASAR<q>La instalaron, pero en recepción siguen con la libreta.</q></div><div><h3>Formación en el puesto, no un curso aparte</h3><p>Cada persona aprende con su propio trabajo hasta que lo domina. <strong>Lo damos por terminado cuando tu equipo lo usa solo</strong>, no cuando está instalado.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Uno vino a escucharnos y otro, que no nos conocía, lo montó.</q></div><div><h3>Quien escucha es quien monta</h3><p>Entendemos el negocio, montamos la herramienta y formamos al equipo. <strong>El proyecto no pasa de mano en mano</strong> y nada se pierde por el camino.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Cada mes sale algo nuevo y no sabemos si nos sirve.</q></div><div><h3>Seguimos lo nuevo por ti</h3><p>Probamos las novedades de IA antes de recomendarlas. En la Revisión mensual <strong>solo te proponemos lo que te ahorra tiempo de verdad</strong>, y te decimos qué no merece la pena.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Cuando acabó el contrato, nadie volvió a llamar.</q></div><div><h3>Un socio, no un proveedor</h3><p>Cada mes nos sentamos contigo a ver qué funciona y qué cambiar. Lo que construimos es tuyo y queda documentado. <strong>Si un día te vas, te lo llevas.</strong></p></div></li>
+    </ul>
   </div>
 </section>
 

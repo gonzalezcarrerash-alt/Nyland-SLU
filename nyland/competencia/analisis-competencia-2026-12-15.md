@@ -29,6 +29,7 @@ Fuente de precios y tamaños: [ranking de Hiberus Booster, 9/12/2026](https://ww
 | 6 | Galadrim pide el presupuesto en su formulario | Nyland pregunta el **tamaño del equipo** (opcional), porque vende por puesto | Formulario |
 | 7 | Q2B responde en sus preguntas frecuentes «¿Quién será propietario del código, los datos y la documentación?» | «¿De quién es lo que construimos? Tuyo, y documentado» (principio 7 del Código) | Preguntas |
 | 8 | Izertis: «Aquí no hay estimaciones»; Galadrim: casos con cifras | No tenemos casos y lo decimos: «¿Tenéis casos con resultados?», con una respuesta honesta | Preguntas |
+| 9 | Galadrim: «¿Por qué las empresas nos confían sus proyectos de IA?» (experiencia, ingenieros polivalentes, vigilancia tecnológica, enfoque de socio) | Sección «Por qué confiar»: cuatro motivos por los que un proyecto de IA se queda en el cajón, cada uno con su respuesta: formación en el puesto, quien escucha es quien monta, seguimos lo nuevo por ti, un socio y no un proveedor. Sin cifras ni casos | Sección nueva tras el método |
 
 ## 3. Lo que NO copiamos
 
