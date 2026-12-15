@@ -532,6 +532,28 @@ form.pedir,.enviado{border-radius:4px}
 .papel .maq{font:400 13px var(--mono);color:var(--tinta-s)}
 .papel .hum{font:italic 400 19px var(--serif);color:var(--bronce)}
 @media (max-width:900px){.pestanas{gap:0 20px}.cuaderno{padding-left:52px;background-image:linear-gradient(90deg,transparent 0 34px,rgba(156,59,42,.32) 34px 35px,transparent 35px),repeating-linear-gradient(180deg,transparent 0 37px,rgba(19,40,31,.08) 37px 38px)}.ficha td,.ficha th{font-size:13px}}
+/* Por qué ahora */
+.ahora .wrap{max-width:1100px}
+.ahora .hechos{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--tinta)}
+.ahora .hechos li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:30px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.ahora .hechos b{font:400 clamp(30px,3vw,44px)/1.05 var(--serif);color:var(--tinta)}
+.ahora .hechos b small{display:block;font:400 12.5px/1.4 var(--mono);color:var(--bronce);letter-spacing:.04em;margin-top:10px}
+.ahora .hechos p{font-size:18px;line-height:1.55;color:var(--tinta-s);max-width:52ch}
+.ahora .hechos p strong{font-weight:500;color:var(--tinta)}
+.ahora .fuente{margin-top:22px;font:400 12.5px/1.5 var(--mono);color:var(--tinta-s)}
+@media (max-width:900px){.ahora .hechos li{grid-template-columns:minmax(0,1fr);gap:12px}}
+/* Pregunta del empresario en cada fase del método */
+.escena .txt .preg{font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--oro-c);margin-bottom:14px;max-width:34ch}
+/* Por qué confiar: lo que suele fallar y cómo lo hacemos */
+.confianza .wrap{max-width:1180px}
+.confianza .filas{list-style:none;padding:0;margin:56px 0 0;border-top:1px solid var(--tinta)}
+.confianza .filas li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);padding:32px 0;border-bottom:1px solid var(--linea);align-items:start}
+.confianza .falla{font:400 12.5px/1.4 var(--mono);color:var(--tinta-s);letter-spacing:.03em}
+.confianza .falla q{display:block;margin-top:10px;font:italic 400 clamp(19px,1.6vw,22px)/1.35 var(--serif);color:var(--tinta-s);letter-spacing:0;quotes:"«" "»"}
+.confianza h3{font:400 clamp(26px,2.4vw,34px)/1.1 var(--serif);color:var(--tinta)}
+.confianza .filas p{margin-top:12px;font-size:18px;line-height:1.55;color:var(--tinta-s);max-width:54ch}
+.confianza .filas p strong{font-weight:500;color:var(--tinta)}
+@media (max-width:900px){.confianza .filas li{grid-template-columns:minmax(0,1fr);gap:14px}}
 </style>
 </head>
 <body>
@@ -696,6 +718,23 @@ form.pedir,.enviado{border-radius:4px}
   </div>
 </section>
 
+<!-- POR QUÉ AHORA -->
+<section class="banda hueso ahora" id="ahora">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Por qué ahora</span>
+      <h2 class="titulo">La ley ya pide <em>lo que nosotros firmamos</em>.</h2>
+      <p class="entradilla">Lo que ha cambiado en 2026 para cualquier empresa que use IA con sus clientes o con su equipo.</p>
+    </div>
+    <ul class="hechos rv">
+      <li><b>2 de agosto de 2026<small>REGLAMENTO EUROPEO DE IA · ART. 50</small></b><p>Si un cliente habla con una IA, <strong>hay que avisarle</strong>. Desde agosto es obligatorio, no una cortesía. En nuestro pacto ya estaba desde el primer día.</p></li>
+      <li><b>Formación del equipo<small>REGLAMENTO EUROPEO DE IA · ART. 4</small></b><p>Las empresas que usan IA tienen que poner medios para que su gente sepa usarla. Por eso <strong>la formación va dentro de cada Ficha de puesto</strong>, no como un curso aparte.</p></li>
+      <li><b>11,4 %<small>CONSTRUCTORAS QUE USAN IA · INTEREMPRESAS, MARZO 2026</small></b><p>Frente al 25,7 % de las empresas de servicios. En los sectores donde todo va por teléfono y papel, <strong>quien ordene primero sus procesos</strong> responde antes que su competencia.</p></li>
+    </ul>
+    <p class="fuente">Resumen informativo, no asesoramiento legal. Si tu caso lo necesita, te lo decimos y lo revisa un abogado.</p>
+  </div>
+</section>
+
 <!-- MÉTODO -->
 <section class="banda metodo plano" id="metodo" data-hilo="metodo">
   <div class="wrap">
@@ -711,7 +750,7 @@ form.pedir,.enviado{border-radius:4px}
       <button class="paso" role="tab" aria-selected="false"><span class="bola">3</span><h3>Crece</h3><small>Cada mes · Revisión mensual</small></button>
     </div>
     <div class="escena" role="tabpanel" aria-live="polite">
-      <div class="txt"><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
+      <div class="txt"><p class="preg" id="m-preg"></p><h3 id="m-tit"></h3><p id="m-txt"></p><span class="tag" id="m-tag"></span></div>
       <div class="vis" id="vis">
         <article class="papel cuaderno">
           <header><span>Entrevista · Recepción</span><span>Martes, 9:40</span></header>
@@ -744,6 +783,23 @@ form.pedir,.enviado{border-radius:4px}
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- POR QUÉ CONFIAR -->
+<section class="banda claro plano confianza" id="confianza">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Por qué confiar</span>
+      <h2 class="titulo">Muchos proyectos de IA se quedan en el cajón. <em>Así evitamos que pase el tuyo.</em></h2>
+      <p class="entradilla">Casi nunca falla la tecnología. Falla todo lo que la rodea: quién la usa, quién la cuida y qué pasa cuando el consultor se va.</p>
+    </div>
+    <ul class="filas rv">
+      <li><div class="falla">LO QUE SUELE PASAR<q>La instalaron, pero en recepción siguen con la libreta.</q></div><div><h3>Formación en el puesto, no un curso aparte</h3><p>Cada persona aprende con su propio trabajo hasta que lo domina. <strong>Lo damos por terminado cuando tu equipo lo usa solo</strong>, no cuando está instalado.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Uno vino a escucharnos y otro, que no nos conocía, lo montó.</q></div><div><h3>Quien escucha es quien monta</h3><p>Entendemos el negocio, montamos la herramienta y formamos al equipo. <strong>El proyecto no pasa de mano en mano</strong> y nada se pierde por el camino.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Cada mes sale algo nuevo y no sabemos si nos sirve.</q></div><div><h3>Seguimos lo nuevo por ti</h3><p>Probamos las novedades de IA antes de recomendarlas. En la Revisión mensual <strong>solo te proponemos lo que te ahorra tiempo de verdad</strong>, y te decimos qué no merece la pena.</p></div></li>
+      <li><div class="falla">LO QUE SUELE PASAR<q>Cuando acabó el contrato, nadie volvió a llamar.</q></div><div><h3>Un socio, no un proveedor</h3><p>Cada mes nos sentamos contigo a ver qué funciona y qué cambiar. Lo que construimos es tuyo y queda documentado. <strong>Si un día te vas, te lo llevas.</strong></p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -805,6 +861,10 @@ form.pedir,.enviado{border-radius:4px}
       <details><summary><h3>¿Cuánto se tarda?</h3></summary><p class="resp">Las primeras soluciones pueden estar funcionando en pocas semanas, según el caso. Las herramientas propias llegan después, cuando el Mapa de fricciones lo justifica.</p></details>
       <details><summary><h3>¿Qué pasa con mis datos y los de mis clientes?</h3></summary><p class="resp">Tus clientes saben cuándo hablan con una IA. Los datos se quedan en servidores de la Unión Europea, cumpliendo el RGPD. Y cada decisión importante la toma una persona de tu equipo, con nombre y apellidos.</p></details>
         <details><summary><h3>¿Vais a sustituir a mi equipo?</h3></summary><p class="resp">No. Nosotros nos encargamos del papeleo; tu equipo, de tus clientes. Le quitamos lo que le estorba para que haga mejor su trabajo.</p></details>
+      <details><summary><h3>¿Tenéis casos con resultados?</h3></summary><p class="resp">Nyland es una consultoría nueva y no vamos a inventarnos casos ni cifras. Los publicaremos cuando haya datos reales medidos en la Revisión mensual y el permiso del cliente. Mientras tanto, el Mapa de fricciones te da tus propias cifras: lo que hoy os cuesta cada tarea, medido con tu equipo.</p></details>
+      <details><summary><h3>¿Cómo sabré si ha funcionado?</h3></summary><p class="resp">Antes de cambiar nada, el Mapa de fricciones deja medido cuánto tiempo lleva hoy cada tarea. Esa es la línea base. Cada mes, la Revisión mensual compara con ella: horas devueltas a cada puesto, presupuestos enviados, citas confirmadas. Si algo no mejora, se corrige o se quita.</p></details>
+      <details><summary><h3>¿Qué me pide la ley europea de IA?</h3></summary><p class="resp">Para la mayoría de pymes, dos cosas: avisar a tus clientes cuando hablan con una IA y formar a tu equipo para usarla bien. Las dos van incluidas en el método. Si tu caso necesita revisión legal, te lo decimos antes de empezar.</p></details>
+      <details><summary><h3>¿De quién es lo que construimos?</h3></summary><p class="resp">Tuyo. Las herramientas, los datos y la documentación se quedan en tu empresa. Si un día dejas de trabajar con nosotros, te lo llevas todo documentado y tu equipo sabe usarlo.</p></details>
       <details><summary><h3>Ya uso programas y herramientas. ¿Tengo que cambiarlos?</h3></summary><p class="resp">No necesariamente. Primero vemos qué funciona y qué no. Lo que funciona, se queda.</p></details>
       </div>
   </div>
@@ -828,6 +888,8 @@ form.pedir,.enviado{border-radius:4px}
         </div>
         <div class="campo"><label for="f-sector">Sector</label>
           <select id="f-sector" name="sector" required><option value="">Elige una opción</option><option>Construcción y reformas</option><option>Estética</option><option>Odontología</option><option>Inmobiliaria</option><option>Otro sector</option></select></div>
+        <div class="campo"><label for="f-equipo">Personas en tu equipo <span class="o">(opcional)</span></label>
+          <select id="f-equipo" name="equipo"><option value="">Elige una opción</option><option>1 a 5</option><option>6 a 15</option><option>16 a 50</option><option>Más de 50</option></select></div>
         <div class="campo"><label for="f-tiempo">¿Qué le quita más tiempo a tu equipo? <span class="o">(opcional)</span></label><textarea id="f-tiempo" name="tiempo" rows="3"></textarea></div>
         <label class="check"><input type="checkbox" name="rgpd" required> <span>He leído y acepto la <a href="privacidad.html">política de privacidad</a>.</span></label>
         <p class="error" id="error" aria-live="assertive"></p>
@@ -837,7 +899,7 @@ form.pedir,.enviado{border-radius:4px}
       <div class="enviado" id="enviado" role="status">
         <span class="etiqueta" style="color:var(--bronce)">Casi listo</span>
         <h3>Gracias.</h3>
-        <p>Se ha abierto WhatsApp con tu mensaje preparado. Pulsa enviar y te respondemos en menos de 24 horas laborables.</p>
+        <p>Se ha abierto WhatsApp con tu mensaje preparado. Pulsa enviar y te escribimos para fijar el día y la hora.</p>
       </div>
     </div>
   </div>

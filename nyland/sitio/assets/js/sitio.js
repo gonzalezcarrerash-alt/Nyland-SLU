@@ -202,9 +202,9 @@ const calc = () => {
 
 /* ——— Método ——— */
 const MET = [
-  ['Escucha <em>desde dentro</em>','Pasamos tiempo con cada persona antes de proponer nada: entrevistas, días acompañando a cada puesto y una puesta en común con dirección. Así sale el Mapa de fricciones: dónde se pierde el tiempo, quién lo sufre y cuánto cuesta.','Semanas 1 y 2 · Entregable: Mapa de fricciones. Es tuyo aunque no sigas con nosotros'],
-  ['Transforma <em>puesto a puesto</em>','Empezamos por lo que más tiempo devuelve. Cada persona recibe su Ficha de puesto: qué cambia en su día, cómo se usa y quién lo aprueba. Lo que ya funciona, se queda.','Semanas 3 a 6 · Entregable: Ficha de puesto, con formación'],
-  ['Crece <em>con tu equipo</em>','Cada mes medimos las horas devueltas y ajustamos lo que no funciona. La IA propone el siguiente paso y dice de dónde sale; decide una persona de tu equipo.','Cada mes · Entregable: Revisión mensual']
+  ['Escucha <em>desde dentro</em>','Pasamos tiempo con cada persona antes de proponer nada: entrevistas, días acompañando a cada puesto y una puesta en común con dirección. Así sale el Mapa de fricciones: dónde se pierde el tiempo, quién lo sufre y cuánto cuesta. Esa medida es la línea base con la que comparamos cada mes.','Semanas 1 y 2 · Entregable: Mapa de fricciones. Es tuyo aunque no sigas con nosotros','«¿Por dónde empiezo, si todo parece urgente?»'],
+  ['Transforma <em>puesto a puesto</em>','Empezamos por lo que más tiempo devuelve. Cada persona recibe su Ficha de puesto: qué cambia en su día, cómo se usa y quién lo aprueba. Lo que ya funciona, se queda.','Semanas 3 a 6 · Entregable: Ficha de puesto, con formación','«¿Y si mi equipo no lo usa?»'],
+  ['Crece <em>con tu equipo</em>','Cada mes comparamos con la línea base: horas devueltas, presupuestos enviados, citas confirmadas. Ajustamos lo que no funciona. La IA propone el siguiente paso y dice de dónde sale; decide una persona de tu equipo.','Cada mes · Entregable: Revisión mensual','«¿Cómo sé que ha funcionado?»']
 ];
 const pasos = [...document.querySelectorAll('.paso')], vis = [...$('vis').children];
 let paso = 0, auto = null, ckT = [];
@@ -212,7 +212,7 @@ const verPaso = i => {
   paso = i;
   pasos.forEach((b,k) => { b.setAttribute('aria-selected', k===i); b.classList.toggle('hecho', k<i); });
   $('progreso').style.setProperty('--w', (i*100/3) + '%');
-  $('m-tit').innerHTML = MET[i][0]; $('m-txt').textContent = MET[i][1]; $('m-tag').textContent = MET[i][2];
+  $('m-tit').innerHTML = MET[i][0]; $('m-txt').textContent = MET[i][1]; $('m-tag').textContent = MET[i][2]; $('m-preg').textContent = MET[i][3];
   vis.forEach((v,k) => v.classList.toggle('on', k===i));
 };
 pasos.forEach((b,i) => b.addEventListener('click', () => { clearInterval(auto); auto = 'parado'; verPaso(i); }));
@@ -238,7 +238,7 @@ form.addEventListener('submit', e => {
   if (!f.nombre.value.trim() || !f.contacto.value.trim() || !f.sector.value) { err.textContent = 'Completa nombre, contacto y sector.'; return; }
   if (!f.rgpd.checked) { err.textContent = 'Necesitamos que aceptes la política de privacidad.'; return; }
   err.textContent = '';
-  let msg = 'Hola, soy ' + f.nombre.value.trim() + ' (' + f.sector.value + '). Quiero reservar la conversación de 15 minutos.';
+  let msg = 'Hola, soy ' + f.nombre.value.trim() + ' (' + f.sector.value + (f.equipo.value ? ', equipo de ' + f.equipo.value + ' personas' : '') + '). Quiero reservar la conversación de 15 minutos.';
   if (f.tiempo.value.trim()) msg += '\nLo que más tiempo nos quita: ' + f.tiempo.value.trim();
   msg += '\nMi contacto: ' + f.contacto.value.trim();
   window.open('https://wa.me/34637207116?text=' + encodeURIComponent(msg), '_blank', 'noopener');
