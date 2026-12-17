@@ -98,10 +98,13 @@ para un gerente sin conocimientos técnicos:
 3. CONVERSACIÓN DE EJEMPLO: un chat simulado y realista entre un cliente o
    empleado del sector y el asistente de IA (WhatsApp, web o email), usando su
    producto y su jerga.
-4. CALCULADORA DE AHORRO: tabla con tareas, horas al mes, coste por hora y
-   ahorro estimado. Todas las cifras son estimaciones basadas en los datos que
-   da el cliente y se señalan como tales; si faltan datos, deja casillas para
-   rellenar.
+4. CALCULADORA DE RETORNO: tabla con tres líneas de valor al mes, frente a la
+   cuota mensual de Nyland: horas devueltas (tareas × horas × coste por hora),
+   errores evitados (p. ej. citas perdidas × valor de la cita) y ventas
+   adicionales (consultas recuperadas × tasa de cierre × valor medio). Cierra
+   con "valor estimado / cuota". Todas las cifras son estimaciones basadas en
+   los datos que da el cliente y se señalan como tales; si faltan datos, deja
+   casillas para rellenar. Nunca uses cifras de ejemplo como si fueran suyas.
 5. TARJETAS POR NICHO: de 3 a 6 tarjetas con "problema → solución con IA →
    resultado esperado", listas para un post, una diapositiva o una propuesta.
 6. GUION DE DEMO DE 5 MINUTOS: qué enseñar, en qué orden y qué frase decir en
