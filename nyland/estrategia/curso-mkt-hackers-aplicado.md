@@ -44,7 +44,7 @@ Fuente: 13 fotos y 1 vídeo de las lecciones del Módulo 3 (investigación de me
 | Inmobiliaria | Sí: contactos de portales sin respuesta | Sí | Baja-media | Demo de inmobiliaria en el repo |
 | Construcción y reformas | Sí: partes de obra y presupuestos a mano | Sí | **Muy baja** (11,4 % usa IA, Interempresas, marzo 2026) | Poco material todavía |
 
-**Recomendación:** micronicho de entrada = **recepción de clínicas de medicina estética y capilar en Barcelona, de 2 a 10 cabinas**. Es donde ya hay lista, correos y demo; el dolor es diario y medible; y los rivales venden anuncios, no ordenan el puesto que contesta esos anuncios. Construcción queda como segundo micronicho para el trimestre siguiente: es el menos saturado, pero hoy no hay material.
+**Decidido por Héctor el 17/12/2026:** micronicho de entrada = **recepción de clínicas de medicina estética y capilar en Barcelona, de 2 a 10 cabinas**. Es donde ya hay lista, correos y demo; el dolor es diario y medible; y los rivales venden anuncios, no ordenan el puesto que contesta esos anuncios. Construcción queda como segundo micronicho para el trimestre siguiente: es el menos saturado, pero hoy no hay material.
 
 Los otros sectores no se abandonan: siguen en la web y en el Código. Solo cambia dónde ponemos la captación y el contenido durante los próximos 90 días.
 
@@ -148,7 +148,7 @@ Reglas: todas las casillas con números de la clínica o de la Radiografía. Cad
 
 ## Siguientes pasos
 
-1. Decide el micronicho de entrada (recomiendo estética y capilar en Barcelona).
+1. ~~Decide el micronicho de entrada~~ Hecho: clínicas estéticas y capilares de Barcelona.
 2. Aprueba o cambia la Radiografía de recepción y su precio.
 3. Cuando lo apruebes: landing del micronicho, Test de fricción y calculadora en la app.
 
